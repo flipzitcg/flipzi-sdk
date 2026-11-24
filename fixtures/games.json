@@ -1,0 +1,115 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/catalog/games",
+    "query": {},
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=300",
+    "etag": "W/\"d85a9429745dec0be0240bd16a4165839ca79512\"",
+    "x-request-id": "8ac8fd95-9a80-49a9-aff1-53e8c092c703"
+  },
+  "body": {
+    "data": [
+      {
+        "id": "pokemon",
+        "name": "Pokémon",
+        "card_count": 23951
+      },
+      {
+        "id": "onepiece",
+        "name": "One Piece",
+        "card_count": 7248
+      },
+      {
+        "id": "mtg",
+        "name": "Magic: The Gathering",
+        "card_count": 32066
+      },
+      {
+        "id": "yugioh",
+        "name": "Yu-Gi-Oh!",
+        "card_count": 14414
+      },
+      {
+        "id": "lorcana",
+        "name": "Disney Lorcana",
+        "card_count": 2986
+      },
+      {
+        "id": "riftbound",
+        "name": "Riftbound",
+        "card_count": 1114
+      },
+      {
+        "id": "pokemon-jp",
+        "name": "Pokémon (Japanese)",
+        "card_count": 20673
+      },
+      {
+        "id": "dragonball-fw",
+        "name": "Dragon Ball Super Fusion World",
+        "card_count": 4047
+      },
+      {
+        "id": "dragonball-masters",
+        "name": "Dragon Ball Super Masters",
+        "card_count": 11496
+      },
+      {
+        "id": "digimon",
+        "name": "Digimon Card Game",
+        "card_count": 9433
+      },
+      {
+        "id": "gundam",
+        "name": "Gundam Card Game",
+        "card_count": 2143
+      },
+      {
+        "id": "cyberpunk",
+        "name": "Cyberpunk TCG",
+        "card_count": 460
+      },
+      {
+        "id": "pokemon-zh",
+        "name": "Pokémon (Simplified Chinese)",
+        "card_count": 22882
+      },
+      {
+        "id": "starwars-unlimited",
+        "name": "Star Wars: Unlimited",
+        "card_count": 9124
+      },
+      {
+        "id": "naruto",
+        "name": "Naruto Card Game",
+        "card_count": 3
+      },
+      {
+        "id": "weiss-schwarz",
+        "name": "Weiss Schwarz",
+        "card_count": 31436
+      },
+      {
+        "id": "union-arena",
+        "name": "Union Arena",
+        "card_count": 7018
+      },
+      {
+        "id": "sorcery",
+        "name": "Sorcery: Contested Realm",
+        "card_count": 3139
+      },
+      {
+        "id": "flesh-and-blood",
+        "name": "Flesh and Blood",
+        "card_count": 10541
+      }
+    ]
+  }
+}

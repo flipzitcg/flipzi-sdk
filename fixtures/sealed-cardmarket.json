@@ -1,0 +1,45 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/sealed/88640926-45aa-4dbc-8fed-5ce6fec8833f/cardmarket",
+    "query": {},
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=900",
+    "etag": "W/\"13effa7e5cf5eaaf0e301ea5e90098fe311f32fe\"",
+    "x-request-id": "6eaf497a-4e67-4378-ab54-214a7eed07a9"
+  },
+  "body": {
+    "data": {
+      "sealed_product_id": "88640926-45aa-4dbc-8fed-5ce6fec8833f",
+      "marketplace": "cardmarket",
+      "currency": "EUR",
+      "coverage": "covered",
+      "last_fetched_at": "2026-10-25T07:22:31Z",
+      "stale_after_days": 60,
+      "languages": [
+        {
+          "language": "en",
+          "as_of": "2026-10-25T07:22:31Z",
+          "page_capped": true,
+          "offers_visible": 50,
+          "finishes": [
+            {
+              "finish": "standard",
+              "cheapest_cents": 32200,
+              "cheapest_formatted": "€322.00",
+              "median_cents": 35000,
+              "median_formatted": "€350.00",
+              "offers": 50,
+              "quantity": 92
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

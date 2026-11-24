@@ -1,0 +1,50 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/cards/0908653a-ce24-4d7e-811e-78c2935bd822/population",
+    "query": {},
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=900",
+    "etag": "W/\"bf374ee6d061618dd6596a2aaf0071a04858f83a\"",
+    "x-request-id": "b108a212-9af3-4e3a-a116-a45a9218f26b"
+  },
+  "body": {
+    "data": {
+      "card_id": "0908653a-ce24-4d7e-811e-78c2935bd822",
+      "grader": "PSA",
+      "coverage": "not_covered",
+      "as_of": null,
+      "total": 0,
+      "gem_mint": 0,
+      "gem_rate": null,
+      "grades": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "auth": 0,
+        "1.5": 0,
+        "2.5": 0,
+        "3.5": 0,
+        "4.5": 0,
+        "5.5": 0,
+        "6.5": 0,
+        "7.5": 0,
+        "8.5": 0
+      },
+      "change_30d": null,
+      "finishes": []
+    }
+  }
+}

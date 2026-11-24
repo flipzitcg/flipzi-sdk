@@ -1,0 +1,132 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/cards/bulk",
+    "query": {},
+    "body": {
+      "card_ids": [
+        "0908653a-ce24-4d7e-811e-78c2935bd822",
+        "bae3729e-4d27-4c7e-adf6-b7a6477552fe",
+        "00000000-0000-4000-8000-000000000000"
+      ]
+    }
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "etag": "W/\"24e7918add73bc4b13b7c5efd37231d9a7460575\"",
+    "x-request-id": "ad031a8c-8435-4a48-8fd9-969fec2266bd"
+  },
+  "body": {
+    "data": [
+      {
+        "card_id": "0908653a-ce24-4d7e-811e-78c2935bd822",
+        "prices": [
+          {
+            "grade": "RAW",
+            "price_cents": 250,
+            "price_formatted": "€2.50",
+            "source": "flipzi",
+            "market": "cardmarket",
+            "valuation_type": "market_priority",
+            "methodology_version": "2026.09",
+            "confidence": {
+              "score": 100,
+              "level": "high",
+              "is_reliable": true
+            },
+            "is_anomaly": false,
+            "updated_at": "2026-10-28T05:25:16Z",
+            "hours_ago": 10,
+            "observation_count": 2,
+            "market_range": {
+              "low_cents": 250,
+              "high_cents": 503
+            },
+            "markets": [
+              {
+                "market": "cardmarket",
+                "price_cents": 250,
+                "confidence_score": 100,
+                "updated_at": "2026-10-28T05:25:16Z"
+              },
+              {
+                "market": "tcgplayer",
+                "price_cents": 503,
+                "confidence_score": 100,
+                "updated_at": "2026-10-28T05:25:16Z"
+              }
+            ],
+            "cardmarket_guide": {
+              "trend_cents": 356,
+              "avg7_cents": 364,
+              "avg30_cents": 358,
+              "low_cents": 199,
+              "source_field": "trend",
+              "guide_date": "2026-10-28T01:45:21Z"
+            }
+          }
+        ],
+        "printing": null,
+        "base_card_id": null
+      },
+      {
+        "card_id": "bae3729e-4d27-4c7e-adf6-b7a6477552fe",
+        "prices": [
+          {
+            "grade": "RAW",
+            "price_cents": 1413,
+            "price_formatted": "€14.13",
+            "source": "flipzi",
+            "market": "cardmarket",
+            "valuation_type": "market_priority",
+            "methodology_version": "2026.09",
+            "confidence": {
+              "score": 100,
+              "level": "high",
+              "is_reliable": true
+            },
+            "is_anomaly": false,
+            "updated_at": "2026-10-28T05:25:18Z",
+            "hours_ago": 10,
+            "observation_count": 2,
+            "market_range": {
+              "low_cents": 1413,
+              "high_cents": 1823
+            },
+            "markets": [
+              {
+                "market": "cardmarket",
+                "price_cents": 1413,
+                "confidence_score": 100,
+                "updated_at": "2026-10-28T05:25:18Z"
+              },
+              {
+                "market": "tcgplayer",
+                "price_cents": 1823,
+                "confidence_score": 100,
+                "updated_at": "2026-10-28T05:25:18Z"
+              }
+            ],
+            "cardmarket_guide": {
+              "trend_cents": 1682,
+              "avg7_cents": 1296,
+              "avg30_cents": 1535,
+              "low_cents": 600,
+              "source_field": "trend",
+              "guide_date": "2026-10-28T01:45:21Z"
+            }
+          }
+        ],
+        "printing": null,
+        "base_card_id": null
+      }
+    ],
+    "currency": "eur",
+    "grade": "RAW",
+    "not_found": [
+      "00000000-0000-4000-8000-000000000000"
+    ]
+  }
+}

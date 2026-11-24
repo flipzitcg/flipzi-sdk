@@ -1,0 +1,44 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/cards/lookup",
+    "query": {
+      "tcgplayer_id": "254761"
+    },
+    "body": null
+  },
+  "recorded": "2026-11-02",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=300",
+    "x-request-id": "e547f837-5c7a-436c-82ee-afad71e6aaa8"
+  },
+  "body": {
+    "data": {
+      "tcgplayer_id": "254761",
+      "card_id": "01a10d85-c834-7a9b-bba4-2101faf7fc2e",
+      "card": {
+        "id": "01a10d85-c834-7a9b-bba4-2101faf7fc2e",
+        "name": "Zapdos (Cosmos Holo)",
+        "game": "pokemon",
+        "set": {
+          "set_id": "base3",
+          "name": "Fossil",
+          "code": "FO"
+        },
+        "number": "15",
+        "rarity": "Rare",
+        "types": null,
+        "release_year": 1999,
+        "image_url": "https://images.flipzi.io/pokemon/pokemon-tcgcsv-254761/original.webp",
+        "slug": "zapdos-fossil-15-cosmos-holo",
+        "name_en": null,
+        "printing": "cosmos_holo",
+        "printing_label": "Cosmos Holo",
+        "base_card_id": "c77eec40-0652-439a-8da2-847b00c3bc46",
+        "finishes": []
+      }
+    }
+  }
+}

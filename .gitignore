@@ -1,0 +1,13 @@
+node_modules/
+js/dist/
+js/dist-test/
+*.tgz
+.venv/
+__pycache__/
+*.pyc
+python/dist/
+python/build/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.env

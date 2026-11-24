@@ -1,0 +1,106 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/catalog/sets/sv03/cards",
+    "query": {
+      "game": "pokemon",
+      "page_size": "3"
+    },
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=300",
+    "etag": "W/\"24029357ca97b480073900eb97c68c2eea2e93bc\"",
+    "x-request-id": "96e435ae-d9a0-41bf-91b5-82ec4a7b2c54"
+  },
+  "body": {
+    "data": [
+      {
+        "id": "ac19d493-d05b-45de-be66-72c6444912fe",
+        "name": "Oddish",
+        "game": "pokemon",
+        "set": {
+          "set_id": "sv03",
+          "name": "Obsidian Flames",
+          "code": "OBF"
+        },
+        "number": "001",
+        "rarity": "Common",
+        "types": [
+          "Grass"
+        ],
+        "release_year": 2023,
+        "image_url": "https://images.flipzi.io/pokemon/ac19d493-d05b-45de-be66-72c6444912fe/original.webp",
+        "slug": "oddish-obsidian-flames-001",
+        "name_en": null,
+        "printing": null,
+        "printing_label": null,
+        "base_card_id": null,
+        "finishes": [
+          "reverse_holo"
+        ],
+        "printings_count": 0
+      },
+      {
+        "id": "4bcace9d-b6da-44f3-84a4-fccddeef58a7",
+        "name": "Gloom",
+        "game": "pokemon",
+        "set": {
+          "set_id": "sv03",
+          "name": "Obsidian Flames",
+          "code": "OBF"
+        },
+        "number": "002",
+        "rarity": "Common",
+        "types": [
+          "Grass"
+        ],
+        "release_year": 2023,
+        "image_url": "https://images.flipzi.io/pokemon/4bcace9d-b6da-44f3-84a4-fccddeef58a7/original.webp",
+        "slug": "gloom-obsidian-flames-002",
+        "name_en": null,
+        "printing": null,
+        "printing_label": null,
+        "base_card_id": null,
+        "finishes": [
+          "reverse_holo"
+        ],
+        "printings_count": 0
+      },
+      {
+        "id": "1e7cc32b-34ec-4104-8b31-d28ce70b1bd6",
+        "name": "Bellossom",
+        "game": "pokemon",
+        "set": {
+          "set_id": "sv03",
+          "name": "Obsidian Flames",
+          "code": "OBF"
+        },
+        "number": "003",
+        "rarity": "Uncommon",
+        "types": [
+          "Grass"
+        ],
+        "release_year": 2023,
+        "image_url": "https://images.flipzi.io/pokemon/1e7cc32b-34ec-4104-8b31-d28ce70b1bd6/original.webp",
+        "slug": "bellossom-obsidian-flames-003",
+        "name_en": null,
+        "printing": null,
+        "printing_label": null,
+        "base_card_id": null,
+        "finishes": [
+          "reverse_holo"
+        ],
+        "printings_count": 0
+      }
+    ],
+    "set_id": "sv03",
+    "game": "pokemon",
+    "page": 1,
+    "page_size": 3,
+    "total": 230
+  }
+}

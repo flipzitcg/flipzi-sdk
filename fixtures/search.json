@@ -1,0 +1,102 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/cards/search",
+    "query": {
+      "q": "charizard ex",
+      "game": "pokemon",
+      "page_size": "3"
+    },
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=300",
+    "etag": "W/\"bb46980ceaafb7a6fd9fc889e8c8f92a80476037\"",
+    "x-request-id": "97fb18e6-6592-4310-be42-ad7136af1261"
+  },
+  "body": {
+    "data": [
+      {
+        "id": "bae3729e-4d27-4c7e-adf6-b7a6477552fe",
+        "name": "Charizard ex",
+        "game": "pokemon",
+        "set": {
+          "set_id": "sv03",
+          "name": "Obsidian Flames",
+          "code": "OBF"
+        },
+        "number": "215",
+        "rarity": "Ultra Rare",
+        "types": [
+          "Darkness"
+        ],
+        "release_year": 2023,
+        "image_url": "https://images.flipzi.io/pokemon/bae3729e-4d27-4c7e-adf6-b7a6477552fe/original.webp",
+        "slug": "charizard-ex-obsidian-flames-215",
+        "name_en": null,
+        "printing": null,
+        "printing_label": null,
+        "base_card_id": null,
+        "finishes": [],
+        "printings_count": 0
+      },
+      {
+        "id": "dc21466c-03b2-4641-9c4e-95076ef4ab3d",
+        "name": "M Charizard EX",
+        "game": "pokemon",
+        "set": {
+          "set_id": "xy2",
+          "name": "Flashfire",
+          "code": "FLF"
+        },
+        "number": "108",
+        "rarity": "Secret Rare",
+        "types": [
+          "Dragon"
+        ],
+        "release_year": 2014,
+        "image_url": "https://images.flipzi.io/pokemon/dc21466c-03b2-4641-9c4e-95076ef4ab3d/original.webp",
+        "slug": "m-charizard-ex-flashfire-108",
+        "name_en": null,
+        "printing": null,
+        "printing_label": null,
+        "base_card_id": null,
+        "finishes": [],
+        "printings_count": 0
+      },
+      {
+        "id": "3a9b33be-c1cc-4359-87a1-fd06bf166ec9",
+        "name": "Charizard ex",
+        "game": "pokemon",
+        "set": {
+          "set_id": "sv03.5",
+          "name": "151",
+          "code": "MEW"
+        },
+        "number": "199",
+        "rarity": "Special illustration rare",
+        "types": [
+          "Fire"
+        ],
+        "release_year": 2023,
+        "image_url": "https://images.flipzi.io/pokemon/3a9b33be-c1cc-4359-87a1-fd06bf166ec9/original.webp",
+        "slug": "charizard-ex-151-199",
+        "name_en": null,
+        "printing": null,
+        "printing_label": null,
+        "base_card_id": null,
+        "finishes": [],
+        "printings_count": 0
+      }
+    ],
+    "query": "charizard ex",
+    "set_code": null,
+    "number": null,
+    "page": 1,
+    "page_size": 3,
+    "total": 49
+  }
+}

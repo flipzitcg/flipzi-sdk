@@ -1,0 +1,49 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/cards/0908653a-ce24-4d7e-811e-78c2935bd822",
+    "query": {},
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=300",
+    "etag": "W/\"9cd45729aa226fba3dbc3398945fabb4d45bdaa6\"",
+    "x-request-id": "235bd451-25b3-4386-a85e-fb96c71f270c"
+  },
+  "body": {
+    "data": {
+      "id": "0908653a-ce24-4d7e-811e-78c2935bd822",
+      "name": "Charizard ex",
+      "game": "pokemon",
+      "set": {
+        "set_id": "sv03",
+        "name": "Obsidian Flames",
+        "code": "OBF"
+      },
+      "number": "125",
+      "rarity": "Double rare",
+      "types": [
+        "Darkness"
+      ],
+      "release_year": 2023,
+      "image_url": "https://images.flipzi.io/pokemon/0908653a-ce24-4d7e-811e-78c2935bd822/original.webp",
+      "slug": "charizard-ex-obsidian-flames-125",
+      "name_en": null,
+      "variants": [
+        {
+          "variant_id": "c6d24ab1-81ca-4e6e-a70b-438d0ce29c14",
+          "edition": "Unlimited",
+          "finish": "Holo",
+          "grade": "RAW"
+        }
+      ],
+      "printing": null,
+      "printing_label": null,
+      "base_card_id": null,
+      "finishes": []
+    }
+  }
+}

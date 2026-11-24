@@ -1,0 +1,62 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/catalog/sets",
+    "query": {
+      "game": "cyberpunk",
+      "page_size": "5",
+      "page": "2"
+    },
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=300",
+    "etag": "W/\"c8e3d6191e8400b159273af28716c72f2da957c0\"",
+    "x-request-id": "d38f2440-f07d-4f57-a480-cfe90d7a5581"
+  },
+  "body": {
+    "data": [
+      {
+        "set_id": "ncb01",
+        "name": "Night City Brawl Season 1",
+        "game": "cyberpunk",
+        "card_count": 18,
+        "release_year": null
+      },
+      {
+        "set_id": "prr",
+        "name": "Pre-Release Beta",
+        "game": "cyberpunk",
+        "card_count": 11,
+        "release_year": null
+      },
+      {
+        "set_id": "s1p",
+        "name": "Set 1 Promos",
+        "game": "cyberpunk",
+        "card_count": 5,
+        "release_year": null
+      },
+      {
+        "set_id": "hst-beta",
+        "name": "The Heist - Beta Starter Deck",
+        "game": "cyberpunk",
+        "card_count": 20,
+        "release_year": null
+      },
+      {
+        "set_id": "hst-retail",
+        "name": "The Heist - Retail Starter Deck",
+        "game": "cyberpunk",
+        "card_count": 20,
+        "release_year": null
+      }
+    ],
+    "page": 2,
+    "page_size": 5,
+    "total": 12
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/cards/0908653a-ce24-4d7e-811e-78c2935bd822/sales",
+    "query": {
+      "page_size": "3"
+    },
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=900",
+    "etag": "W/\"cbe867ef3d926f95dce5187aa3f3dfa089b094a1\"",
+    "x-request-id": "5bd3e888-80f8-48f5-bbea-8c34561d278d"
+  },
+  "body": {
+    "data": {
+      "card_id": "0908653a-ce24-4d7e-811e-78c2935bd822",
+      "currency": "eur",
+      "filters": {
+        "grade": null,
+        "language": null,
+        "marketplace": null,
+        "period": "90d",
+        "finish": "standard",
+        "condition": null
+      },
+      "sales": [
+        {
+          "id": "01a181f8-6358-73ed-9638-6b8113180bbe",
+          "sold_date": "2026-10-28",
+          "marketplace": "ebay_au",
+          "grade": "RAW",
+          "finish": "standard",
+          "condition": null,
+          "language": "EN",
+          "language_source": "inferred",
+          "price_cents": 49874,
+          "price_formatted": "€498.74",
+          "native": {
+            "currency": "AUD",
+            "price_minor": 79040,
+            "shipping_minor": null,
+            "total_minor": 79040
+          },
+          "fx": {
+            "rate": 0.631,
+            "rate_date": "2026-10-28"
+          },
+          "format": "auction",
+          "bid_count": 6,
+          "best_offer_accepted": false,
+          "title": "The Pokémon Company Mega Charizard EX 125/094 Flashfire Full Art Holo EN",
+          "listing": {
+            "ebay_item_id": "960092058433",
+            "url": "https://www.ebay.com.au/itm/960092058433"
+          },
+          "match": {
+            "verdict": "likely",
+            "confidence": 75
+          }
+        },
+        {
+          "id": "01a181c6-6d1d-7f42-8cc5-6988accf7619",
+          "sold_date": "2026-10-28",
+          "marketplace": "ebay_de",
+          "grade": "RAW",
+          "finish": "standard",
+          "condition": null,
+          "language": "DE",
+          "language_source": "explicit",
+          "price_cents": 740,
+          "price_formatted": "€7.40",
+          "native": {
+            "currency": "EUR",
+            "price_minor": 740,
+            "shipping_minor": null,
+            "total_minor": 740
+          },
+          "fx": null,
+          "format": "fixed_price",
+          "bid_count": null,
+          "best_offer_accepted": true,
+          "title": "Pokémon Glurak EX - 125/197 - Karmesin und Purpur - Terakristall - Deutsch 2023",
+          "listing": {
+            "ebay_item_id": "318895317765",
+            "url": "https://www.ebay.de/itm/318895317765"
+          },
+          "match": {
+            "verdict": "likely",
+            "confidence": 75
+          }
+        },
+        {
+          "id": "01a18247-01e5-74a8-bd59-3f3211f9e40c",
+          "sold_date": "2026-10-27",
+          "marketplace": "ebay_us",
+          "grade": "RAW",
+          "finish": "standard",
+          "condition": "nm",
+          "language": "EN",
+          "language_source": "inferred",
+          "price_cents": 1679,
+          "price_formatted": "€16.79",
+          "native": {
+            "currency": "USD",
+            "price_minor": 1872,
+            "shipping_minor": 99,
+            "total_minor": 1971
+          },
+          "fx": {
+            "rate": 0.897,
+            "rate_date": "2026-10-28"
+          },
+          "format": "fixed_price",
+          "bid_count": null,
+          "best_offer_accepted": false,
+          "title": "Charizard ex Holofoil [ - 125/197]NM",
+          "listing": {
+            "ebay_item_id": "287648818450",
+            "url": "https://www.ebay.com/itm/287648818450"
+          },
+          "match": {
+            "verdict": "likely",
+            "confidence": 75
+          }
+        }
+      ]
+    },
+    "page": 1,
+    "page_size": 3,
+    "total": 546
+  }
+}

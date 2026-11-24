@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/catalog/games",
+    "query": {},
+    "body": null
+  },
+  "recorded": "2026-10-07",
+  "source": "api-data/docs/examples/err-key-required.json (live capture)",
+  "status": 401,
+  "headers": {
+    "content-type": "application/json",
+    "x-request-id": "f34ad03e-bc4b-4b17-b183-e1546ef0dfe6"
+  },
+  "body": {
+    "error": {
+      "code": "API_KEY_REQUIRED",
+      "message": "Missing API key. Send it in the X-API-Key header.",
+      "details": {
+        "next_step": "Get a free API key (no card needed): https://flipzi.io/account/register?product=data",
+        "signup_url": "https://flipzi.io/account/register?product=data"
+      },
+      "request_id": "f34ad03e-bc4b-4b17-b183-e1546ef0dfe6"
+    }
+  }
+}

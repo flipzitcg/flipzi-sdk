@@ -1,0 +1,240 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/cards/0908653a-ce24-4d7e-811e-78c2935bd822/printings",
+    "query": {},
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=900",
+    "etag": "W/\"dc18280edb5dca06afa0b50bd3fe5db7e4edbd33\"",
+    "x-request-id": "c30fa0d6-b0b9-4609-9570-05679c6d3c84"
+  },
+  "body": {
+    "data": {
+      "card_id": "0908653a-ce24-4d7e-811e-78c2935bd822",
+      "base_card_id": "0908653a-ce24-4d7e-811e-78c2935bd822",
+      "currency": "eur",
+      "count": 1,
+      "base": {
+        "id": "0908653a-ce24-4d7e-811e-78c2935bd822",
+        "name": "Charizard ex",
+        "game": "pokemon",
+        "set": {
+          "set_id": "sv03",
+          "name": "Obsidian Flames",
+          "code": "OBF"
+        },
+        "number": "125",
+        "rarity": "Double rare",
+        "types": [
+          "Darkness"
+        ],
+        "release_year": 2023,
+        "image_url": "https://images.flipzi.io/pokemon/0908653a-ce24-4d7e-811e-78c2935bd822/original.webp",
+        "slug": "charizard-ex-obsidian-flames-125",
+        "name_en": null,
+        "printing": null,
+        "printing_label": null,
+        "base_card_id": null,
+        "finishes": [],
+        "prices": {
+          "ebay": {
+            "standard": [
+              {
+                "marketplace": "ebay_uk",
+                "language": "EN",
+                "price_cents": 598,
+                "price_formatted": "€5.98",
+                "native": {
+                  "currency": "GBP",
+                  "price_minor": 498
+                },
+                "comps_30d": 42,
+                "sample_size": 78,
+                "last_sold": {
+                  "price_cents": 1140,
+                  "date": "2026-10-27"
+                },
+                "confidence": {
+                  "score": 79,
+                  "level": "high",
+                  "is_reliable": true
+                },
+                "updated_at": "2026-10-28T10:05:27Z"
+              },
+              {
+                "marketplace": "ebay_us",
+                "language": "EN",
+                "price_cents": 537,
+                "price_formatted": "€5.37",
+                "native": {
+                  "currency": "USD",
+                  "price_minor": 599
+                },
+                "comps_30d": 95,
+                "sample_size": 141,
+                "last_sold": {
+                  "price_cents": 720,
+                  "date": "2026-10-26"
+                },
+                "confidence": {
+                  "score": 78,
+                  "level": "high",
+                  "is_reliable": true
+                },
+                "updated_at": "2026-10-28T11:56:38Z"
+              },
+              {
+                "marketplace": "ebay_au",
+                "language": "EN",
+                "price_cents": 672,
+                "price_formatted": "€6.72",
+                "native": {
+                  "currency": "AUD",
+                  "price_minor": 1065
+                },
+                "comps_30d": 15,
+                "sample_size": 32,
+                "last_sold": {
+                  "price_cents": 791,
+                  "date": "2026-10-25"
+                },
+                "confidence": {
+                  "score": 77,
+                  "level": "high",
+                  "is_reliable": true
+                },
+                "updated_at": "2026-10-28T10:24:52Z"
+              },
+              {
+                "marketplace": "ebay_ca",
+                "language": "EN",
+                "price_cents": 574,
+                "price_formatted": "€5.74",
+                "native": {
+                  "currency": "CAD",
+                  "price_minor": 899
+                },
+                "comps_30d": 10,
+                "sample_size": 15,
+                "last_sold": {
+                  "price_cents": 574,
+                  "date": "2026-10-27"
+                },
+                "confidence": {
+                  "score": 86,
+                  "level": "high",
+                  "is_reliable": true
+                },
+                "updated_at": "2026-10-28T09:46:54Z"
+              },
+              {
+                "marketplace": "ebay_de",
+                "language": "DE",
+                "price_cents": 599,
+                "price_formatted": "€5.99",
+                "native": {
+                  "currency": "EUR",
+                  "price_minor": 599
+                },
+                "comps_30d": 19,
+                "sample_size": 30,
+                "last_sold": {
+                  "price_cents": 740,
+                  "date": "2026-10-28"
+                },
+                "confidence": {
+                  "score": 80,
+                  "level": "high",
+                  "is_reliable": true
+                },
+                "updated_at": "2026-10-28T09:15:31Z"
+              },
+              {
+                "marketplace": "ebay_de",
+                "language": "EN",
+                "price_cents": 599,
+                "price_formatted": "€5.99",
+                "native": {
+                  "currency": "EUR",
+                  "price_minor": 599
+                },
+                "comps_30d": 3,
+                "sample_size": 4,
+                "last_sold": {
+                  "price_cents": 999,
+                  "date": "2026-10-27"
+                },
+                "confidence": {
+                  "score": 54,
+                  "level": "medium",
+                  "is_reliable": true
+                },
+                "updated_at": "2026-10-28T09:15:31Z"
+              },
+              {
+                "marketplace": "ebay_fr",
+                "language": "FR",
+                "price_cents": 650,
+                "price_formatted": "€6.50",
+                "native": {
+                  "currency": "EUR",
+                  "price_minor": 650
+                },
+                "comps_30d": 4,
+                "sample_size": 7,
+                "last_sold": {
+                  "price_cents": 300,
+                  "date": "2026-10-23"
+                },
+                "confidence": {
+                  "score": 69,
+                  "level": "medium",
+                  "is_reliable": true
+                },
+                "updated_at": "2026-10-28T09:27:46Z"
+              }
+            ],
+            "finishes": {}
+          },
+          "tcgplayer": {
+            "standard": {
+              "price_cents": 503,
+              "price_formatted": "€5.03",
+              "market": "tcgplayer",
+              "valuation_type": "market_priority",
+              "confidence": {
+                "score": 100,
+                "level": "high",
+                "is_reliable": true
+              },
+              "updated_at": "2026-10-28T05:25:16Z"
+            },
+            "finishes": {}
+          },
+          "cardmarket": {
+            "standard": {
+              "price_cents": 250,
+              "price_formatted": "€2.50",
+              "market": "cardmarket",
+              "valuation_type": "market_priority",
+              "confidence": {
+                "score": 100,
+                "level": "high",
+                "is_reliable": true
+              },
+              "updated_at": "2026-10-28T05:25:16Z"
+            },
+            "finishes": {}
+          },
+          "unavailable": {}
+        }
+      },
+      "printings": []
+    }
+  }
+}

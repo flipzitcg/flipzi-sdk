@@ -1,0 +1,44 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/cards/0908653a-ce24-4d7e-811e-78c2935bd822/analytics",
+    "query": {},
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=300",
+    "etag": "W/\"423e3f76f695ba8f856ffbd9bb483d33cb475af2\"",
+    "x-request-id": "4396b732-8c69-473f-a71d-035807aeff42"
+  },
+  "body": {
+    "data": {
+      "card_id": "0908653a-ce24-4d7e-811e-78c2935bd822",
+      "grade": "RAW",
+      "currency": "eur",
+      "trend": {
+        "change_7d_pct": 0,
+        "change_30d_pct": 0,
+        "change_90d_pct": -21.88,
+        "direction": "flat"
+      },
+      "fair_value_cents": 377,
+      "volatility_30d": 0.0011,
+      "liquidity_score": 78,
+      "historical": {
+        "high_cents": 320,
+        "high_date": "2026-07-03",
+        "low_cents": 100,
+        "low_date": "2026-09-03",
+        "window_days": 363,
+        "data_points": 315
+      },
+      "confidence": {
+        "score": 100,
+        "level": "high"
+      }
+    }
+  }
+}

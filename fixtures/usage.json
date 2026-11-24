@@ -1,0 +1,33 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/meta/usage",
+    "query": {},
+    "body": null
+  },
+  "recorded": "2026-10-07",
+  "source": "api-data/docs/examples/usage.json (live capture)",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "body": {
+    "period": "2026-10",
+    "period_type": "month",
+    "used": 13,
+    "limit": 500,
+    "remaining": 487,
+    "plan": "sandbox",
+    "resets_in_s": 2094214,
+    "scope": "account",
+    "by_key": [
+      {
+        "key_id": "01a1178a-9792-7ab5-b4e6-610e5ad62913",
+        "prefix": "fz_live_",
+        "label": "b4-capture",
+        "revoked": false,
+        "used": 13
+      }
+    ]
+  }
+}

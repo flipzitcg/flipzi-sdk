@@ -1,0 +1,25 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/cards/00000000-0000-4000-8000-000000000000",
+    "query": {},
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 404,
+  "headers": {
+    "content-type": "application/json",
+    "x-request-id": "1fcec621-72e2-40e1-bacb-060c10839f15"
+  },
+  "body": {
+    "error": {
+      "code": "CARD_NOT_FOUND",
+      "message": "Card not found.",
+      "details": {
+        "next_step": "No card has that id. Find the current id by name with the search endpoint.",
+        "search": "/v1/cards/search?q=<card name>"
+      },
+      "request_id": "1fcec621-72e2-40e1-bacb-060c10839f15"
+    }
+  }
+}

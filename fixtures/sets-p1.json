@@ -1,0 +1,62 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/catalog/sets",
+    "query": {
+      "game": "cyberpunk",
+      "page_size": "5",
+      "page": "1"
+    },
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=300",
+    "etag": "W/\"6a3e6be43f0b3d175be4485b27af3fd91911630c\"",
+    "x-request-id": "d694cf8a-4037-4b28-95f0-5f81b97709e8"
+  },
+  "body": {
+    "data": [
+      {
+        "set_id": "bxt-beta",
+        "name": "Box Toppers - Beta",
+        "game": "cyberpunk",
+        "card_count": 6,
+        "release_year": null
+      },
+      {
+        "set_id": "bxt-retail",
+        "name": "Box Toppers - Retail",
+        "game": "cyberpunk",
+        "card_count": 6,
+        "release_year": null
+      },
+      {
+        "set_id": "eor01",
+        "name": "Edgerunner Open Season 1",
+        "game": "cyberpunk",
+        "card_count": 21,
+        "release_year": null
+      },
+      {
+        "set_id": "emp-beta",
+        "name": "Embracing Power - Beta Starter Deck",
+        "game": "cyberpunk",
+        "card_count": 20,
+        "release_year": null
+      },
+      {
+        "set_id": "emp-retail",
+        "name": "Embracing Power - Retail Starter Deck",
+        "game": "cyberpunk",
+        "card_count": 20,
+        "release_year": null
+      }
+    ],
+    "page": 1,
+    "page_size": 5,
+    "total": 12
+  }
+}

@@ -1,0 +1,491 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/cards/0908653a-ce24-4d7e-811e-78c2935bd822/marketplaces",
+    "query": {},
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=900",
+    "etag": "W/\"d46f5de812a6bea7a53d4bbf9677efb1ad0f28e0\"",
+    "x-request-id": "739095da-902c-4dae-a7ab-340603244ec5"
+  },
+  "body": {
+    "data": {
+      "card_id": "0908653a-ce24-4d7e-811e-78c2935bd822",
+      "currency": "eur",
+      "filters": {
+        "grade": null,
+        "language": null,
+        "marketplace": null,
+        "finish": "standard",
+        "condition": null
+      },
+      "published_marketplaces": [
+        "ebay_uk",
+        "ebay_us",
+        "ebay_au",
+        "ebay_ca",
+        "ebay_de",
+        "ebay_fr",
+        "ebay_it",
+        "ebay_es"
+      ],
+      "grades": [
+        {
+          "grade": "ACE_10",
+          "marketplaces": [
+            {
+              "marketplace": "ebay_uk",
+              "language": "EN",
+              "grade": "ACE_10",
+              "price_cents": 82800,
+              "price_formatted": "€828.00",
+              "native": {
+                "currency": "GBP",
+                "price_minor": 69000
+              },
+              "comps_7d": 1,
+              "comps_30d": 3,
+              "sample_size": 5,
+              "trimmed_count": 0,
+              "range_30d": {
+                "low_cents": 4565,
+                "high_cents": 102000
+              },
+              "last_sold": {
+                "price_cents": 4565,
+                "date": "2026-10-23"
+              },
+              "methodology_version": "2026.10",
+              "confidence": {
+                "score": 56,
+                "level": "medium",
+                "is_reliable": true
+              },
+              "updated_at": "2026-10-28T10:05:27Z"
+            }
+          ]
+        },
+        {
+          "grade": "CGC_10",
+          "marketplaces": [
+            {
+              "marketplace": "ebay_us",
+              "language": "EN",
+              "grade": "CGC_10",
+              "price_cents": 3409,
+              "price_formatted": "€34.09",
+              "native": {
+                "currency": "USD",
+                "price_minor": 3800
+              },
+              "comps_7d": 0,
+              "comps_30d": 3,
+              "sample_size": 8,
+              "trimmed_count": 2,
+              "range_30d": {
+                "low_cents": 3140,
+                "high_cents": 3588
+              },
+              "last_sold": {
+                "price_cents": 3409,
+                "date": "2026-10-11"
+              },
+              "methodology_version": "2026.10",
+              "confidence": {
+                "score": 67,
+                "level": "medium",
+                "is_reliable": true
+              },
+              "updated_at": "2026-10-28T11:56:38Z"
+            }
+          ]
+        },
+        {
+          "grade": "PSA_10",
+          "marketplaces": [
+            {
+              "marketplace": "ebay_us",
+              "language": "EN",
+              "grade": "PSA_10",
+              "price_cents": 8970,
+              "price_formatted": "€89.70",
+              "native": {
+                "currency": "USD",
+                "price_minor": 10000
+              },
+              "comps_7d": 6,
+              "comps_30d": 14,
+              "sample_size": 22,
+              "trimmed_count": 1,
+              "range_30d": {
+                "low_cents": 6728,
+                "high_cents": 11571
+              },
+              "last_sold": {
+                "price_cents": 10764,
+                "date": "2026-10-26"
+              },
+              "methodology_version": "2026.10",
+              "confidence": {
+                "score": 80,
+                "level": "high",
+                "is_reliable": true
+              },
+              "updated_at": "2026-10-28T11:56:38Z"
+            }
+          ]
+        },
+        {
+          "grade": "PSA_8",
+          "marketplaces": [
+            {
+              "marketplace": "ebay_ca",
+              "language": "EN",
+              "grade": "PSA_8",
+              "price_cents": 2555,
+              "price_formatted": "€25.55",
+              "native": {
+                "currency": "CAD",
+                "price_minor": 3999
+              },
+              "comps_7d": 1,
+              "comps_30d": 1,
+              "sample_size": 1,
+              "trimmed_count": 0,
+              "range_30d": {
+                "low_cents": 2555,
+                "high_cents": 2555
+              },
+              "last_sold": {
+                "price_cents": 2555,
+                "date": "2026-10-25"
+              },
+              "methodology_version": "2026.10",
+              "confidence": {
+                "score": 53,
+                "level": "medium",
+                "is_reliable": true
+              },
+              "updated_at": "2026-10-28T09:46:54Z"
+            }
+          ]
+        },
+        {
+          "grade": "PSA_9",
+          "marketplaces": [
+            {
+              "marketplace": "ebay_uk",
+              "language": "EN",
+              "grade": "PSA_9",
+              "price_cents": 2848,
+              "price_formatted": "€28.48",
+              "native": {
+                "currency": "GBP",
+                "price_minor": 2373
+              },
+              "comps_7d": 0,
+              "comps_30d": 2,
+              "sample_size": 3,
+              "trimmed_count": 0,
+              "range_30d": {
+                "low_cents": 2373,
+                "high_cents": 2848
+              },
+              "last_sold": {
+                "price_cents": 2848,
+                "date": "2026-10-14"
+              },
+              "methodology_version": "2026.10",
+              "confidence": {
+                "score": 51,
+                "level": "medium",
+                "is_reliable": true
+              },
+              "updated_at": "2026-10-28T10:05:27Z"
+            },
+            {
+              "marketplace": "ebay_us",
+              "language": "EN",
+              "grade": "PSA_9",
+              "price_cents": 1884,
+              "price_formatted": "€18.84",
+              "native": {
+                "currency": "USD",
+                "price_minor": 2100
+              },
+              "comps_7d": 3,
+              "comps_30d": 10,
+              "sample_size": 14,
+              "trimmed_count": 0,
+              "range_30d": {
+                "low_cents": 1211,
+                "high_cents": 4127
+              },
+              "last_sold": {
+                "price_cents": 1633,
+                "date": "2026-10-26"
+              },
+              "methodology_version": "2026.10",
+              "confidence": {
+                "score": 78,
+                "level": "high",
+                "is_reliable": true
+              },
+              "updated_at": "2026-10-28T11:56:38Z"
+            },
+            {
+              "marketplace": "ebay_au",
+              "language": "EN",
+              "grade": "PSA_9",
+              "price_cents": 3281,
+              "price_formatted": "€32.81",
+              "native": {
+                "currency": "AUD",
+                "price_minor": 5200
+              },
+              "comps_7d": 1,
+              "comps_30d": 1,
+              "sample_size": 1,
+              "trimmed_count": 0,
+              "range_30d": {
+                "low_cents": 3281,
+                "high_cents": 3281
+              },
+              "last_sold": {
+                "price_cents": 3281,
+                "date": "2026-10-24"
+              },
+              "methodology_version": "2026.10",
+              "confidence": {
+                "score": 52,
+                "level": "medium",
+                "is_reliable": true
+              },
+              "updated_at": "2026-10-28T10:24:52Z"
+            }
+          ]
+        },
+        {
+          "grade": "RAW",
+          "marketplaces": [
+            {
+              "marketplace": "ebay_uk",
+              "language": "EN",
+              "grade": "RAW",
+              "price_cents": 598,
+              "price_formatted": "€5.98",
+              "native": {
+                "currency": "GBP",
+                "price_minor": 498
+              },
+              "comps_7d": 9,
+              "comps_30d": 42,
+              "sample_size": 78,
+              "trimmed_count": 13,
+              "range_30d": {
+                "low_cents": 140,
+                "high_cents": 1232
+              },
+              "last_sold": {
+                "price_cents": 1140,
+                "date": "2026-10-27"
+              },
+              "methodology_version": "2026.10",
+              "confidence": {
+                "score": 79,
+                "level": "high",
+                "is_reliable": true
+              },
+              "updated_at": "2026-10-28T10:05:27Z"
+            },
+            {
+              "marketplace": "ebay_us",
+              "language": "EN",
+              "grade": "RAW",
+              "price_cents": 537,
+              "price_formatted": "€5.37",
+              "native": {
+                "currency": "USD",
+                "price_minor": 599
+              },
+              "comps_7d": 23,
+              "comps_30d": 95,
+              "sample_size": 141,
+              "trimmed_count": 18,
+              "range_30d": {
+                "low_cents": 89,
+                "high_cents": 977
+              },
+              "last_sold": {
+                "price_cents": 720,
+                "date": "2026-10-26"
+              },
+              "methodology_version": "2026.10",
+              "confidence": {
+                "score": 78,
+                "level": "high",
+                "is_reliable": true
+              },
+              "updated_at": "2026-10-28T11:56:38Z"
+            },
+            {
+              "marketplace": "ebay_au",
+              "language": "EN",
+              "grade": "RAW",
+              "price_cents": 672,
+              "price_formatted": "€6.72",
+              "native": {
+                "currency": "AUD",
+                "price_minor": 1065
+              },
+              "comps_7d": 3,
+              "comps_30d": 15,
+              "sample_size": 32,
+              "trimmed_count": 15,
+              "range_30d": {
+                "low_cents": 360,
+                "high_cents": 1262
+              },
+              "last_sold": {
+                "price_cents": 791,
+                "date": "2026-10-25"
+              },
+              "methodology_version": "2026.10",
+              "confidence": {
+                "score": 77,
+                "level": "high",
+                "is_reliable": true
+              },
+              "updated_at": "2026-10-28T10:24:52Z"
+            },
+            {
+              "marketplace": "ebay_ca",
+              "language": "EN",
+              "grade": "RAW",
+              "price_cents": 574,
+              "price_formatted": "€5.74",
+              "native": {
+                "currency": "CAD",
+                "price_minor": 899
+              },
+              "comps_7d": 2,
+              "comps_30d": 10,
+              "sample_size": 15,
+              "trimmed_count": 0,
+              "range_30d": {
+                "low_cents": 351,
+                "high_cents": 778
+              },
+              "last_sold": {
+                "price_cents": 574,
+                "date": "2026-10-27"
+              },
+              "methodology_version": "2026.10",
+              "confidence": {
+                "score": 86,
+                "level": "high",
+                "is_reliable": true
+              },
+              "updated_at": "2026-10-28T09:46:54Z"
+            },
+            {
+              "marketplace": "ebay_de",
+              "language": "DE",
+              "grade": "RAW",
+              "price_cents": 599,
+              "price_formatted": "€5.99",
+              "native": {
+                "currency": "EUR",
+                "price_minor": 599
+              },
+              "comps_7d": 6,
+              "comps_30d": 19,
+              "sample_size": 30,
+              "trimmed_count": 3,
+              "range_30d": {
+                "low_cents": 219,
+                "high_cents": 1199
+              },
+              "last_sold": {
+                "price_cents": 740,
+                "date": "2026-10-28"
+              },
+              "methodology_version": "2026.10",
+              "confidence": {
+                "score": 80,
+                "level": "high",
+                "is_reliable": true
+              },
+              "updated_at": "2026-10-28T09:15:31Z"
+            },
+            {
+              "marketplace": "ebay_de",
+              "language": "EN",
+              "grade": "RAW",
+              "price_cents": 599,
+              "price_formatted": "€5.99",
+              "native": {
+                "currency": "EUR",
+                "price_minor": 599
+              },
+              "comps_7d": 1,
+              "comps_30d": 3,
+              "sample_size": 4,
+              "trimmed_count": 0,
+              "range_30d": {
+                "low_cents": 200,
+                "high_cents": 999
+              },
+              "last_sold": {
+                "price_cents": 999,
+                "date": "2026-10-27"
+              },
+              "methodology_version": "2026.10",
+              "confidence": {
+                "score": 54,
+                "level": "medium",
+                "is_reliable": true
+              },
+              "updated_at": "2026-10-28T09:15:31Z"
+            },
+            {
+              "marketplace": "ebay_fr",
+              "language": "FR",
+              "grade": "RAW",
+              "price_cents": 650,
+              "price_formatted": "€6.50",
+              "native": {
+                "currency": "EUR",
+                "price_minor": 650
+              },
+              "comps_7d": 1,
+              "comps_30d": 4,
+              "sample_size": 7,
+              "trimmed_count": 2,
+              "range_30d": {
+                "low_cents": 300,
+                "high_cents": 1090
+              },
+              "last_sold": {
+                "price_cents": 300,
+                "date": "2026-10-23"
+              },
+              "methodology_version": "2026.10",
+              "confidence": {
+                "score": 69,
+                "level": "medium",
+                "is_reliable": true
+              },
+              "updated_at": "2026-10-28T09:27:46Z"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

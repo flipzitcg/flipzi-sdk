@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/cards/lookup",
+    "query": {
+      "pokemontcg_id": "sv3-125"
+    },
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 404,
+  "headers": {
+    "content-type": "application/json",
+    "x-request-id": "641c2ca9-9b2b-4b63-a5d6-ae929acc69be"
+  },
+  "body": {
+    "error": {
+      "code": "CARD_NOT_FOUND",
+      "message": "No Flipzi card for this pokemontcg.io id.",
+      "details": {
+        "pokemontcg_id": "sv3-125"
+      },
+      "request_id": "641c2ca9-9b2b-4b63-a5d6-ae929acc69be"
+    }
+  }
+}

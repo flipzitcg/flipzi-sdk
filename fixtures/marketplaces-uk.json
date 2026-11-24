@@ -1,0 +1,148 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/cards/0908653a-ce24-4d7e-811e-78c2935bd822/marketplaces",
+    "query": {
+      "marketplace": "ebay_uk"
+    },
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=900",
+    "etag": "W/\"d623fbe252527e4ad0980b96baa4c324f9f6e432\"",
+    "x-request-id": "997639de-a01f-4722-afcc-ec7f6c6934b7"
+  },
+  "body": {
+    "data": {
+      "card_id": "0908653a-ce24-4d7e-811e-78c2935bd822",
+      "currency": "eur",
+      "filters": {
+        "grade": null,
+        "language": null,
+        "marketplace": "ebay_uk",
+        "finish": "standard",
+        "condition": null
+      },
+      "published_marketplaces": [
+        "ebay_uk",
+        "ebay_us",
+        "ebay_au",
+        "ebay_ca",
+        "ebay_de",
+        "ebay_fr",
+        "ebay_it",
+        "ebay_es"
+      ],
+      "grades": [
+        {
+          "grade": "ACE_10",
+          "marketplaces": [
+            {
+              "marketplace": "ebay_uk",
+              "language": "EN",
+              "grade": "ACE_10",
+              "price_cents": 82800,
+              "price_formatted": "€828.00",
+              "native": {
+                "currency": "GBP",
+                "price_minor": 69000
+              },
+              "comps_7d": 1,
+              "comps_30d": 3,
+              "sample_size": 5,
+              "trimmed_count": 0,
+              "range_30d": {
+                "low_cents": 4565,
+                "high_cents": 102000
+              },
+              "last_sold": {
+                "price_cents": 4565,
+                "date": "2026-10-23"
+              },
+              "methodology_version": "2026.10",
+              "confidence": {
+                "score": 56,
+                "level": "medium",
+                "is_reliable": true
+              },
+              "updated_at": "2026-10-28T10:05:27Z"
+            }
+          ]
+        },
+        {
+          "grade": "PSA_9",
+          "marketplaces": [
+            {
+              "marketplace": "ebay_uk",
+              "language": "EN",
+              "grade": "PSA_9",
+              "price_cents": 2848,
+              "price_formatted": "€28.48",
+              "native": {
+                "currency": "GBP",
+                "price_minor": 2373
+              },
+              "comps_7d": 0,
+              "comps_30d": 2,
+              "sample_size": 3,
+              "trimmed_count": 0,
+              "range_30d": {
+                "low_cents": 2373,
+                "high_cents": 2848
+              },
+              "last_sold": {
+                "price_cents": 2848,
+                "date": "2026-10-14"
+              },
+              "methodology_version": "2026.10",
+              "confidence": {
+                "score": 51,
+                "level": "medium",
+                "is_reliable": true
+              },
+              "updated_at": "2026-10-28T10:05:27Z"
+            }
+          ]
+        },
+        {
+          "grade": "RAW",
+          "marketplaces": [
+            {
+              "marketplace": "ebay_uk",
+              "language": "EN",
+              "grade": "RAW",
+              "price_cents": 598,
+              "price_formatted": "€5.98",
+              "native": {
+                "currency": "GBP",
+                "price_minor": 498
+              },
+              "comps_7d": 9,
+              "comps_30d": 42,
+              "sample_size": 78,
+              "trimmed_count": 13,
+              "range_30d": {
+                "low_cents": 140,
+                "high_cents": 1232
+              },
+              "last_sold": {
+                "price_cents": 1140,
+                "date": "2026-10-27"
+              },
+              "methodology_version": "2026.10",
+              "confidence": {
+                "score": 79,
+                "level": "high",
+                "is_reliable": true
+              },
+              "updated_at": "2026-10-28T10:05:27Z"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

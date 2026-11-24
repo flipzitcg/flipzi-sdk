@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "flipzi"
+version = "0.8.0"
+description = "Official Python client for the Flipzi Data API: trading card prices, eBay sold comps, Cardmarket conditions, price history and market movers for Pokémon, Magic, Yu-Gi-Oh!, One Piece, Lorcana and more."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Flipzi", email = "hello@flipzi.io" }]
+requires-python = ">=3.9"
+dependencies = ["httpx>=0.23,<1"]
+keywords = ["flipzi", "tcg", "trading cards", "card prices", "pokemon", "pokemon tcg", "mtg", "yugioh", "one piece", "lorcana", "ebay", "sold prices", "cardmarket", "tcgplayer", "ebay sold", "api client", "sdk"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.urls]
+Homepage = "https://flipzi.io/docs/"
+Documentation = "https://flipzi.io/docs/"
+Repository = "https://github.com/flipzitcg/flipzi-sdk"
+Issues = "https://github.com/flipzitcg/flipzi-sdk/issues"
+Changelog = "https://github.com/flipzitcg/flipzi-sdk/blob/main/python/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pyyaml>=6", "mypy>=1.5", "build>=1", "twine>=5"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/flipzi"]
+
+[tool.hatch.build.targets.sdist]
+# Tests, spec and fixtures live in the monorepo (github.com/flipzitcg/flipzi-sdk), not the sdist.
+include = ["src/flipzi", "examples", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: hits the real API; runs only when FLIPZI_API_KEY is set"]
+
+[tool.mypy]
+# mypy no longer targets 3.9; tests/test_py39_syntax.py checks the 3.9 grammar.
+python_version = "3.10"
+strict = true
+files = ["src/flipzi"]

@@ -1,0 +1,193 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/catalog/sets/sv03/analytics",
+    "query": {
+      "game": "pokemon"
+    },
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=3600",
+    "etag": "W/\"9acdfad9a5bc816582c4a70092fc6902b143625f\"",
+    "x-request-id": "7513bd3c-f084-44a2-a32f-7e7f5a04fbea"
+  },
+  "body": {
+    "data": {
+      "set": {
+        "set_id": "sv03",
+        "game": "pokemon",
+        "card_count": 252,
+        "priced_cards": 252,
+        "coverage_pct": 100
+      },
+      "valuation": {
+        "total_cents": 76707,
+        "total_formatted": "€767.07",
+        "median_cents": 2,
+        "avg_cents": 304,
+        "min_cents": 2,
+        "max_cents": 11567
+      },
+      "freshness": {
+        "avg_confidence": 100,
+        "oldest_update": "2026-10-27T21:31:52Z",
+        "newest_update": "2026-10-28T05:25:20Z"
+      },
+      "movement": {
+        "7d": {
+          "change_pct": 2.75,
+          "cards_compared": 252,
+          "coverage_pct": 100
+        },
+        "30d": {
+          "change_pct": -8.04,
+          "cards_compared": 230,
+          "coverage_pct": 91.3
+        }
+      },
+      "movers": {
+        "window": "7d",
+        "gainers": [],
+        "losers": []
+      },
+      "most_valuable": [
+        {
+          "card_id": "01a10d7e-df42-7c59-865f-901fb48ae214",
+          "name": "Geeta (Regional Championships + Staff)",
+          "card_number": "188",
+          "rarity": "Rare",
+          "price_cents": 11567,
+          "price_formatted": "€115.67"
+        },
+        {
+          "card_id": "01a10d87-3c67-7859-99ea-4458464aba37",
+          "name": "Umbreon (EBGames Exclusive)",
+          "card_number": "130",
+          "rarity": "Uncommon",
+          "price_cents": 11516,
+          "price_formatted": "€115.16"
+        },
+        {
+          "card_id": "ef7b3eaa-e49a-4b5f-b539-ed1e96a15943",
+          "name": "Charizard ex",
+          "card_number": "223",
+          "rarity": "Special illustration rare",
+          "price_cents": 8000,
+          "price_formatted": "€80.00"
+        },
+        {
+          "card_id": "01a10d89-4789-73e4-b8e0-1faa299e4913",
+          "name": "Scizor (Pokemon Gym Promo)",
+          "card_number": "141",
+          "rarity": "Rare",
+          "price_cents": 7143,
+          "price_formatted": "€71.43"
+        },
+        {
+          "card_id": "01a10d88-7189-74a2-ba8e-e469ab178a9d",
+          "name": "Rowlet (Cosmos Holo)",
+          "card_number": "013",
+          "rarity": "Common",
+          "price_cents": 5299,
+          "price_formatted": "€52.99"
+        },
+        {
+          "card_id": "01a10d87-4bf3-7068-850c-dd88ccd4f678",
+          "name": "Umbreon (Obsidian Flames Stamped)",
+          "card_number": "130",
+          "rarity": "Uncommon",
+          "price_cents": 3204,
+          "price_formatted": "€32.04"
+        },
+        {
+          "card_id": "01a10d86-f736-7e57-9960-3744e547bc8d",
+          "name": "Umbreon (GameStop Exclusive)",
+          "card_number": "130",
+          "rarity": "Uncommon",
+          "price_cents": 3002,
+          "price_formatted": "€30.02"
+        },
+        {
+          "card_id": "110d9e8a-abc5-4eed-bfe7-8ac55a3ef1b9",
+          "name": "Charizard ex",
+          "card_number": "228",
+          "rarity": "Hyper rare",
+          "price_cents": 2699,
+          "price_formatted": "€26.99"
+        },
+        {
+          "card_id": "394bfae1-fc91-4ec0-b030-8aca23ba8256",
+          "name": "Cleffa",
+          "card_number": "202",
+          "rarity": "Illustration rare",
+          "price_cents": 2500,
+          "price_formatted": "€25.00"
+        },
+        {
+          "card_id": "7f11ae3c-1353-448a-8daa-2e7fe5b1e093",
+          "name": "Ninetales",
+          "card_number": "199",
+          "rarity": "Illustration rare",
+          "price_cents": 2499,
+          "price_formatted": "€24.99"
+        }
+      ],
+      "rarity_breakdown": [
+        {
+          "rarity": "Uncommon",
+          "count": 81,
+          "median_cents": 2,
+          "total_cents": 21331
+        },
+        {
+          "rarity": "Rare",
+          "count": 17,
+          "median_cents": 3,
+          "total_cents": 20454
+        },
+        {
+          "rarity": "Illustration rare",
+          "count": 12,
+          "median_cents": 800,
+          "total_cents": 11911
+        },
+        {
+          "rarity": "Special illustration rare",
+          "count": 6,
+          "median_cents": 350,
+          "total_cents": 10830
+        },
+        {
+          "rarity": "Common",
+          "count": 99,
+          "median_cents": 2,
+          "total_cents": 5762
+        },
+        {
+          "rarity": "Hyper rare",
+          "count": 3,
+          "median_cents": 200,
+          "total_cents": 2998
+        },
+        {
+          "rarity": "Ultra Rare",
+          "count": 12,
+          "median_cents": 95,
+          "total_cents": 2240
+        },
+        {
+          "rarity": "Double rare",
+          "count": 22,
+          "median_cents": 40,
+          "total_cents": 1181
+        }
+      ]
+    },
+    "currency": "eur",
+    "grade": "RAW"
+  }
+}

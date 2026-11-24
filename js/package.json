@@ -1,0 +1,79 @@
+{
+  "name": "flipzi",
+  "version": "0.8.0",
+  "description": "Official TypeScript/JavaScript client for the Flipzi Data API: trading card prices, eBay sold comps, Cardmarket conditions, price history and market movers for Pokémon, Magic, Yu-Gi-Oh!, One Piece, Lorcana and more.",
+  "license": "MIT",
+  "author": "Flipzi <hello@flipzi.io>",
+  "homepage": "https://flipzi.io/docs/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flipzitcg/flipzi-sdk.git",
+    "directory": "js"
+  },
+  "keywords": [
+    "flipzi",
+    "tcg",
+    "trading-cards",
+    "card-prices",
+    "pokemon",
+    "pokemon-tcg",
+    "mtg",
+    "yugioh",
+    "one-piece",
+    "lorcana",
+    "ebay",
+    "sold-prices",
+    "cardmarket",
+    "api-client",
+    "sdk",
+    "ebay-sold",
+    "tcgplayer"
+  ],
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/esm",
+    "dist/cjs",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "check:generated": "node scripts/generate.mjs --check",
+    "build": "rm -rf dist && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/postbuild.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "test:live": "npm run build && tsc -p tsconfig.test.json && node --test dist-test/test/live.test.js",
+    "record": "node scripts/record-fixtures.mjs",
+    "prepublishOnly": "npm run check:generated && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "openapi-typescript": "^7.4.0",
+    "typescript": "^5.6.0"
+  },
+  "bugs": {
+    "url": "https://github.com/flipzitcg/flipzi-sdk/issues",
+    "email": "hello@flipzi.io"
+  }
+}

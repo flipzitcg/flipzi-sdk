@@ -1,0 +1,63 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/cards/0908653a-ce24-4d7e-811e-78c2935bd822/cardmarket",
+    "query": {},
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=900",
+    "etag": "W/\"83240e647a4de3cd74655c10b23ccf4b4eba600b\"",
+    "x-request-id": "402a815a-3c6a-4fba-829d-a27e4b97e19b"
+  },
+  "body": {
+    "data": {
+      "card_id": "0908653a-ce24-4d7e-811e-78c2935bd822",
+      "marketplace": "cardmarket",
+      "currency": "EUR",
+      "coverage": "covered",
+      "last_fetched_at": "2026-10-28T11:01:37Z",
+      "stale_after_days": 60,
+      "languages": [
+        {
+          "language": "en",
+          "as_of": "2026-10-28T11:01:37Z",
+          "page_capped": true,
+          "offers_visible": 50,
+          "finishes": [
+            {
+              "finish": "standard",
+              "conditions": [
+                {
+                  "grade": "NM",
+                  "label": "Near Mint",
+                  "us_grade": "nm",
+                  "cheapest_cents": 250,
+                  "cheapest_formatted": "€2.50",
+                  "median_cents": 400,
+                  "median_formatted": "€4.00",
+                  "offers": 49,
+                  "quantity": 65
+                },
+                {
+                  "grade": "EX",
+                  "label": "Excellent",
+                  "us_grade": "lp",
+                  "cheapest_cents": 350,
+                  "cheapest_formatted": "€3.50",
+                  "median_cents": 350,
+                  "median_formatted": "€3.50",
+                  "offers": 1,
+                  "quantity": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

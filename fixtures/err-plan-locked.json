@@ -1,0 +1,30 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/cards/01a10d77-b8c4-7ddf-afdd-5f80f642f266/sold",
+    "query": {},
+    "body": null
+  },
+  "recorded": "2026-10-07",
+  "source": "api-data/docs/examples/err-plan-locked.json (live capture)",
+  "status": 403,
+  "headers": {
+    "content-type": "application/json",
+    "x-request-id": "6ec8776b-cc14-4a32-9d52-9c244d93e391"
+  },
+  "body": {
+    "error": {
+      "code": "PLAN_FEATURE_LOCKED",
+      "message": "Your plan does not include 'sold_comps'. Upgrade to use this endpoint.",
+      "details": {
+        "required_feature": "sold_comps",
+        "your_plan": "sandbox",
+        "upgrade_url": "https://flipzi.io/account/billing?product=data&plan=pro",
+        "next_plan": "pro",
+        "next_plan_includes": "sold_comps",
+        "next_step": "Upgrade to pro to use 'sold_comps': https://flipzi.io/account/billing?product=data&plan=pro"
+      },
+      "request_id": "6ec8776b-cc14-4a32-9d52-9c244d93e391"
+    }
+  }
+}

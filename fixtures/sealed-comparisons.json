@@ -1,0 +1,1011 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/sealed/comparisons",
+    "query": {
+      "game": "pokemon"
+    },
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=900",
+    "etag": "W/\"f2bc03452bded0da6d8b5159f6a578a66bb15373\"",
+    "x-request-id": "cb2b7ecd-3df3-4576-940e-acb27370eb85"
+  },
+  "body": {
+    "data": [
+      {
+        "id": "88640926-45aa-4dbc-8fed-5ce6fec8833f",
+        "slug": "destined-rivals",
+        "game": "pokemon",
+        "set_id": "destined-rivals",
+        "set_name": "Destined Rivals",
+        "name": "Destined Rivals Booster Box",
+        "pack_count": 36,
+        "currency": "EUR",
+        "box_price_cents": 32200,
+        "box_price_as_of": "2026-10-28T05:31:15Z",
+        "contents_value_cents": {
+          "low": 14587,
+          "base": 20466,
+          "high": 26344
+        },
+        "no_hit_floor_cents": 652,
+        "net_of_seller_fee_base_cents": 19443,
+        "ratio_pct": {
+          "low": 45.3,
+          "base": 63.6,
+          "high": 81.8
+        },
+        "coverage": {
+          "modeled_slots_pct": 84.9,
+          "priced_pct": 100,
+          "pool_cards": 244
+        },
+        "top_cards": [
+          {
+            "name": "Team Rocket's Mewtwo ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 37500,
+            "value_cents": 4909
+          },
+          {
+            "name": "Cynthia's Garchomp ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 18400,
+            "value_cents": 2408
+          },
+          {
+            "name": "Ethan's Ho-Oh ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 14999,
+            "value_cents": 1963
+          },
+          {
+            "name": "Team Rocket's Nidoking ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 9286,
+            "value_cents": 1216
+          },
+          {
+            "name": "Team Rocket's Moltres ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 9214,
+            "value_cents": 1206
+          },
+          {
+            "name": "Misty's Psyduck",
+            "tier": "Illustration Rare",
+            "price_cents": 5000,
+            "value_cents": 1017
+          },
+          {
+            "name": "Team Rocket's Crobat ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 4999,
+            "value_cents": 654
+          },
+          {
+            "name": "Ethan's Adventure",
+            "tier": "Special Illustration Rare",
+            "price_cents": 3749,
+            "value_cents": 491
+          }
+        ],
+        "methodology_version": 1,
+        "computed_at": "2026-10-28T07:25:02Z"
+      },
+      {
+        "id": "6cfcfafb-4f35-49e8-9b3c-866846647eee",
+        "slug": "journey-together",
+        "game": "pokemon",
+        "set_id": "journey-together",
+        "set_name": "Journey Together",
+        "name": "Journey Together Booster Box",
+        "pack_count": 36,
+        "currency": "EUR",
+        "box_price_cents": 18900,
+        "box_price_as_of": "2026-10-28T05:31:16Z",
+        "contents_value_cents": {
+          "low": 7800,
+          "base": 10716,
+          "high": 13631
+        },
+        "no_hit_floor_cents": 659,
+        "net_of_seller_fee_base_cents": 10180,
+        "ratio_pct": {
+          "low": 41.3,
+          "base": 56.7,
+          "high": 72.1
+        },
+        "coverage": {
+          "modeled_slots_pct": 84.9,
+          "priced_pct": 100,
+          "pool_cards": 190
+        },
+        "top_cards": [
+          {
+            "name": "Lillie's Clefairy ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 8696,
+            "value_cents": 2087
+          },
+          {
+            "name": "Salamence ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 4900,
+            "value_cents": 1176
+          },
+          {
+            "name": "N's Zoroark ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 3999,
+            "value_cents": 960
+          },
+          {
+            "name": "Articuno",
+            "tier": "Illustration Rare",
+            "price_cents": 1967,
+            "value_cents": 837
+          },
+          {
+            "name": "N's Reshiram",
+            "tier": "Illustration Rare",
+            "price_cents": 1700,
+            "value_cents": 723
+          },
+          {
+            "name": "Iono's Bellibolt ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 2999,
+            "value_cents": 720
+          },
+          {
+            "name": "Hop's Zacian ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 2790,
+            "value_cents": 670
+          },
+          {
+            "name": "Volcanion ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 2090,
+            "value_cents": 502
+          }
+        ],
+        "methodology_version": 1,
+        "computed_at": "2026-10-28T07:25:02Z"
+      },
+      {
+        "id": "59e15bbf-ba2e-44a4-b2a7-69d6dc22ad9c",
+        "slug": "journey-together-18-pack",
+        "game": "pokemon",
+        "set_id": "journey-together",
+        "set_name": "Journey Together",
+        "name": "Journey Together Booster Box (18 Boosters)",
+        "pack_count": 18,
+        "currency": "EUR",
+        "box_price_cents": 10000,
+        "box_price_as_of": "2026-10-28T05:31:16Z",
+        "contents_value_cents": {
+          "low": 3900,
+          "base": 5358,
+          "high": 6816
+        },
+        "no_hit_floor_cents": 329,
+        "net_of_seller_fee_base_cents": 5090,
+        "ratio_pct": {
+          "low": 39,
+          "base": 53.6,
+          "high": 68.2
+        },
+        "coverage": {
+          "modeled_slots_pct": 84.9,
+          "priced_pct": 100,
+          "pool_cards": 190
+        },
+        "top_cards": [
+          {
+            "name": "Lillie's Clefairy ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 8696,
+            "value_cents": 1044
+          },
+          {
+            "name": "Salamence ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 4900,
+            "value_cents": 588
+          },
+          {
+            "name": "N's Zoroark ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 3999,
+            "value_cents": 480
+          },
+          {
+            "name": "Articuno",
+            "tier": "Illustration Rare",
+            "price_cents": 1967,
+            "value_cents": 418
+          },
+          {
+            "name": "N's Reshiram",
+            "tier": "Illustration Rare",
+            "price_cents": 1700,
+            "value_cents": 362
+          },
+          {
+            "name": "Iono's Bellibolt ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 2999,
+            "value_cents": 360
+          },
+          {
+            "name": "Hop's Zacian ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 2790,
+            "value_cents": 335
+          },
+          {
+            "name": "Volcanion ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 2090,
+            "value_cents": 251
+          }
+        ],
+        "methodology_version": 1,
+        "computed_at": "2026-10-28T07:25:02Z"
+      },
+      {
+        "id": "c60cb721-da4a-48cc-9cd5-f4490a7d3748",
+        "slug": "obsidian-flames",
+        "game": "pokemon",
+        "set_id": "obsidian-flames",
+        "set_name": "Obsidian Flames",
+        "name": "Obsidian Flames Booster Box",
+        "pack_count": 36,
+        "currency": "EUR",
+        "box_price_cents": 29990,
+        "box_price_as_of": "2026-10-28T05:31:19Z",
+        "contents_value_cents": {
+          "low": 6957,
+          "base": 9340,
+          "high": 11724
+        },
+        "no_hit_floor_cents": 620,
+        "net_of_seller_fee_base_cents": 8873,
+        "ratio_pct": {
+          "low": 23.2,
+          "base": 31.1,
+          "high": 39.1
+        },
+        "coverage": {
+          "modeled_slots_pct": 84.9,
+          "priced_pct": 100,
+          "pool_cards": 230
+        },
+        "top_cards": [
+          {
+            "name": "Charizard ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 8000,
+            "value_cents": 1920
+          },
+          {
+            "name": "Cleffa",
+            "tier": "Illustration Rare",
+            "price_cents": 2500,
+            "value_cents": 975
+          },
+          {
+            "name": "Ninetales",
+            "tier": "Illustration Rare",
+            "price_cents": 2499,
+            "value_cents": 975
+          },
+          {
+            "name": "Gloom",
+            "tier": "Illustration Rare",
+            "price_cents": 1620,
+            "value_cents": 632
+          },
+          {
+            "name": "Pidgey",
+            "tier": "Illustration Rare",
+            "price_cents": 1300,
+            "value_cents": 507
+          },
+          {
+            "name": "Pidgeot ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 1750,
+            "value_cents": 420
+          },
+          {
+            "name": "Charizard ex",
+            "tier": "Hyper Rare",
+            "price_cents": 2699,
+            "value_cents": 389
+          },
+          {
+            "name": "Scizor",
+            "tier": "Illustration Rare",
+            "price_cents": 988,
+            "value_cents": 385
+          }
+        ],
+        "methodology_version": 1,
+        "computed_at": "2026-10-28T07:25:02Z"
+      },
+      {
+        "id": "d68295ed-d75e-4b61-8c74-afb70fd5b1c7",
+        "slug": "paldea-evolved",
+        "game": "pokemon",
+        "set_id": "paldea-evolved",
+        "set_name": "Paldea Evolved",
+        "name": "Paldea Evolved Booster Box",
+        "pack_count": 36,
+        "currency": "EUR",
+        "box_price_cents": 31500,
+        "box_price_as_of": "2026-10-28T05:31:19Z",
+        "contents_value_cents": {
+          "low": 10120,
+          "base": 13952,
+          "high": 17785
+        },
+        "no_hit_floor_cents": 628,
+        "net_of_seller_fee_base_cents": 13254,
+        "ratio_pct": {
+          "low": 32.1,
+          "base": 44.3,
+          "high": 56.5
+        },
+        "coverage": {
+          "modeled_slots_pct": 84.9,
+          "priced_pct": 100,
+          "pool_cards": 279
+        },
+        "top_cards": [
+          {
+            "name": "Magikarp",
+            "tier": "Illustration Rare",
+            "price_cents": 23900,
+            "value_cents": 3107
+          },
+          {
+            "name": "Raichu",
+            "tier": "Illustration Rare",
+            "price_cents": 6899,
+            "value_cents": 897
+          },
+          {
+            "name": "Maushold",
+            "tier": "Illustration Rare",
+            "price_cents": 5500,
+            "value_cents": 715
+          },
+          {
+            "name": "Tyranitar",
+            "tier": "Illustration Rare",
+            "price_cents": 4250,
+            "value_cents": 552
+          },
+          {
+            "name": "Marill",
+            "tier": "Illustration Rare",
+            "price_cents": 3000,
+            "value_cents": 390
+          },
+          {
+            "name": "Chi-Yu ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 3499,
+            "value_cents": 336
+          },
+          {
+            "name": "Mismagius",
+            "tier": "Illustration Rare",
+            "price_cents": 2400,
+            "value_cents": 312
+          },
+          {
+            "name": "Sprigatito",
+            "tier": "Illustration Rare",
+            "price_cents": 2200,
+            "value_cents": 286
+          }
+        ],
+        "methodology_version": 1,
+        "computed_at": "2026-10-28T07:25:02Z"
+      },
+      {
+        "id": "10f6dcc5-cbe8-4c9d-9ea5-13042c515203",
+        "slug": "paldea-evolved-18-pack",
+        "game": "pokemon",
+        "set_id": "paldea-evolved",
+        "set_name": "Paldea Evolved",
+        "name": "Paldea Evolved Booster Box (18 Boosters)",
+        "pack_count": 18,
+        "currency": "EUR",
+        "box_price_cents": 21500,
+        "box_price_as_of": "2026-10-28T05:31:19Z",
+        "contents_value_cents": {
+          "low": 5060,
+          "base": 6976,
+          "high": 8892
+        },
+        "no_hit_floor_cents": 314,
+        "net_of_seller_fee_base_cents": 6627,
+        "ratio_pct": {
+          "low": 23.5,
+          "base": 32.4,
+          "high": 41.4
+        },
+        "coverage": {
+          "modeled_slots_pct": 84.9,
+          "priced_pct": 100,
+          "pool_cards": 279
+        },
+        "top_cards": [
+          {
+            "name": "Magikarp",
+            "tier": "Illustration Rare",
+            "price_cents": 23900,
+            "value_cents": 1553
+          },
+          {
+            "name": "Raichu",
+            "tier": "Illustration Rare",
+            "price_cents": 6899,
+            "value_cents": 448
+          },
+          {
+            "name": "Maushold",
+            "tier": "Illustration Rare",
+            "price_cents": 5500,
+            "value_cents": 357
+          },
+          {
+            "name": "Tyranitar",
+            "tier": "Illustration Rare",
+            "price_cents": 4250,
+            "value_cents": 276
+          },
+          {
+            "name": "Marill",
+            "tier": "Illustration Rare",
+            "price_cents": 3000,
+            "value_cents": 195
+          },
+          {
+            "name": "Chi-Yu ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 3499,
+            "value_cents": 168
+          },
+          {
+            "name": "Mismagius",
+            "tier": "Illustration Rare",
+            "price_cents": 2400,
+            "value_cents": 156
+          },
+          {
+            "name": "Sprigatito",
+            "tier": "Illustration Rare",
+            "price_cents": 2200,
+            "value_cents": 143
+          }
+        ],
+        "methodology_version": 1,
+        "computed_at": "2026-10-28T07:25:02Z"
+      },
+      {
+        "id": "7c938c1a-b11c-4435-abc4-d9f683686d3c",
+        "slug": "paradox-rift",
+        "game": "pokemon",
+        "set_id": "paradox-rift",
+        "set_name": "Paradox Rift",
+        "name": "Paradox Rift Booster Box",
+        "pack_count": 36,
+        "currency": "EUR",
+        "box_price_cents": 20000,
+        "box_price_as_of": "2026-10-28T05:31:18Z",
+        "contents_value_cents": {
+          "low": 6648,
+          "base": 9081,
+          "high": 11514
+        },
+        "no_hit_floor_cents": 603,
+        "net_of_seller_fee_base_cents": 8627,
+        "ratio_pct": {
+          "low": 33.2,
+          "base": 45.4,
+          "high": 57.6
+        },
+        "coverage": {
+          "modeled_slots_pct": 84.9,
+          "priced_pct": 100,
+          "pool_cards": 266
+        },
+        "top_cards": [
+          {
+            "name": "Groudon",
+            "tier": "Illustration Rare",
+            "price_cents": 8800,
+            "value_cents": 1211
+          },
+          {
+            "name": "Plusle",
+            "tier": "Illustration Rare",
+            "price_cents": 3099,
+            "value_cents": 427
+          },
+          {
+            "name": "Altaria ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 4300,
+            "value_cents": 413
+          },
+          {
+            "name": "Minun",
+            "tier": "Illustration Rare",
+            "price_cents": 2899,
+            "value_cents": 399
+          },
+          {
+            "name": "Morpeko",
+            "tier": "Illustration Rare",
+            "price_cents": 2850,
+            "value_cents": 392
+          },
+          {
+            "name": "Roaring Moon ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 2995,
+            "value_cents": 288
+          },
+          {
+            "name": "Yveltal",
+            "tier": "Illustration Rare",
+            "price_cents": 1750,
+            "value_cents": 241
+          },
+          {
+            "name": "Garchomp ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 2500,
+            "value_cents": 240
+          }
+        ],
+        "methodology_version": 1,
+        "computed_at": "2026-10-28T07:25:02Z"
+      },
+      {
+        "id": "65fc36d7-e89a-4d4f-90c6-b119ee074e06",
+        "slug": "scarlet-violet",
+        "game": "pokemon",
+        "set_id": "scarlet-violet",
+        "set_name": "Scarlet & Violet",
+        "name": "Scarlet & Violet Booster Box",
+        "pack_count": 36,
+        "currency": "EUR",
+        "box_price_cents": 20490,
+        "box_price_as_of": "2026-10-28T05:31:19Z",
+        "contents_value_cents": {
+          "low": 6790,
+          "base": 9292,
+          "high": 11794
+        },
+        "no_hit_floor_cents": 679,
+        "net_of_seller_fee_base_cents": 8827,
+        "ratio_pct": {
+          "low": 33.1,
+          "base": 45.3,
+          "high": 57.6
+        },
+        "coverage": {
+          "modeled_slots_pct": 84.9,
+          "priced_pct": 100,
+          "pool_cards": 258
+        },
+        "top_cards": [
+          {
+            "name": "Drowzee",
+            "tier": "Illustration Rare",
+            "price_cents": 5000,
+            "value_cents": 975
+          },
+          {
+            "name": "Gardevoir ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 5500,
+            "value_cents": 792
+          },
+          {
+            "name": "Slowpoke",
+            "tier": "Illustration Rare",
+            "price_cents": 3500,
+            "value_cents": 683
+          },
+          {
+            "name": "Ralts",
+            "tier": "Illustration Rare",
+            "price_cents": 3300,
+            "value_cents": 644
+          },
+          {
+            "name": "Kirlia",
+            "tier": "Illustration Rare",
+            "price_cents": 3000,
+            "value_cents": 585
+          },
+          {
+            "name": "Riolu",
+            "tier": "Illustration Rare",
+            "price_cents": 2299,
+            "value_cents": 448
+          },
+          {
+            "name": "Dondozo",
+            "tier": "Illustration Rare",
+            "price_cents": 1589,
+            "value_cents": 310
+          },
+          {
+            "name": "Greavard",
+            "tier": "Illustration Rare",
+            "price_cents": 1400,
+            "value_cents": 273
+          }
+        ],
+        "methodology_version": 1,
+        "computed_at": "2026-10-28T07:25:02Z"
+      },
+      {
+        "id": "5f968a9b-e1f3-49e9-b3cb-225ddcd35c04",
+        "slug": "stellar-crown",
+        "game": "pokemon",
+        "set_id": "stellar-crown",
+        "set_name": "Stellar Crown",
+        "name": "Stellar Crown Booster Box",
+        "pack_count": 36,
+        "currency": "EUR",
+        "box_price_cents": 23500,
+        "box_price_as_of": "2026-10-28T05:31:17Z",
+        "contents_value_cents": {
+          "low": 8313,
+          "base": 11382,
+          "high": 14451
+        },
+        "no_hit_floor_cents": 605,
+        "net_of_seller_fee_base_cents": 10813,
+        "ratio_pct": {
+          "low": 35.4,
+          "base": 48.4,
+          "high": 61.5
+        },
+        "coverage": {
+          "modeled_slots_pct": 84.9,
+          "priced_pct": 100,
+          "pool_cards": 172
+        },
+        "top_cards": [
+          {
+            "name": "Bulbasaur",
+            "tier": "Illustration Rare",
+            "price_cents": 7400,
+            "value_cents": 2664
+          },
+          {
+            "name": "Squirtle",
+            "tier": "Illustration Rare",
+            "price_cents": 7380,
+            "value_cents": 2657
+          },
+          {
+            "name": "Terapagos ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 2999,
+            "value_cents": 720
+          },
+          {
+            "name": "Dachsbun ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 2700,
+            "value_cents": 648
+          },
+          {
+            "name": "Hydrapple ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 2300,
+            "value_cents": 552
+          },
+          {
+            "name": "Galvantula ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 1450,
+            "value_cents": 348
+          },
+          {
+            "name": "Lacey",
+            "tier": "Special Illustration Rare",
+            "price_cents": 1400,
+            "value_cents": 336
+          },
+          {
+            "name": "Briar",
+            "tier": "Special Illustration Rare",
+            "price_cents": 1100,
+            "value_cents": 264
+          }
+        ],
+        "methodology_version": 1,
+        "computed_at": "2026-10-28T07:25:02Z"
+      },
+      {
+        "id": "5d80a007-5d9c-43ff-bc57-b78242880748",
+        "slug": "surging-sparks",
+        "game": "pokemon",
+        "set_id": "surging-sparks",
+        "set_name": "Surging Sparks",
+        "name": "Surging Sparks Booster Box",
+        "pack_count": 36,
+        "currency": "EUR",
+        "box_price_cents": 24000,
+        "box_price_as_of": "2026-10-28T05:31:16Z",
+        "contents_value_cents": {
+          "low": 10293,
+          "base": 14015,
+          "high": 17737
+        },
+        "no_hit_floor_cents": 601,
+        "net_of_seller_fee_base_cents": 13314,
+        "ratio_pct": {
+          "low": 42.9,
+          "base": 58.4,
+          "high": 73.9
+        },
+        "coverage": {
+          "modeled_slots_pct": 84.9,
+          "priced_pct": 100,
+          "pool_cards": 244
+        },
+        "top_cards": [
+          {
+            "name": "Pikachu ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 18500,
+            "value_cents": 2422
+          },
+          {
+            "name": "Latias ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 15799,
+            "value_cents": 2068
+          },
+          {
+            "name": "Milotic ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 9841,
+            "value_cents": 1288
+          },
+          {
+            "name": "Latios",
+            "tier": "Illustration Rare",
+            "price_cents": 3076,
+            "value_cents": 626
+          },
+          {
+            "name": "Pikachu ex",
+            "tier": "Hyper Rare",
+            "price_cents": 7200,
+            "value_cents": 518
+          },
+          {
+            "name": "Latias ex",
+            "tier": "Double Rare",
+            "price_cents": 547,
+            "value_cents": 438
+          },
+          {
+            "name": "Hydreigon ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 3199,
+            "value_cents": 419
+          },
+          {
+            "name": "Ceruledge",
+            "tier": "Illustration Rare",
+            "price_cents": 1773,
+            "value_cents": 361
+          }
+        ],
+        "methodology_version": 1,
+        "computed_at": "2026-10-28T07:25:02Z"
+      },
+      {
+        "id": "bc0964b5-f428-4c5d-9be7-00f9b2c34b1b",
+        "slug": "temporal-forces",
+        "game": "pokemon",
+        "set_id": "temporal-forces",
+        "set_name": "Temporal Forces",
+        "name": "Temporal Forces Booster Box",
+        "pack_count": 36,
+        "currency": "EUR",
+        "box_price_cents": 22999,
+        "box_price_as_of": "2026-10-28T05:31:17Z",
+        "contents_value_cents": {
+          "low": 9397,
+          "base": 12869,
+          "high": 16342
+        },
+        "no_hit_floor_cents": 606,
+        "net_of_seller_fee_base_cents": 12226,
+        "ratio_pct": {
+          "low": 40.9,
+          "base": 56,
+          "high": 71.1
+        },
+        "coverage": {
+          "modeled_slots_pct": 84.9,
+          "priced_pct": 100,
+          "pool_cards": 211
+        },
+        "top_cards": [
+          {
+            "name": "Gastly",
+            "tier": "Illustration Rare",
+            "price_cents": 6500,
+            "value_cents": 1383
+          },
+          {
+            "name": "Raging Bolt ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 5000,
+            "value_cents": 720
+          },
+          {
+            "name": "Morty's Conviction",
+            "tier": "Special Illustration Rare",
+            "price_cents": 4500,
+            "value_cents": 648
+          },
+          {
+            "name": "Deerling",
+            "tier": "Illustration Rare",
+            "price_cents": 2500,
+            "value_cents": 532
+          },
+          {
+            "name": "Metagross",
+            "tier": "Illustration Rare",
+            "price_cents": 2499,
+            "value_cents": 532
+          },
+          {
+            "name": "Sawsbuck",
+            "tier": "Illustration Rare",
+            "price_cents": 2500,
+            "value_cents": 532
+          },
+          {
+            "name": "Arbok",
+            "tier": "Illustration Rare",
+            "price_cents": 2400,
+            "value_cents": 511
+          },
+          {
+            "name": "Iron Crown ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 3449,
+            "value_cents": 497
+          }
+        ],
+        "methodology_version": 1,
+        "computed_at": "2026-10-28T07:25:02Z"
+      },
+      {
+        "id": "c31a02d9-4e9b-4d8b-9d11-24b0f59ca4b4",
+        "slug": "twilight-masquerade",
+        "game": "pokemon",
+        "set_id": "twilight-masquerade",
+        "set_name": "Twilight Masquerade",
+        "name": "Twilight Masquerade Booster Box",
+        "pack_count": 36,
+        "currency": "EUR",
+        "box_price_cents": 24800,
+        "box_price_as_of": "2026-10-28T05:31:17Z",
+        "contents_value_cents": {
+          "low": 9949,
+          "base": 13644,
+          "high": 17340
+        },
+        "no_hit_floor_cents": 665,
+        "net_of_seller_fee_base_cents": 12962,
+        "ratio_pct": {
+          "low": 40.1,
+          "base": 55,
+          "high": 69.9
+        },
+        "coverage": {
+          "modeled_slots_pct": 84.9,
+          "priced_pct": 100,
+          "pool_cards": 220
+        },
+        "top_cards": [
+          {
+            "name": "Greninja ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 23000,
+            "value_cents": 3011
+          },
+          {
+            "name": "Eevee",
+            "tier": "Illustration Rare",
+            "price_cents": 7257,
+            "value_cents": 1617
+          },
+          {
+            "name": "Perrin",
+            "tier": "Special Illustration Rare",
+            "price_cents": 9839,
+            "value_cents": 1288
+          },
+          {
+            "name": "Chansey",
+            "tier": "Illustration Rare",
+            "price_cents": 4000,
+            "value_cents": 891
+          },
+          {
+            "name": "Carmine",
+            "tier": "Special Illustration Rare",
+            "price_cents": 4100,
+            "value_cents": 537
+          },
+          {
+            "name": "Bloodmoon Ursaluna ex",
+            "tier": "Special Illustration Rare",
+            "price_cents": 2999,
+            "value_cents": 393
+          },
+          {
+            "name": "Hisuian Growlithe",
+            "tier": "Illustration Rare",
+            "price_cents": 1735,
+            "value_cents": 387
+          },
+          {
+            "name": "Lana's Aid",
+            "tier": "Special Illustration Rare",
+            "price_cents": 2946,
+            "value_cents": 386
+          }
+        ],
+        "methodology_version": 1,
+        "computed_at": "2026-10-28T07:25:02Z"
+      }
+    ],
+    "meta": {
+      "count": 12,
+      "game": "pokemon",
+      "set": null,
+      "data_as_of": "2026-10-28T07:25:02Z",
+      "stale": false,
+      "excluded": {
+        "non_english": 21,
+        "not_booster_box": 117,
+        "not_reviewed": 398,
+        "pack_count_unsupported": 8
+      },
+      "methodology_url": "https://flipzi.io/sealed-box-value/methodology/",
+      "basis": "Gross: cards valued at CardMarket EUR prices, compared with the gross box price. net_of_seller_fee_base_cents deducts the flat 5% CardMarket commission.",
+      "estimate": "Pull rates are estimates. low/high rescale the chase-rarity pull rates by 0.7 and 1.3: a sensitivity band, not a confidence interval and not a promise about any one box.",
+      "excluded_costs": "Shipping, VAT/import costs, seller fees on the box, grading, opening risk and resale liquidity are not included."
+    }
+  }
+}

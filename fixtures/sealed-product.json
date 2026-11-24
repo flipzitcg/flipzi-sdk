@@ -1,0 +1,44 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/sealed/8848ffde-266b-4aa9-a1d6-b6f2c3dbe2f8",
+    "query": {},
+    "body": null
+  },
+  "recorded": "2026-11-11",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=900"
+  },
+  "body": {
+    "data": {
+      "id": "8848ffde-266b-4aa9-a1d6-b6f2c3dbe2f8",
+      "game": "pokemon",
+      "name": "Destined Rivals Elite Trainer Box",
+      "type": "elite_trainer_box",
+      "set_id": "destined-rivals",
+      "set_name": "Destined Rivals",
+      "image_url": "https://images.flipzi.io/sealed_pokemon/22323/original.webp",
+      "cardmarket_product_id": 818585,
+      "tcgplayer_product_id": 624676,
+      "prices": [
+        {
+          "market": "cardmarket",
+          "price_cents": 9871,
+          "price_formatted": "€98.71",
+          "currency": "EUR",
+          "updated_at": "2026-11-11T05:35:07Z"
+        },
+        {
+          "market": "tcgplayer",
+          "price_cents": 9170,
+          "price_formatted": "€91.70",
+          "currency": "EUR",
+          "updated_at": "2026-11-11T05:35:07Z"
+        }
+      ],
+      "cardmarket_offers": true
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/catalog/sets",
+    "query": {
+      "game": "cyberpunk",
+      "page_size": "5",
+      "page": "3"
+    },
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=300",
+    "etag": "W/\"08164ddacb518b71ea9d4470652c070df672eda9\"",
+    "x-request-id": "e440ba4a-28fb-4be9-b72d-f14daae90b46"
+  },
+  "body": {
+    "data": [
+      {
+        "set_id": "wnc-beta",
+        "name": "Welcome to Night City - Beta",
+        "game": "cyberpunk",
+        "card_count": 172,
+        "release_year": null
+      },
+      {
+        "set_id": "wnc-retail",
+        "name": "Welcome to Night City - Retail",
+        "game": "cyberpunk",
+        "card_count": 141,
+        "release_year": null
+      }
+    ],
+    "page": 3,
+    "page_size": 5,
+    "total": 12
+  }
+}

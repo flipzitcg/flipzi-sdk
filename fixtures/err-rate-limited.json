@@ -1,0 +1,34 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/catalog/games",
+    "query": {},
+    "body": null
+  },
+  "recorded": "2026-10-07",
+  "source": "api-data/docs/examples/err-rate-limited.json (live capture)",
+  "status": 429,
+  "headers": {
+    "content-type": "application/json",
+    "retry-after": "60",
+    "x-request-id": "50750ace-2576-4f3d-9106-89ea44fc0089"
+  },
+  "body": {
+    "error": {
+      "code": "RATE_LIMITED",
+      "message": "Rate limit exceeded: 5 requests a minute on the sandbox plan. Retry in 60s.",
+      "details": {
+        "limit_per_min": 5,
+        "retry_after": 60,
+        "monthly_used": 26,
+        "monthly_limit": 500,
+        "your_plan": "sandbox",
+        "upgrade_url": "https://flipzi.io/account/billing?product=data&plan=basic",
+        "next_plan": "basic",
+        "next_plan_rate_per_min": 60,
+        "next_step": "Retry in 60s, or upgrade to basic for 60 requests a minute: https://flipzi.io/account/billing?product=data&plan=basic"
+      },
+      "request_id": "50750ace-2576-4f3d-9106-89ea44fc0089"
+    }
+  }
+}

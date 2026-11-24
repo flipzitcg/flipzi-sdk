@@ -1,0 +1,100 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/cards/0908653a-ce24-4d7e-811e-78c2935bd822/cardmarket/history",
+    "query": {
+      "days": "7"
+    },
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=900",
+    "etag": "W/\"07b4120efe1687ae07a617682c9c3448ac68c300\"",
+    "x-request-id": "e8608816-dd06-4c9f-a533-c12e5464a531"
+  },
+  "body": {
+    "data": {
+      "card_id": "0908653a-ce24-4d7e-811e-78c2935bd822",
+      "marketplace": "cardmarket",
+      "currency": "EUR",
+      "days": 7,
+      "languages": [
+        {
+          "language": "en",
+          "finishes": [
+            {
+              "finish": "standard",
+              "conditions": [
+                {
+                  "grade": "NM",
+                  "label": "Near Mint",
+                  "us_grade": "nm",
+                  "points": [
+                    {
+                      "date": "2026-10-21",
+                      "cheapest_cents": 299,
+                      "median_cents": 400,
+                      "offers": 49,
+                      "quantity": 62,
+                      "page_capped": true
+                    },
+                    {
+                      "date": "2026-10-26",
+                      "cheapest_cents": 250,
+                      "median_cents": 400,
+                      "offers": 49,
+                      "quantity": 63,
+                      "page_capped": true
+                    },
+                    {
+                      "date": "2026-10-28",
+                      "cheapest_cents": 250,
+                      "median_cents": 400,
+                      "offers": 49,
+                      "quantity": 65,
+                      "page_capped": true
+                    }
+                  ]
+                },
+                {
+                  "grade": "EX",
+                  "label": "Excellent",
+                  "us_grade": "lp",
+                  "points": [
+                    {
+                      "date": "2026-10-21",
+                      "cheapest_cents": 350,
+                      "median_cents": 350,
+                      "offers": 1,
+                      "quantity": 2,
+                      "page_capped": true
+                    },
+                    {
+                      "date": "2026-10-26",
+                      "cheapest_cents": 350,
+                      "median_cents": 350,
+                      "offers": 1,
+                      "quantity": 2,
+                      "page_capped": true
+                    },
+                    {
+                      "date": "2026-10-28",
+                      "cheapest_cents": 350,
+                      "median_cents": 350,
+                      "offers": 1,
+                      "quantity": 2,
+                      "page_capped": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

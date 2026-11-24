@@ -1,0 +1,157 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/market/movers",
+    "query": {
+      "game": "pokemon",
+      "limit": "3"
+    },
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=900",
+    "etag": "W/\"efe18727c2a622ae240c9957e032c07d9b81197c\"",
+    "x-request-id": "88ef3e7c-7836-4cda-b81f-21b7af5ce34a"
+  },
+  "body": {
+    "data": {
+      "gainers": [
+        {
+          "card_id": "86598b33-3080-449c-a0ad-d6fb83fc0e1e",
+          "name": "Cresselia",
+          "set_id": "dp4",
+          "set_name": "Great Encounters",
+          "card_number": "2",
+          "rarity": "Rare Holo",
+          "image_url": "https://images.flipzi.io/pokemon/86598b33-3080-449c-a0ad-d6fb83fc0e1e/original.webp",
+          "grade": "RAW",
+          "price_cents": 75000,
+          "price_formatted": "€750.00",
+          "previous_price_cents": 350,
+          "change_percent": 21328.57,
+          "confidence": {
+            "score": 100,
+            "level": "high",
+            "is_reliable": true
+          },
+          "updated_at": "2026-10-27T22:00:00Z"
+        },
+        {
+          "card_id": "7a096f55-d6b5-4444-ab53-86666f488551",
+          "name": "Mewtwo",
+          "set_id": "dp6",
+          "set_name": "Legends Awakened",
+          "card_number": "11",
+          "rarity": "Rare Holo",
+          "image_url": "https://images.flipzi.io/pokemon/7a096f55-d6b5-4444-ab53-86666f488551/original.webp",
+          "grade": "RAW",
+          "price_cents": 900100,
+          "price_formatted": "€9,001.00",
+          "previous_price_cents": 10000,
+          "change_percent": 8901,
+          "confidence": {
+            "score": 100,
+            "level": "high",
+            "is_reliable": true
+          },
+          "updated_at": "2026-10-27T22:00:00Z"
+        },
+        {
+          "card_id": "fdf26552-e6f7-46cf-90a1-0fe25a0b1f24",
+          "name": "Jirachi",
+          "set_id": "ex8",
+          "set_name": "Deoxys",
+          "card_number": "9",
+          "rarity": "Rare",
+          "image_url": "https://images.flipzi.io/pokemon/fdf26552-e6f7-46cf-90a1-0fe25a0b1f24/original.webp",
+          "grade": "RAW",
+          "price_cents": 800000,
+          "price_formatted": "€8,000.00",
+          "previous_price_cents": 14999,
+          "change_percent": 5233.69,
+          "confidence": {
+            "score": 100,
+            "level": "high",
+            "is_reliable": true
+          },
+          "updated_at": "2026-10-27T22:00:00Z"
+        }
+      ],
+      "losers": [
+        {
+          "card_id": "db8d39c7-9d7a-41b8-8e37-d39bb23c3f8c",
+          "name": "Zapdos ex",
+          "set_id": "np",
+          "set_name": "Nintendo Black Star Promos",
+          "card_number": "33",
+          "rarity": "Common",
+          "image_url": "https://images.flipzi.io/pokemon/db8d39c7-9d7a-41b8-8e37-d39bb23c3f8c/original.webp",
+          "grade": "RAW",
+          "price_cents": 15000,
+          "price_formatted": "€150.00",
+          "previous_price_cents": 450000,
+          "change_percent": -96.67,
+          "confidence": {
+            "score": 100,
+            "level": "high",
+            "is_reliable": true
+          },
+          "updated_at": "2026-10-27T22:00:00Z"
+        },
+        {
+          "card_id": "0ed5f53f-8ee8-4a45-8174-ac957aca3938",
+          "name": "Suicune ex",
+          "set_id": "ex4",
+          "set_name": "Team Magma vs Team Aqua",
+          "card_number": "94",
+          "rarity": "Rare",
+          "image_url": "https://images.flipzi.io/pokemon/0ed5f53f-8ee8-4a45-8174-ac957aca3938/original.webp",
+          "grade": "RAW",
+          "price_cents": 19700,
+          "price_formatted": "€197.00",
+          "previous_price_cents": 300000,
+          "change_percent": -93.43,
+          "confidence": {
+            "score": 100,
+            "level": "high",
+            "is_reliable": true
+          },
+          "updated_at": "2026-10-27T22:00:00Z"
+        },
+        {
+          "card_id": "f558db4f-30b9-405b-8acc-5a9f7e8ec65f",
+          "name": "Greninja & Zoroark GX",
+          "set_id": "sm10",
+          "set_name": "Unbroken Bonds",
+          "card_number": "201",
+          "rarity": "Ultra Rare",
+          "image_url": "https://images.flipzi.io/pokemon/f558db4f-30b9-405b-8acc-5a9f7e8ec65f/original.webp",
+          "grade": "PSA_10",
+          "price_cents": 210000,
+          "price_formatted": "€2,100.00",
+          "previous_price_cents": 3000000,
+          "change_percent": -93,
+          "confidence": {
+            "score": 100,
+            "level": "high",
+            "is_reliable": true
+          },
+          "updated_at": "2026-10-27T22:00:00Z"
+        }
+      ]
+    },
+    "game": "pokemon",
+    "set_id": null,
+    "window": "7d",
+    "currency": "eur",
+    "filters": {
+      "min_price_cents": 300,
+      "min_change_pct": 3,
+      "floor_price_cents": 300,
+      "floor_change_pct": 3
+    }
+  }
+}

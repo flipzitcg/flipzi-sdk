@@ -1,0 +1,47 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/cards/updates",
+    "query": {
+      "cursor": "eyJ0cyI6IjIwMjYtMTAtMjMgMDc6MjM6MjQuMjAxMTE1IiwiaWQiOiJiODBjNTMwYi1mMjAxLTRiNzUtOTY5MS03MTYxYzljMzBkYTgiLCJnIjoiQkdTXzkifQ",
+      "limit": "2"
+    },
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=30",
+    "etag": "W/\"3ec1e5ea982c7149b5d16a8878e75031a1870842\"",
+    "x-request-id": "e1220466-73d0-4ba1-971f-19383e6f848a"
+  },
+  "body": {
+    "data": [
+      {
+        "card_id": "03758860-26c7-485b-89d5-52418d57c40e",
+        "game": "pokemon",
+        "grade": "PSA_8",
+        "price_cents": 2500,
+        "updated_at": "2026-10-23 07:27:43.059259",
+        "printing": null,
+        "base_card_id": null
+      },
+      {
+        "card_id": "03758860-26c7-485b-89d5-52418d57c40e",
+        "game": "pokemon",
+        "grade": "PSA_9",
+        "price_cents": 3500,
+        "updated_at": "2026-10-23 07:27:43.063845",
+        "printing": null,
+        "base_card_id": null
+      }
+    ],
+    "currency": "eur",
+    "since": "2026-10-23 07:23:24.201115",
+    "count": 2,
+    "has_more": true,
+    "next_cursor": "eyJ0cyI6IjIwMjYtMTAtMjMgMDc6Mjc6NDMuMDYzODQ1IiwiaWQiOiIwMzc1ODg2MC0yNmM3LTQ4NWItODlkNS01MjQxOGQ1N2M0MGUiLCJnIjoiUFNBXzkifQ",
+    "server_time": "2026-10-28T17:29:39+02:00"
+  }
+}

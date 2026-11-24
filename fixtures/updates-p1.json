@@ -1,0 +1,48 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/cards/updates",
+    "query": {
+      "since": "2026-10-22T15:29:31Z",
+      "limit": "2",
+      "game": "pokemon"
+    },
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=30",
+    "etag": "W/\"96445c8fa3e08b0e94c3be863ba46a3ba619e248\"",
+    "x-request-id": "14843ed8-38e6-4a9b-b0a1-4cd58764388a"
+  },
+  "body": {
+    "data": [
+      {
+        "card_id": "f40143f1-47f4-4330-8f56-34cfd36416d9",
+        "game": "pokemon",
+        "grade": "CGC_8",
+        "price_cents": 10000,
+        "updated_at": "2026-10-23 07:22:09.648915",
+        "printing": null,
+        "base_card_id": null
+      },
+      {
+        "card_id": "b80c530b-f201-4b75-9691-7161c9c30da8",
+        "game": "pokemon",
+        "grade": "BGS_9",
+        "price_cents": 50000,
+        "updated_at": "2026-10-23 07:23:24.201115",
+        "printing": null,
+        "base_card_id": null
+      }
+    ],
+    "currency": "eur",
+    "since": "2026-10-22 15:29:31",
+    "count": 2,
+    "has_more": true,
+    "next_cursor": "eyJ0cyI6IjIwMjYtMTAtMjMgMDc6MjM6MjQuMjAxMTE1IiwiaWQiOiJiODBjNTMwYi1mMjAxLTRiNzUtOTY5MS03MTYxYzljMzBkYTgiLCJnIjoiQkdTXzkifQ",
+    "server_time": "2026-10-28T17:29:34+02:00"
+  }
+}

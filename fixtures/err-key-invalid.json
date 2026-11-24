@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/catalog/games",
+    "query": {},
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "source": "api-data/docs/examples/err-key-invalid.json (live capture)",
+  "status": 401,
+  "headers": {
+    "content-type": "application/json",
+    "x-request-id": "286c9cf3-dc3b-4841-851f-7496129d2c19"
+  },
+  "body": {
+    "error": {
+      "code": "API_KEY_INVALID",
+      "message": "Invalid, revoked, or suspended API key.",
+      "details": {},
+      "request_id": "286c9cf3-dc3b-4841-851f-7496129d2c19"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/cards/charizard",
+    "query": {},
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 422,
+  "headers": {
+    "content-type": "application/json",
+    "x-request-id": "efdaa9ff-7bd8-42c6-800b-937d238d8e5c"
+  },
+  "body": {
+    "error": {
+      "code": "INVALID_UUID",
+      "message": "card_id must be a valid UUID (or use ?id_type=external&source=).",
+      "details": {
+        "next_step": "card_id is the id returned by search, not the card name. Search by name first, then use the \"id\" of the result you want.",
+        "search": "/v1/cards/search?q=charizard"
+      },
+      "request_id": "efdaa9ff-7bd8-42c6-800b-937d238d8e5c"
+    }
+  }
+}

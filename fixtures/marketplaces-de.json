@@ -1,0 +1,108 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/cards/0908653a-ce24-4d7e-811e-78c2935bd822/marketplaces",
+    "query": {
+      "marketplace": "ebay_de"
+    },
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=900",
+    "etag": "W/\"a66344f8a5e8aafec74210402678a3d281753b4b\"",
+    "x-request-id": "e5a7abf9-9faf-46da-a84c-3b841adb627c"
+  },
+  "body": {
+    "data": {
+      "card_id": "0908653a-ce24-4d7e-811e-78c2935bd822",
+      "currency": "eur",
+      "filters": {
+        "grade": null,
+        "language": null,
+        "marketplace": "ebay_de",
+        "finish": "standard",
+        "condition": null
+      },
+      "published_marketplaces": [
+        "ebay_uk",
+        "ebay_us",
+        "ebay_au",
+        "ebay_ca",
+        "ebay_de",
+        "ebay_fr",
+        "ebay_it",
+        "ebay_es"
+      ],
+      "grades": [
+        {
+          "grade": "RAW",
+          "marketplaces": [
+            {
+              "marketplace": "ebay_de",
+              "language": "DE",
+              "grade": "RAW",
+              "price_cents": 599,
+              "price_formatted": "€5.99",
+              "native": {
+                "currency": "EUR",
+                "price_minor": 599
+              },
+              "comps_7d": 6,
+              "comps_30d": 19,
+              "sample_size": 30,
+              "trimmed_count": 3,
+              "range_30d": {
+                "low_cents": 219,
+                "high_cents": 1199
+              },
+              "last_sold": {
+                "price_cents": 740,
+                "date": "2026-10-28"
+              },
+              "methodology_version": "2026.10",
+              "confidence": {
+                "score": 80,
+                "level": "high",
+                "is_reliable": true
+              },
+              "updated_at": "2026-10-28T09:15:31Z"
+            },
+            {
+              "marketplace": "ebay_de",
+              "language": "EN",
+              "grade": "RAW",
+              "price_cents": 599,
+              "price_formatted": "€5.99",
+              "native": {
+                "currency": "EUR",
+                "price_minor": 599
+              },
+              "comps_7d": 1,
+              "comps_30d": 3,
+              "sample_size": 4,
+              "trimmed_count": 0,
+              "range_30d": {
+                "low_cents": 200,
+                "high_cents": 999
+              },
+              "last_sold": {
+                "price_cents": 999,
+                "date": "2026-10-27"
+              },
+              "methodology_version": "2026.10",
+              "confidence": {
+                "score": 54,
+                "level": "medium",
+                "is_reliable": true
+              },
+              "updated_at": "2026-10-28T09:15:31Z"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

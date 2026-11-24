@@ -1,0 +1,20 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/meta/health",
+    "query": {},
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "etag": "W/\"7dd56c8e52b491938b73f0f44d19a9d5794bacd2\"",
+    "x-request-id": "55c0538d-a29d-430e-82cd-9dbd41ac9a41"
+  },
+  "body": {
+    "status": "ok",
+    "version": "v1",
+    "time": "2026-10-28T15:29:31Z"
+  }
+}

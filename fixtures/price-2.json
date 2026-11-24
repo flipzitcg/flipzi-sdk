@@ -1,0 +1,399 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/cards/bae3729e-4d27-4c7e-adf6-b7a6477552fe/price",
+    "query": {},
+    "body": null
+  },
+  "recorded": "2026-10-28",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=300",
+    "etag": "W/\"334dfc2da9883e0f40db6a3fc85db597a2213dc4\"",
+    "x-request-id": "3f6a4063-9d6b-4ec4-ab30-8c0438fbc8b0"
+  },
+  "body": {
+    "data": {
+      "card_id": "bae3729e-4d27-4c7e-adf6-b7a6477552fe",
+      "currency": "eur",
+      "prices": [
+        {
+          "grade": "ACE_10",
+          "price_cents": 7034,
+          "price_formatted": "€70.34",
+          "source": "flipzi",
+          "market": "ebay",
+          "valuation_type": "market_priority",
+          "methodology_version": "2026.09",
+          "confidence": {
+            "score": 100,
+            "level": "high",
+            "is_reliable": true
+          },
+          "is_anomaly": false,
+          "updated_at": "2026-10-28T05:25:18Z",
+          "hours_ago": 10,
+          "observation_count": 1,
+          "market_range": {
+            "low_cents": 7034,
+            "high_cents": 7034
+          },
+          "markets": [
+            {
+              "market": "ebay",
+              "price_cents": 7034,
+              "confidence_score": 100,
+              "updated_at": "2026-10-28T05:25:18Z"
+            }
+          ]
+        },
+        {
+          "grade": "ACE_9",
+          "price_cents": 2845,
+          "price_formatted": "€28.45",
+          "source": "flipzi",
+          "market": "ebay",
+          "valuation_type": "market_priority",
+          "methodology_version": "2026.09",
+          "confidence": {
+            "score": 100,
+            "level": "high",
+            "is_reliable": true
+          },
+          "is_anomaly": false,
+          "updated_at": "2026-10-28T05:25:18Z",
+          "hours_ago": 10,
+          "observation_count": 1,
+          "market_range": {
+            "low_cents": 2845,
+            "high_cents": 2845
+          },
+          "markets": [
+            {
+              "market": "ebay",
+              "price_cents": 2845,
+              "confidence_score": 100,
+              "updated_at": "2026-10-28T05:25:18Z"
+            }
+          ]
+        },
+        {
+          "grade": "CGC_10",
+          "price_cents": 11000,
+          "price_formatted": "€110.00",
+          "source": "flipzi",
+          "market": "cardmarket",
+          "valuation_type": "market_priority",
+          "methodology_version": "2026.09",
+          "confidence": {
+            "score": 100,
+            "level": "high",
+            "is_reliable": true
+          },
+          "is_anomaly": false,
+          "updated_at": "2026-10-28T05:25:18Z",
+          "hours_ago": 10,
+          "observation_count": 2,
+          "market_range": {
+            "low_cents": 4889,
+            "high_cents": 11000
+          },
+          "markets": [
+            {
+              "market": "cardmarket",
+              "price_cents": 11000,
+              "confidence_score": 100,
+              "updated_at": "2026-10-28T05:25:18Z"
+            },
+            {
+              "market": "ebay",
+              "price_cents": 4889,
+              "confidence_score": 100,
+              "updated_at": "2026-10-28T05:25:18Z"
+            }
+          ]
+        },
+        {
+          "grade": "CGC_8",
+          "price_cents": 3000,
+          "price_formatted": "€30.00",
+          "source": "flipzi",
+          "market": "cardmarket",
+          "valuation_type": "market_priority",
+          "methodology_version": "2026.09",
+          "confidence": {
+            "score": 100,
+            "level": "high",
+            "is_reliable": true
+          },
+          "is_anomaly": false,
+          "updated_at": "2026-08-17T04:09:41Z",
+          "hours_ago": 1739,
+          "observation_count": 1,
+          "market_range": {
+            "low_cents": 3000,
+            "high_cents": 3000
+          },
+          "markets": [
+            {
+              "market": "cardmarket",
+              "price_cents": 3000,
+              "confidence_score": 100,
+              "updated_at": "2026-08-17T04:09:41Z"
+            }
+          ]
+        },
+        {
+          "grade": "CGC_9",
+          "price_cents": 4900,
+          "price_formatted": "€49.00",
+          "source": "flipzi",
+          "market": "cardmarket",
+          "valuation_type": "market_priority",
+          "methodology_version": "2026.09",
+          "confidence": {
+            "score": 100,
+            "level": "high",
+            "is_reliable": true
+          },
+          "is_anomaly": false,
+          "updated_at": "2026-05-14T04:24:09Z",
+          "hours_ago": 4019,
+          "observation_count": 2,
+          "market_range": {
+            "low_cents": 2491,
+            "high_cents": 4900
+          },
+          "markets": [
+            {
+              "market": "cardmarket",
+              "price_cents": 4900,
+              "confidence_score": 100,
+              "updated_at": "2026-05-14T04:24:09Z"
+            },
+            {
+              "market": "ebay",
+              "price_cents": 2491,
+              "confidence_score": 100,
+              "updated_at": "2026-10-28T05:25:18Z"
+            }
+          ]
+        },
+        {
+          "grade": "PSA_10",
+          "price_cents": 27000,
+          "price_formatted": "€270.00",
+          "source": "flipzi",
+          "market": "cardmarket",
+          "valuation_type": "market_priority",
+          "methodology_version": "2026.09",
+          "confidence": {
+            "score": 100,
+            "level": "high",
+            "is_reliable": true
+          },
+          "is_anomaly": false,
+          "updated_at": "2026-10-28T05:25:18Z",
+          "hours_ago": 10,
+          "observation_count": 2,
+          "market_range": {
+            "low_cents": 15269,
+            "high_cents": 27000
+          },
+          "markets": [
+            {
+              "market": "cardmarket",
+              "price_cents": 27000,
+              "confidence_score": 100,
+              "updated_at": "2026-10-28T05:25:18Z"
+            },
+            {
+              "market": "ebay",
+              "price_cents": 15269,
+              "confidence_score": 100,
+              "updated_at": "2026-10-28T05:25:18Z"
+            }
+          ]
+        },
+        {
+          "grade": "PSA_7",
+          "price_cents": 2380,
+          "price_formatted": "€23.80",
+          "source": "flipzi",
+          "market": "ebay",
+          "valuation_type": "market_priority",
+          "methodology_version": "2026.09",
+          "confidence": {
+            "score": 100,
+            "level": "high",
+            "is_reliable": true
+          },
+          "is_anomaly": false,
+          "updated_at": "2026-10-28T05:25:18Z",
+          "hours_ago": 10,
+          "observation_count": 1,
+          "market_range": {
+            "low_cents": 2380,
+            "high_cents": 2380
+          },
+          "markets": [
+            {
+              "market": "ebay",
+              "price_cents": 2380,
+              "confidence_score": 100,
+              "updated_at": "2026-10-28T05:25:18Z"
+            }
+          ]
+        },
+        {
+          "grade": "PSA_8",
+          "price_cents": 4900,
+          "price_formatted": "€49.00",
+          "source": "flipzi",
+          "market": "cardmarket",
+          "valuation_type": "market_priority",
+          "methodology_version": "2026.09",
+          "confidence": {
+            "score": 100,
+            "level": "high",
+            "is_reliable": true
+          },
+          "is_anomaly": false,
+          "updated_at": "2026-09-16T11:05:42Z",
+          "hours_ago": 1012,
+          "observation_count": 2,
+          "market_range": {
+            "low_cents": 2571,
+            "high_cents": 4900
+          },
+          "markets": [
+            {
+              "market": "cardmarket",
+              "price_cents": 4900,
+              "confidence_score": 100,
+              "updated_at": "2026-09-16T11:05:42Z"
+            },
+            {
+              "market": "ebay",
+              "price_cents": 2571,
+              "confidence_score": 100,
+              "updated_at": "2026-10-28T05:25:18Z"
+            }
+          ]
+        },
+        {
+          "grade": "PSA_9",
+          "price_cents": 4900,
+          "price_formatted": "€49.00",
+          "source": "flipzi",
+          "market": "cardmarket",
+          "valuation_type": "market_priority",
+          "methodology_version": "2026.09",
+          "confidence": {
+            "score": 100,
+            "level": "high",
+            "is_reliable": true
+          },
+          "is_anomaly": false,
+          "updated_at": "2026-10-28T05:25:18Z",
+          "hours_ago": 10,
+          "observation_count": 2,
+          "market_range": {
+            "low_cents": 3455,
+            "high_cents": 4900
+          },
+          "markets": [
+            {
+              "market": "cardmarket",
+              "price_cents": 4900,
+              "confidence_score": 100,
+              "updated_at": "2026-10-28T05:25:18Z"
+            },
+            {
+              "market": "ebay",
+              "price_cents": 3455,
+              "confidence_score": 100,
+              "updated_at": "2026-10-28T05:25:18Z"
+            }
+          ]
+        },
+        {
+          "grade": "RAW",
+          "price_cents": 1413,
+          "price_formatted": "€14.13",
+          "source": "flipzi",
+          "market": "cardmarket",
+          "valuation_type": "market_priority",
+          "methodology_version": "2026.09",
+          "confidence": {
+            "score": 100,
+            "level": "high",
+            "is_reliable": true
+          },
+          "is_anomaly": false,
+          "updated_at": "2026-10-28T05:25:18Z",
+          "hours_ago": 10,
+          "observation_count": 2,
+          "market_range": {
+            "low_cents": 1413,
+            "high_cents": 1823
+          },
+          "markets": [
+            {
+              "market": "cardmarket",
+              "price_cents": 1413,
+              "confidence_score": 100,
+              "updated_at": "2026-10-28T05:25:18Z"
+            },
+            {
+              "market": "tcgplayer",
+              "price_cents": 1823,
+              "confidence_score": 100,
+              "updated_at": "2026-10-28T05:25:18Z"
+            }
+          ],
+          "cardmarket_guide": {
+            "trend_cents": 1682,
+            "avg7_cents": 1296,
+            "avg30_cents": 1535,
+            "low_cents": 600,
+            "source_field": "trend",
+            "guide_date": "2026-10-28T01:45:21Z"
+          }
+        },
+        {
+          "grade": "TAG_10",
+          "price_cents": 11671,
+          "price_formatted": "€116.71",
+          "source": "flipzi",
+          "market": "ebay",
+          "valuation_type": "market_priority",
+          "methodology_version": "2026.09",
+          "confidence": {
+            "score": 100,
+            "level": "high",
+            "is_reliable": true
+          },
+          "is_anomaly": false,
+          "updated_at": "2026-10-28T05:25:18Z",
+          "hours_ago": 10,
+          "observation_count": 1,
+          "market_range": {
+            "low_cents": 11671,
+            "high_cents": 11671
+          },
+          "markets": [
+            {
+              "market": "ebay",
+              "price_cents": 11671,
+              "confidence_score": 100,
+              "updated_at": "2026-10-28T05:25:18Z"
+            }
+          ]
+        }
+      ],
+      "finishes": {}
+    }
+  }
+}

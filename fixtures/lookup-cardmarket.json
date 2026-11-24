@@ -1,0 +1,45 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/cards/lookup",
+    "query": {
+      "cardmarket_id": "869847"
+    },
+    "body": null
+  },
+  "recorded": "2026-11-02",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "private, max-age=300",
+    "x-request-id": "b18f1bbb-0837-41d9-9bf6-c3f153ea59cd"
+  },
+  "body": {
+    "data": {
+      "cardmarket_id": 869847,
+      "cards": [
+        {
+          "id": "5de14740-bdc0-4b23-9f40-16da2aad3761",
+          "name": "Slurpuff",
+          "game": "pokemon",
+          "set": {
+            "set_id": "me02.5",
+            "name": "Ascended Heroes",
+            "code": "ASC"
+          },
+          "number": "236",
+          "rarity": null,
+          "types": [],
+          "release_year": 2026,
+          "image_url": "https://images.flipzi.io/pokemon/me02_5-236/original.webp",
+          "slug": null,
+          "name_en": null,
+          "printing": null,
+          "printing_label": null,
+          "base_card_id": null,
+          "finishes": []
+        }
+      ]
+    }
+  }
+}
