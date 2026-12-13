@@ -1,0 +1,449 @@
+{
+    "request": {
+        "method": "POST",
+        "path": "/v1/collections/value",
+        "query": {},
+        "body": {
+            "items": [
+                {
+                    "name": "Charizard ex",
+                    "set": "Obsidian Flames",
+                    "number": "125",
+                    "condition": "Near Mint",
+                    "qty": 2,
+                    "purchase_price": "40.00",
+                    "purchase_currency": "EUR"
+                },
+                {
+                    "name": "Charizard ex",
+                    "set": "Obsidian Flames",
+                    "number": "125",
+                    "grade": "PSA 10"
+                },
+                {
+                    "ids": {
+                        "tcgplayer": "509001"
+                    },
+                    "condition": "Lightly Played"
+                },
+                {
+                    "name": "Pikachu"
+                },
+                {
+                    "name": "Dark Magician",
+                    "set": "Legend of Blue Eyes White Dragon"
+                },
+                {
+                    "name": "Totally Fake Card",
+                    "set": "Nowhere"
+                }
+            ]
+        }
+    },
+    "status": 200,
+    "plan": "pro",
+    "captured": "2026-12-12",
+    "abridged": false,
+    "source": "preview",
+    "body": {
+        "items": [
+            {
+                "row": 1,
+                "input": {
+                    "name": "Charizard ex",
+                    "set": "Obsidian Flames",
+                    "number": "125",
+                    "grade": null,
+                    "condition": "nm",
+                    "quantity": "2",
+                    "foil": false,
+                    "language": null
+                },
+                "status": "matched",
+                "confidence": 95,
+                "tier": "number_set",
+                "duplicate": false,
+                "card": {
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "name": "Charizard ex",
+                    "game": "pokemon",
+                    "set_id": "sv3",
+                    "set_code": "OBF",
+                    "set_name": "Obsidian Flames",
+                    "number": "125",
+                    "rarity": "Double Rare",
+                    "printing": null,
+                    "image_url": null
+                },
+                "grade": "RAW",
+                "condition": "nm",
+                "quantity": 2,
+                "unit_value": {
+                    "EUR": 4600,
+                    "USD": 5000
+                },
+                "line_value": {
+                    "EUR": 9200,
+                    "USD": 10000
+                },
+                "value_source": {
+                    "EUR": "flipzi_value",
+                    "USD": "flipzi_value"
+                },
+                "unpriced_reason": null,
+                "purchase": {
+                    "price": 4000,
+                    "currency": "EUR",
+                    "date": null
+                },
+                "line_cost": {
+                    "EUR": 8000,
+                    "USD": 8800
+                }
+            },
+            {
+                "row": 2,
+                "input": {
+                    "name": "Charizard ex",
+                    "set": "Obsidian Flames",
+                    "number": "125",
+                    "grade": "PSA 10",
+                    "condition": null,
+                    "quantity": null,
+                    "foil": false,
+                    "language": null
+                },
+                "status": "matched",
+                "confidence": 95,
+                "tier": "number_set",
+                "duplicate": false,
+                "card": {
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "name": "Charizard ex",
+                    "game": "pokemon",
+                    "set_id": "sv3",
+                    "set_code": "OBF",
+                    "set_name": "Obsidian Flames",
+                    "number": "125",
+                    "rarity": "Double Rare",
+                    "printing": null,
+                    "image_url": null
+                },
+                "grade": "PSA_10",
+                "condition": null,
+                "quantity": 1,
+                "unit_value": {
+                    "EUR": 30000,
+                    "USD": 32500
+                },
+                "line_value": {
+                    "EUR": 30000,
+                    "USD": 32500
+                },
+                "value_source": {
+                    "EUR": "ebay",
+                    "USD": "ebay"
+                },
+                "unpriced_reason": null,
+                "purchase": null,
+                "line_cost": null
+            },
+            {
+                "row": 3,
+                "input": {
+                    "name": null,
+                    "set": null,
+                    "number": null,
+                    "grade": null,
+                    "condition": "lp",
+                    "quantity": null,
+                    "foil": false,
+                    "language": null
+                },
+                "status": "matched",
+                "confidence": 100,
+                "tier": "tcgplayer_id",
+                "duplicate": false,
+                "card": {
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "name": "Charizard ex",
+                    "game": "pokemon",
+                    "set_id": "sv3",
+                    "set_code": "OBF",
+                    "set_name": "Obsidian Flames",
+                    "number": "125",
+                    "rarity": "Double Rare",
+                    "printing": null,
+                    "image_url": null
+                },
+                "grade": "RAW",
+                "condition": "lp",
+                "quantity": 1,
+                "unit_value": {
+                    "EUR": 3800,
+                    "USD": 4100
+                },
+                "line_value": {
+                    "EUR": 3800,
+                    "USD": 4100
+                },
+                "value_source": {
+                    "EUR": "flipzi_value",
+                    "USD": "flipzi_value"
+                },
+                "unpriced_reason": null,
+                "purchase": null,
+                "line_cost": null
+            },
+            {
+                "row": 4,
+                "input": {
+                    "name": "Pikachu",
+                    "set": null,
+                    "number": null,
+                    "grade": null,
+                    "condition": null,
+                    "quantity": null,
+                    "foil": false,
+                    "language": null
+                },
+                "status": "needs_review",
+                "confidence": 50,
+                "tier": "name",
+                "duplicate": false,
+                "card": {
+                    "id": "00000000-0000-4000-8000-000000000002",
+                    "name": "Pikachu",
+                    "game": "pokemon",
+                    "set_id": "base1",
+                    "set_code": "BS",
+                    "set_name": "Base Set",
+                    "number": "58",
+                    "rarity": "Common",
+                    "printing": null,
+                    "image_url": null
+                },
+                "grade": "RAW",
+                "condition": null,
+                "quantity": 1,
+                "unit_value": {
+                    "EUR": null,
+                    "USD": null
+                },
+                "line_value": {
+                    "EUR": null,
+                    "USD": null
+                },
+                "value_source": {
+                    "EUR": null,
+                    "USD": null
+                },
+                "unpriced_reason": "no_price",
+                "purchase": null,
+                "line_cost": null,
+                "candidates": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000002",
+                        "name": "Pikachu",
+                        "game": "pokemon",
+                        "set_id": null,
+                        "set_code": null,
+                        "set_name": "Base Set",
+                        "number": "58",
+                        "rarity": "Common",
+                        "printing": null,
+                        "image_url": null
+                    },
+                    {
+                        "id": "00000000-0000-4000-8000-000000000003",
+                        "name": "Pikachu",
+                        "game": "pokemon",
+                        "set_id": null,
+                        "set_code": null,
+                        "set_name": "Jungle",
+                        "number": "60",
+                        "rarity": "Common",
+                        "printing": null,
+                        "image_url": null
+                    },
+                    {
+                        "id": "00000000-0000-4000-8000-000000000004",
+                        "name": "Pikachu",
+                        "game": "pokemon",
+                        "set_id": null,
+                        "set_code": null,
+                        "set_name": "Base Set 2",
+                        "number": "87",
+                        "rarity": "Common",
+                        "printing": null,
+                        "image_url": null
+                    }
+                ]
+            },
+            {
+                "row": 5,
+                "input": {
+                    "name": "Dark Magician",
+                    "set": "Legend of Blue Eyes White Dragon",
+                    "number": null,
+                    "grade": null,
+                    "condition": null,
+                    "quantity": null,
+                    "foil": false,
+                    "language": null
+                },
+                "status": "matched",
+                "confidence": 90,
+                "tier": "name_set",
+                "duplicate": false,
+                "card": {
+                    "id": "00000000-0000-4000-8000-000000000021",
+                    "name": "Dark Magician",
+                    "game": "yugioh",
+                    "set_id": "lob",
+                    "set_code": "LOB",
+                    "set_name": "Legend of Blue Eyes White Dragon",
+                    "number": "LOB-005",
+                    "rarity": "Ultra Rare",
+                    "printing": null,
+                    "image_url": null
+                },
+                "grade": "RAW",
+                "condition": null,
+                "quantity": 1,
+                "unit_value": {
+                    "EUR": 900,
+                    "USD": 980
+                },
+                "line_value": {
+                    "EUR": 900,
+                    "USD": 980
+                },
+                "value_source": {
+                    "EUR": "cardmarket",
+                    "USD": "cardmarket"
+                },
+                "unpriced_reason": null,
+                "purchase": null,
+                "line_cost": null
+            }
+        ],
+        "unmatched": [
+            {
+                "row": 6,
+                "input": {
+                    "name": "Totally Fake Card",
+                    "set": "Nowhere",
+                    "number": null,
+                    "grade": null,
+                    "condition": null,
+                    "quantity": null,
+                    "foil": false,
+                    "language": null
+                },
+                "reason": "not_found",
+                "errors": [
+                    "Card not found: 'Totally Fake Card' in set 'Nowhere'"
+                ],
+                "suggestions": [],
+                "suggested_cards": [],
+                "fuzzy_searched": true
+            }
+        ],
+        "totals": {
+            "by_currency": {
+                "EUR": 43900,
+                "USD": 47580
+            },
+            "by_game": [
+                {
+                    "game": "pokemon",
+                    "EUR": 43000,
+                    "USD": 46600,
+                    "lines": 3,
+                    "cards": 4,
+                    "priced_cards": 4,
+                    "cost": {
+                        "EUR": 8000,
+                        "USD": 8800,
+                        "lines": 1
+                    },
+                    "gain": {
+                        "EUR": 1200,
+                        "USD": 1200,
+                        "lines": 1
+                    }
+                },
+                {
+                    "game": "yugioh",
+                    "EUR": 900,
+                    "USD": 980,
+                    "lines": 1,
+                    "cards": 1,
+                    "priced_cards": 1,
+                    "cost": {
+                        "EUR": 0,
+                        "USD": 0,
+                        "lines": 0
+                    },
+                    "gain": {
+                        "EUR": 0,
+                        "USD": 0,
+                        "lines": 0
+                    }
+                }
+            ],
+            "lines": 4,
+            "cards": 5,
+            "priced_cards": 5,
+            "cost": {
+                "EUR": 8000,
+                "USD": 8800,
+                "lines": 1
+            },
+            "gain": {
+                "EUR": 1200,
+                "USD": 1200,
+                "lines": 1
+            },
+            "needs_review": {
+                "EUR": 0,
+                "USD": 0,
+                "lines": 1,
+                "cards": 1,
+                "priced_cards": 0,
+                "cost": {
+                    "EUR": 0,
+                    "USD": 0,
+                    "lines": 0
+                },
+                "gain": {
+                    "EUR": 0,
+                    "USD": 0,
+                    "lines": 0
+                }
+            }
+        },
+        "meta": {
+            "input": "json",
+            "source": null,
+            "detected_source": null,
+            "source_warning": null,
+            "warnings": [],
+            "rows": 6,
+            "matched": 4,
+            "needs_review": 1,
+            "not_found": 1,
+            "invalid": 0,
+            "priced": 4,
+            "value_basis": "flipzi_value_then_current_price",
+            "confidence_threshold": 80,
+            "units": 1,
+            "row_cap": 1000,
+            "fuzzy_search_skipped": 0,
+            "eur_usd_rate": 1.1
+        }
+    },
+    "headers": {},
+    "note": "Copied from api-data/docs/examples (source: preview), not recorded by scripts/record-fixtures.mjs."
+}

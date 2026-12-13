@@ -1,0 +1,273 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/v1/cards/050d2cf0-f69a-419f-b95c-9255c6489061/supply",
+        "query": {
+            "language": "en"
+        },
+        "body": null
+    },
+    "status": 200,
+    "plan": "ultra",
+    "captured": "2026-12-10",
+    "abridged": false,
+    "source": "preview",
+    "body": {
+        "data": {
+            "card_id": "050d2cf0-f69a-419f-b95c-9255c6489061",
+            "marketplace": "cardmarket",
+            "currency": "EUR",
+            "coverage": "covered",
+            "condition": null,
+            "last_fetched_at": "2026-12-08T06:15:32Z",
+            "cardmarket_product_id": 273871,
+            "stale_after_days": 60,
+            "visible_cap": 50,
+            "languages": [
+                {
+                    "language": "en",
+                    "fetched_at": "2026-12-08T06:15:32Z",
+                    "page_capped": true,
+                    "offers_visible": 100,
+                    "near_mint_fill": true,
+                    "available_items": 958,
+                    "excluded_signed_altered": 0,
+                    "guide_low_cents": 199,
+                    "guide_low_formatted": "€1.99",
+                    "guide_trend_cents": 2065,
+                    "guide_trend_formatted": "€20.65",
+                    "totals": {
+                        "offers": 100,
+                        "quantity": 115,
+                        "seller_types": {
+                            "private": 65,
+                            "professional": 34,
+                            "powerseller": 1
+                        },
+                        "top_countries": [
+                            {
+                                "country": "NL",
+                                "name": "Netherlands",
+                                "offers": 22
+                            },
+                            {
+                                "country": "DE",
+                                "name": "Germany",
+                                "offers": 19
+                            },
+                            {
+                                "country": "GB",
+                                "name": "United Kingdom",
+                                "offers": 18
+                            },
+                            {
+                                "country": "DK",
+                                "name": "Denmark",
+                                "offers": 9
+                            },
+                            {
+                                "country": "BE",
+                                "name": "Belgium",
+                                "offers": 7
+                            }
+                        ]
+                    },
+                    "conditions": [
+                        {
+                            "finish": "standard",
+                            "grade": "MT",
+                            "label": "Mint",
+                            "us_grade": "nm",
+                            "offers": 3,
+                            "quantity": 3,
+                            "cheapest_cents": 3995,
+                            "cheapest_formatted": "€39.95",
+                            "median_cents": 4500,
+                            "median_formatted": "€45.00",
+                            "seller_types": {
+                                "private": 3,
+                                "professional": 0,
+                                "powerseller": 0
+                            },
+                            "top_countries": [
+                                {
+                                    "country": "BE",
+                                    "name": "Belgium",
+                                    "offers": 1
+                                },
+                                {
+                                    "country": "DK",
+                                    "name": "Denmark",
+                                    "offers": 1
+                                },
+                                {
+                                    "country": "DE",
+                                    "name": "Germany",
+                                    "offers": 1
+                                }
+                            ]
+                        },
+                        {
+                            "finish": "standard",
+                            "grade": "NM",
+                            "label": "Near Mint",
+                            "us_grade": "nm",
+                            "offers": 47,
+                            "quantity": 49,
+                            "cheapest_cents": 2595,
+                            "cheapest_formatted": "€25.95",
+                            "median_cents": 4750,
+                            "median_formatted": "€47.50",
+                            "seller_types": {
+                                "private": 33,
+                                "professional": 13,
+                                "powerseller": 1
+                            },
+                            "top_countries": [
+                                {
+                                    "country": "DE",
+                                    "name": "Germany",
+                                    "offers": 13
+                                },
+                                {
+                                    "country": "NL",
+                                    "name": "Netherlands",
+                                    "offers": 10
+                                },
+                                {
+                                    "country": "GB",
+                                    "name": "United Kingdom",
+                                    "offers": 10
+                                },
+                                {
+                                    "country": "IT",
+                                    "name": "Italy",
+                                    "offers": 4
+                                },
+                                {
+                                    "country": "BE",
+                                    "name": "Belgium",
+                                    "offers": 2
+                                }
+                            ]
+                        },
+                        {
+                            "finish": "standard",
+                            "grade": "LP",
+                            "label": "Light Played",
+                            "us_grade": "hp",
+                            "offers": 3,
+                            "quantity": 3,
+                            "cheapest_cents": 493,
+                            "cheapest_formatted": "€4.93",
+                            "median_cents": 493,
+                            "median_formatted": "€4.93",
+                            "seller_types": {
+                                "private": 2,
+                                "professional": 1,
+                                "powerseller": 0
+                            },
+                            "top_countries": [
+                                {
+                                    "country": "GB",
+                                    "name": "United Kingdom",
+                                    "offers": 3
+                                }
+                            ]
+                        },
+                        {
+                            "finish": "standard",
+                            "grade": "PL",
+                            "label": "Played",
+                            "us_grade": "hp",
+                            "offers": 20,
+                            "quantity": 24,
+                            "cheapest_cents": 350,
+                            "cheapest_formatted": "€3.50",
+                            "median_cents": 590,
+                            "median_formatted": "€5.90",
+                            "seller_types": {
+                                "private": 14,
+                                "professional": 6,
+                                "powerseller": 0
+                            },
+                            "top_countries": [
+                                {
+                                    "country": "NL",
+                                    "name": "Netherlands",
+                                    "offers": 8
+                                },
+                                {
+                                    "country": "BE",
+                                    "name": "Belgium",
+                                    "offers": 2
+                                },
+                                {
+                                    "country": "DK",
+                                    "name": "Denmark",
+                                    "offers": 2
+                                },
+                                {
+                                    "country": "FI",
+                                    "name": "Finland",
+                                    "offers": 2
+                                },
+                                {
+                                    "country": "FR",
+                                    "name": "France",
+                                    "offers": 1
+                                }
+                            ]
+                        },
+                        {
+                            "finish": "standard",
+                            "grade": "PO",
+                            "label": "Poor",
+                            "us_grade": "dmg",
+                            "offers": 27,
+                            "quantity": 36,
+                            "cheapest_cents": 295,
+                            "cheapest_formatted": "€2.95",
+                            "median_cents": 481,
+                            "median_formatted": "€4.81",
+                            "seller_types": {
+                                "private": 13,
+                                "professional": 14,
+                                "powerseller": 0
+                            },
+                            "top_countries": [
+                                {
+                                    "country": "DK",
+                                    "name": "Denmark",
+                                    "offers": 4
+                                },
+                                {
+                                    "country": "DE",
+                                    "name": "Germany",
+                                    "offers": 4
+                                },
+                                {
+                                    "country": "NL",
+                                    "name": "Netherlands",
+                                    "offers": 4
+                                },
+                                {
+                                    "country": "SE",
+                                    "name": "Sweden",
+                                    "offers": 4
+                                },
+                                {
+                                    "country": "GB",
+                                    "name": "United Kingdom",
+                                    "offers": 4
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "note": "Copied from api-data/docs/examples (source: preview), not recorded by scripts/record-fixtures.mjs.",
+    "headers": {}
+}

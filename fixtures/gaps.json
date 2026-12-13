@@ -1,0 +1,100 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/v1/market/gaps",
+        "query": {
+            "game": "pokemon",
+            "buy_region": "EU",
+            "sell_region": "US",
+            "sell_fee_pct": "12.9",
+            "ship_cents": "500",
+            "limit": "2"
+        },
+        "body": null
+    },
+    "status": 200,
+    "plan": "ultra",
+    "captured": "2026-12-11",
+    "abridged": false,
+    "source": "preview",
+    "body": {
+        "data": [
+            {
+                "card_id": "019a0000-0000-7000-8000-00000000000b",
+                "name": "Miraidon ex",
+                "set_id": "svp",
+                "set_name": "Scarlet & Violet Promos",
+                "card_number": "SVP 036",
+                "rarity": "Promo",
+                "image_url": null,
+                "buy": {
+                    "region": "EU",
+                    "price_cents": 8000,
+                    "basis": "sold",
+                    "evidence_count": 10
+                },
+                "sell": {
+                    "region": "US",
+                    "price_cents": 12480,
+                    "basis": "sold",
+                    "evidence_count": 11
+                },
+                "gap_cents": 4480,
+                "gap_pct": 56,
+                "net_gap_cents": 2370,
+                "net_gap_pct": 29.63,
+                "value_confidence": 83,
+                "as_of": "2026-12-11"
+            },
+            {
+                "card_id": "019a0000-0000-7000-8000-00000000000c",
+                "name": "Iono",
+                "set_id": "sv2",
+                "set_name": "Paldea Evolved",
+                "card_number": "254",
+                "rarity": "Special Illustration Rare",
+                "image_url": null,
+                "buy": {
+                    "region": "EU",
+                    "price_cents": 7000,
+                    "basis": "sold",
+                    "evidence_count": 9
+                },
+                "sell": {
+                    "region": "US",
+                    "price_cents": 10430,
+                    "basis": "sold",
+                    "evidence_count": 10
+                },
+                "gap_cents": 3430,
+                "gap_pct": 49,
+                "net_gap_cents": 1585,
+                "net_gap_pct": 22.64,
+                "value_confidence": 82,
+                "as_of": "2026-12-11"
+            }
+        ],
+        "game": "pokemon",
+        "buy_region": "EU",
+        "sell_region": "US",
+        "currency": "eur",
+        "sort": "gap_pct",
+        "costs": {
+            "sell_fee_pct": 12.9,
+            "ship_cents": 500
+        },
+        "filters": {
+            "min_gap_pct": 5,
+            "min_value_cents": 300,
+            "min_evidence": 1,
+            "floor_gap_pct": 5,
+            "floor_value_cents": 300,
+            "max_gap_pct": 300
+        },
+        "count": 2,
+        "has_more": true,
+        "next_cursor": "eyJ2IjoxLCJxIjoiYWVhODY0Mzc4ZWQzNDhkZSIsImsiOiIyMi42MzYxIiwiaWQiOiIwMTlhMDAwMC0wMDAwLTcwMDAtODAwMC0wMDAwMDAwMDAwMGMiLCJiIjoiRVUiLCJzIjoiVVMifQ"
+    },
+    "note": "Copied from api-data/docs/examples (source: preview), not recorded by scripts/record-fixtures.mjs.",
+    "headers": {}
+}

@@ -256,6 +256,20 @@ test('iterUpdates follows next_cursor', async () => {
   assert.equal(mock.seen[1]!.query['cursor'], (p1.body as { next_cursor: string }).next_cursor);
 });
 
+test('iterCrosswalk follows next_cursor past a short page', async () => {
+  const row = { external_id: '274349', card_id: CARD, game: 'pokemon', set_id: 'base1', number: '4', printing: null };
+  mock.route('GET /v1/crosswalk/cardmarket', (req) => {
+    const c = req.query['cursor'];
+    const page = c === undefined ? { data: [row], next_cursor: 'c1' } : c === 'c1' ? { data: [], next_cursor: 'c2' } : { data: [row], next_cursor: null };
+    return { status: 200, body: { ...page, source: 'cardmarket', game: 'pokemon', count: page.data.length, has_more: page.next_cursor !== null } };
+  });
+  const got = [];
+  for await (const r of flipzi.iterCrosswalk('cardmarket', { game: 'pokemon' })) got.push(r);
+  assert.equal(got.length, 2);
+  assert.deepEqual(mock.seen.map((s) => s.query['cursor']), [undefined, 'c1', 'c2']);
+  assert.equal(mock.seen[0]!.query['game'], 'pokemon');
+});
+
 test('iterSales pages over data.sales', async () => {
   const sales = (body('sales') as { data: { sales: unknown[] } }).data.sales;
   mock.route(`GET /v1/cards/${CARD}/sales`, (req) => {
@@ -384,4 +398,98 @@ test('seller_country reaches the Cardmarket routes (API 1.20.0)', async () => {
   assert.deepEqual(mock.seen[1]!.query, { seller_country: 'eu' });
   await flipzi.bulkCardmarket([CARD], { seller_country: ['eu', 'CH'] });
   assert.deepEqual(mock.seen[2]!.body, { seller_country: ['eu', 'CH'], card_ids: [CARD] });
+});
+
+// ---- Data API 1.34.0 endpoints (fixtures copied from api-data/docs/examples) ---------------
+
+const req = (name: string) => fixture(name).request;
+const pathId = (name: string, i = 3) => req(name).path.split('/')[i]!;
+
+test('1.34.0: one method per endpoint, each returning the recorded body', async () => {
+  const cases: Array<[string, () => Promise<unknown>]> = [
+    ['indices', () => flipzi.indices()],
+    ['index', () => flipzi.index('pokemon-500')],
+    ['index-history', () => flipzi.indexHistory('pokemon-500', { period: '30d' })],
+    ['supply', () => flipzi.supply(pathId('supply'), { language: 'en' } as never)],
+    ['value', () => flipzi.value(pathId('value'))],
+    ['liquidity', () => flipzi.liquidity(pathId('liquidity'))],
+    ['regions', () => flipzi.regions(pathId('regions'))],
+    ['grading-value', () => flipzi.gradingValue(pathId('grading-value'), { assumed_grade: '10' } as never)],
+    ['gaps', () => flipzi.gaps(req('gaps').query as never)],
+    ['bulk-value', () => flipzi.bulkValue((req('bulk-value').body as { card_ids: string[] }).card_ids)],
+    ['bulk-grading-value', () => flipzi.bulkGradingValue((req('bulk-grading-value').body as { card_ids: string[] }).card_ids)],
+    ['parse-title', () => flipzi.parseTitles((req('parse-title').body as { titles: string[] }).titles)],
+    ['webhooks-list', () => flipzi.webhooks()],
+    ['webhook-create', () => flipzi.createWebhook(req('webhook-create').body as never)],
+    ['webhook-update', () => flipzi.updateWebhook(pathId('webhook-update'), req('webhook-update').body as never)],
+    ['webhook-delete', () => flipzi.deleteWebhook(pathId('webhook-delete'))],
+    ['webhook-test', () => flipzi.testWebhook(pathId('webhook-test'))],
+    ['webhook-rotate', () => flipzi.rotateWebhookSecret(pathId('webhook-rotate'))],
+    ['webhook-deliveries', () => flipzi.webhookDeliveries(pathId('webhook-deliveries'))],
+    ['exports-list', () => flipzi.exports({ game: 'pokemon' })],
+    ['exports-download', () => flipzi.exportDownload('pokemon', 'latest')],
+    ['collection-sources', () => flipzi.collectionSources()],
+    ['collection-value', () => flipzi.valueCollection((req('collection-value').body as { items: never[] }).items)],
+  ];
+  for (const [name, call] of cases) {
+    mock.reset();
+    assert.deepEqual(await call(), body(name), name);
+    assert.equal(`${mock.seen[0]!.method} ${mock.seen[0]!.path}`, `${req(name).method} ${req(name).path}`, name);
+  }
+});
+
+test('include=liquidity reaches analytics and bulk analytics; movers takes sort', async () => {
+  mock.route(`GET /v1/cards/${CARD}/analytics`, () => ({ status: 200, body: { data: {} } }));
+  await flipzi.analytics(CARD, { include: 'liquidity' });
+  assert.equal(mock.seen[0]!.query['include'], 'liquidity');
+  mock.reset();
+  mock.route('POST /v1/cards/bulk/analytics', () => ({ status: 200, body: { data: [] } }));
+  await flipzi.bulkAnalytics([CARD], { include: 'liquidity' });
+  assert.equal((mock.seen[0]!.body as { include: string }).include, 'liquidity');
+  mock.reset();
+  mock.route('GET /v1/market/movers', () => ({ status: 200, body: { data: {} } }));
+  await flipzi.movers({ game: 'pokemon', sort: 'liquidity' });
+  assert.equal(mock.seen[0]!.query['sort'], 'liquidity');
+});
+
+test('parseTitles sends 50 titles a request and merges the pages', async () => {
+  mock.route('POST /v1/parse-title', (s) => ({
+    status: 200,
+    body: { data: (s.body as { titles: string[] }).titles.map((t) => ({ title: t })), meta: { game: 'pokemon' } },
+  }));
+  const titles = Array.from({ length: 120 }, (_, i) => `title ${i}`);
+  const res = await flipzi.parseTitles(titles, { game: 'pokemon' });
+  assert.deepEqual(mock.seen.map((s) => (s.body as { titles: string[] }).titles.length), [50, 50, 20]);
+  assert.equal((mock.seen[0]!.body as { game: string }).game, 'pokemon');
+  assert.equal(res.data?.length, 120);
+});
+
+test('bulkGradingValue never sends more than 100 ids a request', async () => {
+  mock.route('POST /v1/cards/bulk/grading-value', () => ({ status: 200, body: { data: [], not_found: [] } }));
+  const ids = Array.from({ length: 150 }, (_, i) => `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`);
+  await flipzi.bulkGradingValue(ids, {}, { chunkSize: 500 });
+  assert.deepEqual(mock.seen.map((s) => (s.body as { card_ids: string[] }).card_ids.length), [100, 50]);
+});
+
+test('valueCollection sends rows as JSON, a CSV as a multipart upload', async () => {
+  mock.route('POST /v1/collections/value', () => ({ status: 200, body: { items: [], unmatched: [], totals: {}, meta: {} } }));
+  await flipzi.valueCollection([{ name: 'Charizard ex', set: 'OBF', number: '125', quantity: 2 } as never]);
+  assert.equal(mock.seen[0]!.headers['content-type'], 'application/json');
+  assert.equal((mock.seen[0]!.body as { items: unknown[] }).items.length, 1);
+  mock.reset();
+  mock.route('POST /v1/collections/value', () => ({ status: 200, body: { items: [], unmatched: [], totals: {}, meta: {} } }));
+  await flipzi.valueCollection({ csv: 'Name,Set\nCharizard ex,OBF\n', source: 'collectr' });
+  assert.match(String(mock.seen[0]!.headers['content-type']), /^multipart\/form-data; boundary=/);
+  assert.match(String(mock.seen[0]!.body), /name="source"\r\n\r\ncollectr/);
+  assert.match(String(mock.seen[0]!.body), /Charizard ex,OBF/);
+});
+
+test('iterGaps follows next_cursor', async () => {
+  const q = req('gaps').query as Record<string, string>;
+  mock.enqueue('GET /v1/market/gaps', { status: 200, body: { data: [{ card_id: 'a' }, { card_id: 'b' }], next_cursor: 'c2' } });
+  mock.enqueue('GET /v1/market/gaps', { status: 200, body: { data: [{ card_id: 'c' }], next_cursor: null } });
+  const got: string[] = [];
+  for await (const g of flipzi.iterGaps(q as never)) got.push((g as { card_id: string }).card_id);
+  assert.deepEqual(got, ['a', 'b', 'c']);
+  assert.equal(mock.seen[1]!.query['cursor'], 'c2');
 });

@@ -1,0 +1,67 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/v1/cards/019a0000-0000-7000-8000-00000000000b/liquidity",
+        "query": {},
+        "body": null
+    },
+    "status": 200,
+    "plan": "pro",
+    "captured": "2026-12-12",
+    "abridged": false,
+    "source": "preview",
+    "body": {
+        "data": {
+            "card_id": "019a0000-0000-7000-8000-00000000000b",
+            "grade": "RAW",
+            "score": 74,
+            "band": "high",
+            "reason": null,
+            "sales": {
+                "last_7d": 6,
+                "last_30d": 24,
+                "last_90d": 67,
+                "ebay_90d": 65,
+                "auction_90d": 2
+            },
+            "sales_per_day": 0.795,
+            "supply": {
+                "units": 58,
+                "offers": 50,
+                "page_capped": true,
+                "as_of": "2026-12-03"
+            },
+            "days_to_clear_est": 72.5,
+            "days_to_clear_is_lower_bound": true,
+            "spread_pct": -5.2,
+            "components": {
+                "velocity": {
+                    "score": 71.2,
+                    "weight": 0.6,
+                    "rate_per_day": 0.795
+                },
+                "consistency": {
+                    "score": 100,
+                    "weight": 0.15,
+                    "weeks_with_sales": 13,
+                    "weeks": 13
+                },
+                "clearance": {
+                    "score": 40.9,
+                    "weight": 0.15
+                },
+                "spread": {
+                    "score": 100,
+                    "weight": 0.1
+                }
+            },
+            "flags": [
+                "supply_capped"
+            ],
+            "as_of": "2026-12-12",
+            "methodology_version": "v1"
+        }
+    },
+    "note": "Copied from api-data/docs/examples (source: preview), not recorded by scripts/record-fixtures.mjs.",
+    "headers": {}
+}

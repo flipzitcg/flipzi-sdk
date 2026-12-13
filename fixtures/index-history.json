@@ -1,0 +1,52 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/v1/indices/pokemon-500/history",
+        "query": {
+            "period": "30d"
+        },
+        "body": null
+    },
+    "status": 200,
+    "plan": "pro",
+    "captured": "2026-12-11",
+    "abridged": true,
+    "body": {
+        "data": {
+            "slug": "pokemon-500",
+            "name": "Flipzi Pokémon 500",
+            "base_date": "2024-03-31",
+            "base_value": 1000,
+            "period": "30d",
+            "points": [
+                {
+                    "date": "2026-12-08",
+                    "value": 1684.7,
+                    "change_1d": -0.0383
+                },
+                {
+                    "date": "2026-12-09",
+                    "value": 1686.59,
+                    "change_1d": 0.1125
+                },
+                {
+                    "date": "2026-12-10",
+                    "value": 1665.36,
+                    "change_1d": -1.2587
+                }
+            ],
+            "summary": {
+                "first": 1757.14,
+                "last": 1665.36,
+                "min": 1665.36,
+                "max": 1757.14,
+                "change_pct": -5.22
+            }
+        },
+        "meta": {
+            "methodology_url": "https://flipzi.io/indices/methodology/"
+        }
+    },
+    "note": "Copied from api-data/docs/examples (source: live), not recorded by scripts/record-fixtures.mjs.",
+    "headers": {}
+}

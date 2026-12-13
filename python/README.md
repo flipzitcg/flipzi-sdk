@@ -78,6 +78,7 @@ Every endpoint has one method. Each returns the API's JSON body as a dict, typed
 | `population(card_id)` | `GET /v1/cards/{card_id}/population` |
 | `auction_sales(card_id, ...)` / `iter_auction_sales(...)` | `GET /v1/cards/{card_id}/auction-sales` (Mega) |
 | `updates(since)` / `iter_updates(since)` | `GET /v1/cards/updates` |
+| `crosswalk(source, game)` / `iter_crosswalk(source, game)` | `GET /v1/crosswalk/{source}` (Ultra+) |
 | `movers(game, window=, direction=)` | `GET /v1/market/movers` |
 | `search_sealed(q, game=, type=, set_id=, priced=, ...)` / `iter_sealed(...)` | `GET /v1/sealed` |
 | `sealed_product(sealed_id, currency=)` | `GET /v1/sealed/{sealed_id}` |
@@ -87,6 +88,22 @@ Every endpoint has one method. Each returns the API's JSON body as a dict, typed
 | `bulk_prices(ids, grade=, currency=)` | `POST /v1/cards/bulk` |
 | `bulk_analytics(ids, ...)` | `POST /v1/cards/bulk/analytics` |
 | `bulk_cardmarket(ids, language=, seller_country=)` | `POST /v1/cards/bulk/cardmarket` |
+| `supply(card_id, language=)` | `GET /v1/cards/{card_id}/supply` (Ultra+) |
+| `value(card_id, grade=, condition=)` | `GET /v1/cards/{card_id}/value` (Pro+) |
+| `liquidity(card_id, grade=)` | `GET /v1/cards/{card_id}/liquidity` (Pro+) |
+| `regions(card_id, ...)` | `GET /v1/cards/{card_id}/regions` (Ultra+) |
+| `grading_value(card_id, ...)` | `GET /v1/cards/{card_id}/grading-value` (Ultra+) |
+| `gaps(game, ...)` / `iter_gaps(game, ...)` | `GET /v1/market/gaps` (Ultra+) |
+| `indices(game=, kind=)` | `GET /v1/indices` |
+| `index(slug)` | `GET /v1/indices/{slug}` |
+| `index_history(slug, period=)` | `GET /v1/indices/{slug}/history` |
+| `bulk_value(ids, ...)` | `POST /v1/cards/bulk/value` (Pro+) |
+| `bulk_grading_value(ids, ...)` | `POST /v1/cards/bulk/grading-value` (Ultra+, 100 ids a request) |
+| `parse_titles(titles, game=)` | `POST /v1/parse-title` (Pro+, sent 50 titles a request) |
+| `value_collection(rows)` / `value_collection(csv=, source=)` | `POST /v1/collections/value` (Pro+) |
+| `collection_sources()` | `GET /v1/collections/sources` |
+| `webhooks()`, `create_webhook(url, ...)`, `update_webhook(id, **changes)`, `delete_webhook(id)`, `test_webhook(id)`, `rotate_webhook_secret(id)`, `webhook_deliveries(id)` | `/v1/webhooks` (direct plans, Pro+) |
+| `exports(game=)` / `export_download(game, date)` | `GET /v1/exports` (Pro+) |
 | `request(method, path, params, json)` | anything else |
 
 Keyword arguments are the API's own parameter names (`page_size`, `grade`, `marketplace`),

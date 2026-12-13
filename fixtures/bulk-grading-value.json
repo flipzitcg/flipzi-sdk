@@ -1,0 +1,847 @@
+{
+    "request": {
+        "method": "POST",
+        "path": "/v1/cards/bulk/grading-value",
+        "query": {},
+        "body": {
+            "card_ids": [
+                "019a0000-0000-7000-8000-00000000000a",
+                "019a0000-0000-7000-8000-00000000000b",
+                "00000000-0000-0000-0000-000000000000"
+            ],
+            "currency": "eur",
+            "assumed_grade": "9",
+            "selling_fee_pct": 13
+        }
+    },
+    "status": 200,
+    "plan": "ultra",
+    "captured": "2026-12-12",
+    "abridged": false,
+    "source": "preview",
+    "body": {
+        "data": [
+            {
+                "card_id": "019a0000-0000-7000-8000-00000000000a",
+                "game": "pokemon",
+                "currency": "EUR",
+                "raw": {
+                    "value": 9500,
+                    "source": "flipzi_value",
+                    "confidence": 84,
+                    "as_of": "2026-12-12"
+                },
+                "assumptions": {
+                    "shipping": 2000,
+                    "insurance_pct": 1,
+                    "selling_fee_pct": 13,
+                    "declared_value": null,
+                    "assumed_grade": "9"
+                },
+                "companies": [
+                    {
+                        "company": "PSA",
+                        "distribution": {
+                            "source": "assumed",
+                            "population_total": null,
+                            "as_of": null
+                        },
+                        "grades": [
+                            {
+                                "grade": "10",
+                                "key": "PSA_10",
+                                "probability": 0,
+                                "price": 42000,
+                                "price_basis": "observed",
+                                "floored_from": null,
+                                "source": "current_price",
+                                "market": "ebay",
+                                "sample_size": null,
+                                "price_confidence": 100,
+                                "profit_vs_raw": 23080
+                            },
+                            {
+                                "grade": "9",
+                                "key": "PSA_9",
+                                "probability": 1,
+                                "price": 14000,
+                                "price_basis": "observed",
+                                "floored_from": null,
+                                "source": "current_price",
+                                "market": "ebay",
+                                "sample_size": null,
+                                "price_confidence": 100,
+                                "profit_vs_raw": -1280
+                            },
+                            {
+                                "grade": "8",
+                                "key": "PSA_8",
+                                "probability": 0,
+                                "price": 9500,
+                                "price_basis": "observed",
+                                "floored_from": null,
+                                "source": "ebay_sold",
+                                "market": "ebay_uk",
+                                "sample_size": 6,
+                                "price_confidence": 80,
+                                "profit_vs_raw": -5195
+                            }
+                        ],
+                        "expected_sale_value": 14000,
+                        "ev_is_lower_bound": false,
+                        "unpriced_probability": 0,
+                        "declared_value": 14000,
+                        "service": {
+                            "name": "Value",
+                            "fee": 3055,
+                            "fee_native": 3299,
+                            "fee_currency": "USD",
+                            "max_declared_value": 46296,
+                            "turnaround_days": 65,
+                            "effective_from": "2026-01-01"
+                        },
+                        "services": [
+                            {
+                                "name": "Value",
+                                "fee": 3055,
+                                "fee_native": 3299,
+                                "fee_currency": "USD",
+                                "max_declared_value": 46296,
+                                "turnaround_days": 65,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Value Plus",
+                                "fee": 4629,
+                                "fee_native": 4999,
+                                "fee_currency": "USD",
+                                "max_declared_value": 46296,
+                                "turnaround_days": 45,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Value Max",
+                                "fee": 6018,
+                                "fee_native": 6499,
+                                "fee_currency": "USD",
+                                "max_declared_value": 92593,
+                                "turnaround_days": 35,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Regular",
+                                "fee": 7406,
+                                "fee_native": 7999,
+                                "fee_currency": "USD",
+                                "max_declared_value": 138889,
+                                "turnaround_days": 20,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Express",
+                                "fee": 13796,
+                                "fee_native": 14900,
+                                "fee_currency": "USD",
+                                "max_declared_value": 231481,
+                                "turnaround_days": 10,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Super Express",
+                                "fee": 27685,
+                                "fee_native": 29900,
+                                "fee_currency": "USD",
+                                "max_declared_value": 462963,
+                                "turnaround_days": 5,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Walk-Through",
+                                "fee": 46204,
+                                "fee_native": 49900,
+                                "fee_currency": "USD",
+                                "max_declared_value": 925926,
+                                "turnaround_days": 3,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Premium 1",
+                                "fee": 92500,
+                                "fee_native": 99900,
+                                "fee_currency": "USD",
+                                "max_declared_value": 2314815,
+                                "turnaround_days": 3,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Premium 3",
+                                "fee": 277685,
+                                "fee_native": 299900,
+                                "fee_currency": "USD",
+                                "max_declared_value": 9259259,
+                                "turnaround_days": 3,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            }
+                        ],
+                        "costs": {
+                            "grading_fee": 3055,
+                            "shipping": 2000,
+                            "insurance": 140,
+                            "total": 5195
+                        },
+                        "expected_profit": -1280,
+                        "break_even_grade": "10",
+                        "probability_at_or_above_break_even": 0,
+                        "confidence": 84,
+                        "confidence_factors": {
+                            "distribution": 1,
+                            "priced_share": 1,
+                            "price_confidence": 1,
+                            "raw_confidence": 0.84
+                        },
+                        "reason": null
+                    },
+                    {
+                        "company": "BGS",
+                        "distribution": {
+                            "source": "assumed",
+                            "population_total": null,
+                            "as_of": null
+                        },
+                        "grades": [
+                            {
+                                "grade": "10",
+                                "key": "BGS_10",
+                                "probability": 0,
+                                "price": 60000,
+                                "price_basis": "observed",
+                                "floored_from": null,
+                                "source": "auction_sales",
+                                "market": null,
+                                "sample_size": 3,
+                                "price_confidence": 60,
+                                "profit_vs_raw": 39993
+                            },
+                            {
+                                "grade": "9.5",
+                                "key": "BGS_9.5",
+                                "probability": 0,
+                                "price": 22000,
+                                "price_basis": "observed",
+                                "floored_from": null,
+                                "source": "current_price",
+                                "market": "ebay",
+                                "sample_size": null,
+                                "price_confidence": 100,
+                                "profit_vs_raw": 6933
+                            },
+                            {
+                                "grade": "9",
+                                "key": "BGS_9",
+                                "probability": 1,
+                                "price": null,
+                                "price_basis": "unpriced",
+                                "floored_from": null,
+                                "source": null,
+                                "market": null,
+                                "sample_size": null,
+                                "price_confidence": null,
+                                "profit_vs_raw": null
+                            }
+                        ],
+                        "expected_sale_value": null,
+                        "ev_is_lower_bound": false,
+                        "unpriced_probability": 1,
+                        "declared_value": 9500,
+                        "service": {
+                            "name": "Base",
+                            "fee": 1847,
+                            "fee_native": 1995,
+                            "fee_currency": "USD",
+                            "max_declared_value": 46296,
+                            "turnaround_days": 60,
+                            "effective_from": "2026-01-01"
+                        },
+                        "services": [
+                            {
+                                "name": "Base",
+                                "fee": 1847,
+                                "fee_native": 1995,
+                                "fee_currency": "USD",
+                                "max_declared_value": 46296,
+                                "turnaround_days": 60,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Standard",
+                                "fee": 3236,
+                                "fee_native": 3495,
+                                "fee_currency": "USD",
+                                "max_declared_value": 138889,
+                                "turnaround_days": 30,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Express",
+                                "fee": 7403,
+                                "fee_native": 7995,
+                                "fee_currency": "USD",
+                                "max_declared_value": 231481,
+                                "turnaround_days": 10,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Priority",
+                                "fee": 13884,
+                                "fee_native": 14995,
+                                "fee_currency": "USD",
+                                "max_declared_value": 462963,
+                                "turnaround_days": 5,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            }
+                        ],
+                        "costs": {
+                            "grading_fee": 1847,
+                            "shipping": 2000,
+                            "insurance": 95,
+                            "total": 3942
+                        },
+                        "expected_profit": null,
+                        "break_even_grade": "9.5",
+                        "probability_at_or_above_break_even": 0,
+                        "confidence": 0,
+                        "confidence_factors": {
+                            "distribution": 1,
+                            "priced_share": 0,
+                            "price_confidence": 0,
+                            "raw_confidence": 0.84
+                        },
+                        "reason": "insufficient_grade_prices"
+                    },
+                    {
+                        "company": "CGC",
+                        "distribution": {
+                            "source": "assumed",
+                            "population_total": null,
+                            "as_of": null
+                        },
+                        "grades": [
+                            {
+                                "grade": "10",
+                                "key": "CGC_10",
+                                "probability": 0,
+                                "price": 26000,
+                                "price_basis": "observed",
+                                "floored_from": null,
+                                "source": "current_price",
+                                "market": "ebay",
+                                "sample_size": null,
+                                "price_confidence": 100,
+                                "profit_vs_raw": 10593
+                            },
+                            {
+                                "grade": "9.5",
+                                "key": "CGC_9.5",
+                                "probability": 0,
+                                "price": 15000,
+                                "price_basis": "observed",
+                                "floored_from": null,
+                                "source": "current_price",
+                                "market": "ebay",
+                                "sample_size": null,
+                                "price_confidence": 90,
+                                "profit_vs_raw": 1023
+                            },
+                            {
+                                "grade": "9",
+                                "key": "CGC_9",
+                                "probability": 1,
+                                "price": null,
+                                "price_basis": "unpriced",
+                                "floored_from": null,
+                                "source": null,
+                                "market": null,
+                                "sample_size": null,
+                                "price_confidence": null,
+                                "profit_vs_raw": null
+                            }
+                        ],
+                        "expected_sale_value": null,
+                        "ev_is_lower_bound": false,
+                        "unpriced_probability": 1,
+                        "declared_value": 9500,
+                        "service": {
+                            "name": "Economy",
+                            "fee": 1667,
+                            "fee_native": 1800,
+                            "fee_currency": "USD",
+                            "max_declared_value": 92593,
+                            "turnaround_days": 20,
+                            "effective_from": "2026-01-01"
+                        },
+                        "services": [
+                            {
+                                "name": "Economy",
+                                "fee": 1667,
+                                "fee_native": 1800,
+                                "fee_currency": "USD",
+                                "max_declared_value": 92593,
+                                "turnaround_days": 20,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Standard",
+                                "fee": 5093,
+                                "fee_native": 5500,
+                                "fee_currency": "USD",
+                                "max_declared_value": 277778,
+                                "turnaround_days": 10,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Express",
+                                "fee": 9259,
+                                "fee_native": 10000,
+                                "fee_currency": "USD",
+                                "max_declared_value": 925926,
+                                "turnaround_days": 5,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "WalkThrough",
+                                "fee": 27778,
+                                "fee_native": 30000,
+                                "fee_currency": "USD",
+                                "max_declared_value": 2314815,
+                                "turnaround_days": 2,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            }
+                        ],
+                        "costs": {
+                            "grading_fee": 1667,
+                            "shipping": 2000,
+                            "insurance": 95,
+                            "total": 3762
+                        },
+                        "expected_profit": null,
+                        "break_even_grade": "9.5",
+                        "probability_at_or_above_break_even": 0,
+                        "confidence": 0,
+                        "confidence_factors": {
+                            "distribution": 1,
+                            "priced_share": 0,
+                            "price_confidence": 0,
+                            "raw_confidence": 0.84
+                        },
+                        "reason": "insufficient_grade_prices"
+                    }
+                ],
+                "highest_expected_profit": {
+                    "company": "PSA",
+                    "service": "Value",
+                    "expected_profit": -1280
+                },
+                "as_of": "2026-12-12",
+                "methodology_version": "grading-value-1"
+            },
+            {
+                "card_id": "019a0000-0000-7000-8000-00000000000b",
+                "game": "pokemon",
+                "currency": "EUR",
+                "raw": {
+                    "value": 1800,
+                    "source": "market_price",
+                    "confidence": 100,
+                    "as_of": "2026-12-12"
+                },
+                "assumptions": {
+                    "shipping": 2000,
+                    "insurance_pct": 1,
+                    "selling_fee_pct": 13,
+                    "declared_value": null,
+                    "assumed_grade": "9"
+                },
+                "companies": [
+                    {
+                        "company": "PSA",
+                        "distribution": {
+                            "source": "assumed",
+                            "population_total": null,
+                            "as_of": null
+                        },
+                        "grades": [
+                            {
+                                "grade": "10",
+                                "key": "PSA_10",
+                                "probability": 0,
+                                "price": 5200,
+                                "price_basis": "observed",
+                                "floored_from": null,
+                                "source": "current_price",
+                                "market": "ebay",
+                                "sample_size": null,
+                                "price_confidence": 100,
+                                "profit_vs_raw": -2121
+                            },
+                            {
+                                "grade": "9",
+                                "key": "PSA_9",
+                                "probability": 1,
+                                "price": 2400,
+                                "price_basis": "observed",
+                                "floored_from": null,
+                                "source": "current_price",
+                                "market": "ebay",
+                                "sample_size": null,
+                                "price_confidence": 80,
+                                "profit_vs_raw": -4557
+                            }
+                        ],
+                        "expected_sale_value": 2400,
+                        "ev_is_lower_bound": false,
+                        "unpriced_probability": 0,
+                        "declared_value": 2400,
+                        "service": {
+                            "name": "Value",
+                            "fee": 3055,
+                            "fee_native": 3299,
+                            "fee_currency": "USD",
+                            "max_declared_value": 46296,
+                            "turnaround_days": 65,
+                            "effective_from": "2026-01-01"
+                        },
+                        "services": [
+                            {
+                                "name": "Value",
+                                "fee": 3055,
+                                "fee_native": 3299,
+                                "fee_currency": "USD",
+                                "max_declared_value": 46296,
+                                "turnaround_days": 65,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Value Plus",
+                                "fee": 4629,
+                                "fee_native": 4999,
+                                "fee_currency": "USD",
+                                "max_declared_value": 46296,
+                                "turnaround_days": 45,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Value Max",
+                                "fee": 6018,
+                                "fee_native": 6499,
+                                "fee_currency": "USD",
+                                "max_declared_value": 92593,
+                                "turnaround_days": 35,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Regular",
+                                "fee": 7406,
+                                "fee_native": 7999,
+                                "fee_currency": "USD",
+                                "max_declared_value": 138889,
+                                "turnaround_days": 20,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Express",
+                                "fee": 13796,
+                                "fee_native": 14900,
+                                "fee_currency": "USD",
+                                "max_declared_value": 231481,
+                                "turnaround_days": 10,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Super Express",
+                                "fee": 27685,
+                                "fee_native": 29900,
+                                "fee_currency": "USD",
+                                "max_declared_value": 462963,
+                                "turnaround_days": 5,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Walk-Through",
+                                "fee": 46204,
+                                "fee_native": 49900,
+                                "fee_currency": "USD",
+                                "max_declared_value": 925926,
+                                "turnaround_days": 3,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Premium 1",
+                                "fee": 92500,
+                                "fee_native": 99900,
+                                "fee_currency": "USD",
+                                "max_declared_value": 2314815,
+                                "turnaround_days": 3,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Premium 3",
+                                "fee": 277685,
+                                "fee_native": 299900,
+                                "fee_currency": "USD",
+                                "max_declared_value": 9259259,
+                                "turnaround_days": 3,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            }
+                        ],
+                        "costs": {
+                            "grading_fee": 3055,
+                            "shipping": 2000,
+                            "insurance": 24,
+                            "total": 5079
+                        },
+                        "expected_profit": -4557,
+                        "break_even_grade": null,
+                        "probability_at_or_above_break_even": null,
+                        "confidence": 72,
+                        "confidence_factors": {
+                            "distribution": 1,
+                            "priced_share": 1,
+                            "price_confidence": 0.8,
+                            "raw_confidence": 0.9
+                        },
+                        "reason": null
+                    },
+                    {
+                        "company": "BGS",
+                        "distribution": {
+                            "source": "assumed",
+                            "population_total": null,
+                            "as_of": null
+                        },
+                        "grades": [
+                            {
+                                "grade": "9",
+                                "key": "BGS_9",
+                                "probability": 1,
+                                "price": null,
+                                "price_basis": "unpriced",
+                                "floored_from": null,
+                                "source": null,
+                                "market": null,
+                                "sample_size": null,
+                                "price_confidence": null,
+                                "profit_vs_raw": null
+                            }
+                        ],
+                        "expected_sale_value": null,
+                        "ev_is_lower_bound": false,
+                        "unpriced_probability": 1,
+                        "declared_value": 1800,
+                        "service": {
+                            "name": "Base",
+                            "fee": 1847,
+                            "fee_native": 1995,
+                            "fee_currency": "USD",
+                            "max_declared_value": 46296,
+                            "turnaround_days": 60,
+                            "effective_from": "2026-01-01"
+                        },
+                        "services": [
+                            {
+                                "name": "Base",
+                                "fee": 1847,
+                                "fee_native": 1995,
+                                "fee_currency": "USD",
+                                "max_declared_value": 46296,
+                                "turnaround_days": 60,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Standard",
+                                "fee": 3236,
+                                "fee_native": 3495,
+                                "fee_currency": "USD",
+                                "max_declared_value": 138889,
+                                "turnaround_days": 30,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Express",
+                                "fee": 7403,
+                                "fee_native": 7995,
+                                "fee_currency": "USD",
+                                "max_declared_value": 231481,
+                                "turnaround_days": 10,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Priority",
+                                "fee": 13884,
+                                "fee_native": 14995,
+                                "fee_currency": "USD",
+                                "max_declared_value": 462963,
+                                "turnaround_days": 5,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            }
+                        ],
+                        "costs": {
+                            "grading_fee": 1847,
+                            "shipping": 2000,
+                            "insurance": 18,
+                            "total": 3865
+                        },
+                        "expected_profit": null,
+                        "break_even_grade": null,
+                        "probability_at_or_above_break_even": null,
+                        "confidence": 0,
+                        "confidence_factors": {
+                            "distribution": 1,
+                            "priced_share": 0,
+                            "price_confidence": 0,
+                            "raw_confidence": 0.9
+                        },
+                        "reason": "insufficient_grade_prices"
+                    },
+                    {
+                        "company": "CGC",
+                        "distribution": {
+                            "source": "assumed",
+                            "population_total": null,
+                            "as_of": null
+                        },
+                        "grades": [
+                            {
+                                "grade": "9",
+                                "key": "CGC_9",
+                                "probability": 1,
+                                "price": null,
+                                "price_basis": "unpriced",
+                                "floored_from": null,
+                                "source": null,
+                                "market": null,
+                                "sample_size": null,
+                                "price_confidence": null,
+                                "profit_vs_raw": null
+                            }
+                        ],
+                        "expected_sale_value": null,
+                        "ev_is_lower_bound": false,
+                        "unpriced_probability": 1,
+                        "declared_value": 1800,
+                        "service": {
+                            "name": "Economy",
+                            "fee": 1667,
+                            "fee_native": 1800,
+                            "fee_currency": "USD",
+                            "max_declared_value": 92593,
+                            "turnaround_days": 20,
+                            "effective_from": "2026-01-01"
+                        },
+                        "services": [
+                            {
+                                "name": "Economy",
+                                "fee": 1667,
+                                "fee_native": 1800,
+                                "fee_currency": "USD",
+                                "max_declared_value": 92593,
+                                "turnaround_days": 20,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Standard",
+                                "fee": 5093,
+                                "fee_native": 5500,
+                                "fee_currency": "USD",
+                                "max_declared_value": 277778,
+                                "turnaround_days": 10,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "Express",
+                                "fee": 9259,
+                                "fee_native": 10000,
+                                "fee_currency": "USD",
+                                "max_declared_value": 925926,
+                                "turnaround_days": 5,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            },
+                            {
+                                "name": "WalkThrough",
+                                "fee": 27778,
+                                "fee_native": 30000,
+                                "fee_currency": "USD",
+                                "max_declared_value": 2314815,
+                                "turnaround_days": 2,
+                                "effective_from": "2026-01-01",
+                                "eligible": true
+                            }
+                        ],
+                        "costs": {
+                            "grading_fee": 1667,
+                            "shipping": 2000,
+                            "insurance": 18,
+                            "total": 3685
+                        },
+                        "expected_profit": null,
+                        "break_even_grade": null,
+                        "probability_at_or_above_break_even": null,
+                        "confidence": 0,
+                        "confidence_factors": {
+                            "distribution": 1,
+                            "priced_share": 0,
+                            "price_confidence": 0,
+                            "raw_confidence": 0.9
+                        },
+                        "reason": "insufficient_grade_prices"
+                    }
+                ],
+                "highest_expected_profit": {
+                    "company": "PSA",
+                    "service": "Value",
+                    "expected_profit": -4557
+                },
+                "as_of": "2026-12-12",
+                "methodology_version": "grading-value-1"
+            }
+        ],
+        "currency": "EUR",
+        "not_found": [
+            "00000000-0000-0000-0000-000000000000"
+        ]
+    },
+    "note": "Copied from api-data/docs/examples (source: preview), not recorded by scripts/record-fixtures.mjs.",
+    "headers": {}
+}

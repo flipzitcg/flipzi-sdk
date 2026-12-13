@@ -1,0 +1,294 @@
+{
+    "request": {
+        "method": "POST",
+        "path": "/v1/parse-title",
+        "query": {},
+        "body": {
+            "titles": [
+                "Glurak ex 199/165 Pokémon 151 Deutsch PSA 9 MINT SIR Charizard 2023",
+                "Moltres 014/094 Rare Phantasmal Flames Pokemon Reverse Holo Near Mint",
+                "Goldeen 087/084 Paldean Fates Illus Rare Holo"
+            ],
+            "game": "pokemon",
+            "marketplace": "ebay_de"
+        }
+    },
+    "status": 200,
+    "plan": "pro",
+    "captured": "2026-12-10",
+    "abridged": false,
+    "source": "preview",
+    "body": {
+        "data": [
+            {
+                "index": 0,
+                "title": "Glurak ex 199/165 Pokémon 151 Deutsch PSA 9 MINT SIR Charizard 2023",
+                "verdict": "exact",
+                "method": "number",
+                "confidence": 100,
+                "card": {
+                    "id": "3a9b33be-c1cc-4359-87a1-fd06bf166ec9",
+                    "name": "Charizard ex",
+                    "game": "pokemon",
+                    "set_id": "sv03.5",
+                    "set_code": "MEW",
+                    "set_name": "151",
+                    "number": "199",
+                    "printing": null
+                },
+                "finish": "standard",
+                "parsed": {
+                    "game": "pokemon",
+                    "game_source": "title",
+                    "number": "199",
+                    "set_hint": null,
+                    "set_total": 165,
+                    "graded": true,
+                    "grade": "PSA_9",
+                    "language": "DE",
+                    "language_source": "explicit",
+                    "condition": null,
+                    "finish": null,
+                    "printing": null,
+                    "printing_cues": [],
+                    "edition": null,
+                    "jumbo": false
+                },
+                "comp_exclusions": [],
+                "candidates": [
+                    {
+                        "id": "3a9b33be-c1cc-4359-87a1-fd06bf166ec9",
+                        "name": "Charizard ex",
+                        "game": "pokemon",
+                        "set_id": "sv03.5",
+                        "set_code": "MEW",
+                        "set_name": "151",
+                        "number": "199",
+                        "printing": null,
+                        "score": 1,
+                        "scores": {
+                            "name": 1,
+                            "set": 1,
+                            "number": 1
+                        }
+                    },
+                    {
+                        "id": "2c21f577-1802-439c-8f43-f9271df0ae59",
+                        "name": "Cornerstone Mask Ogerpon ex",
+                        "game": "pokemon",
+                        "set_id": "sv06",
+                        "set_code": "TWM",
+                        "set_name": "Twilight Masquerade",
+                        "number": "199",
+                        "printing": null,
+                        "score": 0.434,
+                        "scores": {
+                            "name": 0.425,
+                            "set": 0,
+                            "number": 1
+                        }
+                    },
+                    {
+                        "id": "e411efeb-48ef-487f-a4b8-df2ee089eba0",
+                        "name": "Bede",
+                        "game": "pokemon",
+                        "set_id": "swsh1",
+                        "set_code": "SSH",
+                        "set_name": "Sword & Shield",
+                        "number": "199",
+                        "printing": null,
+                        "score": 0.2,
+                        "scores": {
+                            "name": 0,
+                            "set": 0,
+                            "number": 1
+                        }
+                    }
+                ]
+            },
+            {
+                "index": 1,
+                "title": "Moltres 014/094 Rare Phantasmal Flames Pokemon Reverse Holo Near Mint",
+                "verdict": "exact",
+                "method": "number",
+                "confidence": 100,
+                "card": {
+                    "id": "83d816ca-7be4-44bf-93c4-610f0ff5f0c6",
+                    "name": "Moltres",
+                    "game": "pokemon",
+                    "set_id": "me02",
+                    "set_code": "PFL",
+                    "set_name": "Phantasmal Flames",
+                    "number": "014",
+                    "printing": null
+                },
+                "finish": "reverse_holo",
+                "parsed": {
+                    "game": "pokemon",
+                    "game_source": "title",
+                    "number": "14",
+                    "set_hint": null,
+                    "set_total": 94,
+                    "graded": false,
+                    "grade": "RAW",
+                    "language": "DE",
+                    "language_source": "inferred",
+                    "condition": "NM",
+                    "finish": "reverse_holo",
+                    "printing": null,
+                    "printing_cues": [],
+                    "edition": null,
+                    "jumbo": false
+                },
+                "comp_exclusions": [],
+                "candidates": [
+                    {
+                        "id": "83d816ca-7be4-44bf-93c4-610f0ff5f0c6",
+                        "name": "Moltres",
+                        "game": "pokemon",
+                        "set_id": "me02",
+                        "set_code": "PFL",
+                        "set_name": "Phantasmal Flames",
+                        "number": "014",
+                        "printing": null,
+                        "score": 1,
+                        "scores": {
+                            "name": 1,
+                            "set": 1,
+                            "number": 1
+                        }
+                    },
+                    {
+                        "id": "4bd1552f-7a8b-427e-9d50-df584ebb5279",
+                        "name": "Moltres",
+                        "game": "pokemon",
+                        "set_id": "bw4",
+                        "set_code": "NXD",
+                        "set_name": "Next Destinies",
+                        "number": "14",
+                        "printing": null,
+                        "score": 0.75,
+                        "scores": {
+                            "name": 1,
+                            "set": 0,
+                            "number": 1
+                        }
+                    },
+                    {
+                        "id": "dd5e6bbb-fed5-4a0f-b6e9-3cd200c7ce3c",
+                        "name": "Camerupt",
+                        "game": "pokemon",
+                        "set_id": "swsh10.5",
+                        "set_code": "PGO",
+                        "set_name": "Pokémon GO",
+                        "number": "014",
+                        "printing": null,
+                        "score": 0.45,
+                        "scores": {
+                            "name": 0,
+                            "set": 1,
+                            "number": 1
+                        }
+                    }
+                ]
+            },
+            {
+                "index": 2,
+                "title": "Goldeen 087/084 Paldean Fates Illus Rare Holo",
+                "verdict": "ambiguous",
+                "method": "number+set_conflict",
+                "confidence": 75,
+                "card": null,
+                "finish": null,
+                "parsed": {
+                    "game": "pokemon",
+                    "game_source": "title",
+                    "number": "87",
+                    "set_hint": null,
+                    "set_total": 84,
+                    "graded": false,
+                    "grade": "RAW",
+                    "language": "DE",
+                    "language_source": "inferred",
+                    "condition": null,
+                    "finish": null,
+                    "printing": null,
+                    "printing_cues": [],
+                    "edition": null,
+                    "jumbo": false
+                },
+                "comp_exclusions": [],
+                "candidates": [
+                    {
+                        "id": "019f9f3c-da6d-722d-bf3a-05e40554946a",
+                        "name": "Goldeen",
+                        "game": "pokemon",
+                        "set_id": "pitch-black",
+                        "set_code": null,
+                        "set_name": "Pitch Black",
+                        "number": "87",
+                        "printing": null,
+                        "score": 0.75,
+                        "scores": {
+                            "name": 1,
+                            "set": 0,
+                            "number": 1
+                        }
+                    },
+                    {
+                        "id": "411b6deb-eb04-4d98-863c-91d423334dd2",
+                        "name": "Professor's Research",
+                        "game": "pokemon",
+                        "set_id": "sv04.5",
+                        "set_code": "PAF",
+                        "set_name": "Paldean Fates",
+                        "number": "087",
+                        "printing": null,
+                        "score": 0.45,
+                        "scores": {
+                            "name": 0,
+                            "set": 1,
+                            "number": 1
+                        }
+                    },
+                    {
+                        "id": "90a5fcbd-2205-4913-863d-2809ae675361",
+                        "name": "Minccino",
+                        "game": "pokemon",
+                        "set_id": "xy10",
+                        "set_code": "FCO",
+                        "set_name": "Fates Collide",
+                        "number": "87",
+                        "printing": null,
+                        "score": 0.325,
+                        "scores": {
+                            "name": 0,
+                            "set": 0.5,
+                            "number": 1
+                        }
+                    }
+                ]
+            }
+        ],
+        "meta": {
+            "game": "pokemon",
+            "marketplace": "ebay_de",
+            "titles": 3,
+            "matched": 2,
+            "verdicts": {
+                "exact": 2,
+                "likely": 0,
+                "ambiguous": 1,
+                "none": 0
+            },
+            "games": [
+                {
+                    "game": "pokemon",
+                    "catalogue_cards": 25087
+                }
+            ]
+        }
+    },
+    "note": "Copied from api-data/docs/examples (source: preview), not recorded by scripts/record-fixtures.mjs.",
+    "headers": {}
+}

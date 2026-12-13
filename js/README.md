@@ -63,6 +63,7 @@ Every endpoint has one method. Each returns the API's JSON body, fully typed.
 | `population(cardId)` | `GET /v1/cards/{card_id}/population` |
 | `auctionSales(cardId, params)` / `iterAuctionSales(...)` | `GET /v1/cards/{card_id}/auction-sales` (Mega) |
 | `updates({ since })` / `iterUpdates(...)` | `GET /v1/cards/updates` |
+| `crosswalk(source, { game })` / `iterCrosswalk(...)` | `GET /v1/crosswalk/{source}` (Ultra+) |
 | `movers({ game, window })` | `GET /v1/market/movers` |
 | `searchSealed(params)` / `iterSealed(...)` | `GET /v1/sealed` |
 | `sealedProduct(sealedId, { currency })` | `GET /v1/sealed/{sealed_id}` |
@@ -72,6 +73,22 @@ Every endpoint has one method. Each returns the API's JSON body, fully typed.
 | `bulkPrices(ids, params)` | `POST /v1/cards/bulk` |
 | `bulkAnalytics(ids, params)` | `POST /v1/cards/bulk/analytics` |
 | `bulkCardmarket(ids, params)` | `POST /v1/cards/bulk/cardmarket` |
+| `supply(cardId, { language })` | `GET /v1/cards/{card_id}/supply` (Ultra+) |
+| `value(cardId, { grade, condition })` | `GET /v1/cards/{card_id}/value` (Pro+) |
+| `liquidity(cardId, { grade })` | `GET /v1/cards/{card_id}/liquidity` (Pro+) |
+| `regions(cardId, params)` | `GET /v1/cards/{card_id}/regions` (Ultra+) |
+| `gradingValue(cardId, params)` | `GET /v1/cards/{card_id}/grading-value` (Ultra+) |
+| `gaps({ game, ... })` / `iterGaps(...)` | `GET /v1/market/gaps` (Ultra+) |
+| `indices({ game, kind })` | `GET /v1/indices` |
+| `index(slug)` | `GET /v1/indices/{slug}` |
+| `indexHistory(slug, { period })` | `GET /v1/indices/{slug}/history` |
+| `bulkValue(ids, params)` | `POST /v1/cards/bulk/value` (Pro+) |
+| `bulkGradingValue(ids, params)` | `POST /v1/cards/bulk/grading-value` (Ultra+, 100 ids a request) |
+| `parseTitles(titles, { game })` | `POST /v1/parse-title` (Pro+, sent 50 titles a request) |
+| `valueCollection(rows)` / `valueCollection({ csv, source })` | `POST /v1/collections/value` (Pro+) |
+| `collectionSources()` | `GET /v1/collections/sources` |
+| `webhooks()`, `createWebhook(input)`, `updateWebhook(id, changes)`, `deleteWebhook(id)`, `testWebhook(id)`, `rotateWebhookSecret(id)`, `webhookDeliveries(id)` | `/v1/webhooks` (direct plans, Pro+) |
+| `exports({ game })` / `exportDownload(game, date)` | `GET /v1/exports` (Pro+) |
 | `request(method, path, query, body)` | anything else |
 
 Parameter names are the API's own (`page_size`, `grade`, `marketplace`), so the

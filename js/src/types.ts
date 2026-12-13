@@ -12,6 +12,10 @@ type Json<T> = T extends { content: { 'application/json': infer B } } ? B : neve
 export type ResponseOf<Op extends keyof operations> = Json<
   operations[Op]['responses'] extends { 200: infer R } ? R : never
 >;
+/** The 201 body of an operation that creates something. */
+export type CreatedOf<Op extends keyof operations> = Json<
+  operations[Op]['responses'] extends { 201: infer R } ? R : never
+>;
 /** The query parameters of an operation. */
 export type QueryOf<Op extends keyof operations> = operations[Op]['parameters'] extends { query?: infer Q }
   ? NonNullable<Q>
@@ -44,6 +48,22 @@ export type CardmarketHistory = Schemas['CmHistory'];
 export type PsaPopulation = Schemas['PsaPopulation'];
 export type SealedComparison = Schemas['SealedComparison'];
 export type ErrorBody = Schemas['Error'];
+export type IndexSummary = Schemas['IndexSummary'];
+export type CardmarketSupply = Schemas['CmSupply'];
+export type FlipziValue = Schemas['FlipziValue'];
+export type Liquidity = Schemas['Liquidity'];
+export type RegionalPrices = Schemas['RegionalPrices'];
+export type MarketGap = Schemas['MarketGap'];
+export type GradingValue = Schemas['GradingValue'];
+export type ParseTitleResult = Schemas['ParseTitleResult'];
+export type CollectionItem = Schemas['CollectionItem'];
+export type CollectionTotals = Schemas['CollectionTotals'];
+export type WebhookEndpoint = Schemas['WebhookEndpoint'];
+export type WebhookEndpointWithSecret = Schemas['WebhookEndpointWithSecret'];
+export type WebhookEndpointInput = Schemas['WebhookEndpointInput'];
+export type WebhookDelivery = Schemas['WebhookDelivery'];
+export type WebhookEvent = Schemas['WebhookEvent'];
+export type ExportFile = Schemas['ExportFile'];
 
 // ---- Responses (full 200 bodies) --------------------------------------------
 export type HealthResponse = ResponseOf<'getHealth'>;
@@ -54,6 +74,7 @@ export type SetCardsResponse = ResponseOf<'listSetCards'>;
 export type SetAnalyticsResponse = ResponseOf<'getSetAnalytics'>;
 export type SearchResponse = ResponseOf<'searchCards'>;
 export type UpdatesResponse = ResponseOf<'getCardUpdates'>;
+export type CrosswalkResponse = ResponseOf<'getCrosswalk'>;
 export type MoversResponse = ResponseOf<'getMarketMovers'>;
 export type SealedSearchResponse = ResponseOf<'searchSealed'>;
 export type SealedProductResponse = ResponseOf<'getSealedProduct'>;
@@ -76,6 +97,29 @@ export type AuctionSalesResponse = ResponseOf<'getCardAuctionSales'>;
 export type BulkPricesResponse = ResponseOf<'bulkCardPrices'>;
 export type BulkAnalyticsResponse = ResponseOf<'bulkCardAnalytics'>;
 export type BulkCardmarketResponse = ResponseOf<'bulkCardmarketConditions'>;
+export type IndicesResponse = ResponseOf<'listIndices'>;
+export type IndexResponse = ResponseOf<'getIndex'>;
+export type IndexHistoryResponse = ResponseOf<'getIndexHistory'>;
+export type SupplyResponse = ResponseOf<'getCardSupply'>;
+export type ValueResponse = ResponseOf<'getCardValue'>;
+export type LiquidityResponse = ResponseOf<'getCardLiquidity'>;
+export type RegionsResponse = ResponseOf<'getCardRegions'>;
+export type GradingValueResponse = ResponseOf<'getCardGradingValue'>;
+export type BulkValueResponse = ResponseOf<'bulkCardValue'>;
+export type BulkGradingValueResponse = ResponseOf<'bulkCardGradingValue'>;
+export type GapsResponse = ResponseOf<'getMarketGaps'>;
+export type ParseTitlesResponse = ResponseOf<'parseTitles'>;
+export type CollectionValueResponse = ResponseOf<'valueCollection'>;
+export type CollectionSourcesResponse = ResponseOf<'listCollectionSources'>;
+export type WebhooksResponse = ResponseOf<'listWebhooks'>;
+export type CreateWebhookResponse = CreatedOf<'createWebhook'>;
+export type UpdateWebhookResponse = ResponseOf<'updateWebhook'>;
+export type DeleteWebhookResponse = ResponseOf<'deleteWebhook'>;
+export type TestWebhookResponse = ResponseOf<'testWebhook'>;
+export type RotateWebhookSecretResponse = ResponseOf<'rotateWebhookSecret'>;
+export type WebhookDeliveriesResponse = ResponseOf<'listWebhookDeliveries'>;
+export type ExportsResponse = ResponseOf<'listExports'>;
+export type ExportDownloadResponse = ResponseOf<'downloadExport'>;
 
 // ---- Parameters ---------------------------------------------------------------
 export type SetsParams = QueryOf<'listSets'>;
@@ -83,6 +127,9 @@ export type SetCardsParams = QueryOf<'listSetCards'>;
 export type SetAnalyticsParams = QueryOf<'getSetAnalytics'>;
 export type SearchParams = QueryOf<'searchCards'>;
 export type UpdatesParams = QueryOf<'getCardUpdates'>;
+export type CrosswalkParams = QueryOf<'getCrosswalk'>;
+/** The id namespaces `GET /v1/crosswalk/{source}` maps. */
+export type CrosswalkSource = 'cardmarket' | 'tcgplayer' | 'pokemontcg';
 export type MoversParams = QueryOf<'getMarketMovers'>;
 export type SealedSearchParams = QueryOf<'searchSealed'>;
 export type SealedProductParams = QueryOf<'getSealedProduct'>;
@@ -104,3 +151,18 @@ export type AuctionSalesParams = QueryOf<'getCardAuctionSales'>;
 export type BulkPricesParams = Omit<BodyOf<'bulkCardPrices'>, 'card_ids'>;
 export type BulkAnalyticsParams = Omit<BodyOf<'bulkCardAnalytics'>, 'card_ids'>;
 export type BulkCardmarketParams = Omit<BodyOf<'bulkCardmarketConditions'>, 'card_ids'>;
+export type IndicesParams = QueryOf<'listIndices'>;
+export type IndexHistoryParams = QueryOf<'getIndexHistory'>;
+export type SupplyParams = QueryOf<'getCardSupply'>;
+export type ValueParams = QueryOf<'getCardValue'>;
+export type LiquidityParams = QueryOf<'getCardLiquidity'>;
+export type RegionsParams = QueryOf<'getCardRegions'>;
+export type GradingValueParams = QueryOf<'getCardGradingValue'>;
+export type BulkValueParams = Omit<BodyOf<'bulkCardValue'>, 'card_ids'>;
+export type BulkGradingValueParams = Omit<BodyOf<'bulkCardGradingValue'>, 'card_ids'>;
+export type GapsParams = QueryOf<'getMarketGaps'>;
+export type ParseTitlesParams = Omit<BodyOf<'parseTitles'>, 'titles'>;
+/** One row of `POST /v1/collections/value` as JSON (the `items` of the body). */
+export type CollectionInputItem = NonNullable<BodyOf<'valueCollection'>['items']>[number];
+export type WebhookUpdate = BodyOf<'updateWebhook'>;
+export type ExportsParams = QueryOf<'listExports'>;

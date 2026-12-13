@@ -37,6 +37,14 @@ def load_fixtures() -> Dict[str, Dict[str, Any]]:
 def fixture(name: str) -> Dict[str, Any]:
     return load_fixtures()[name]
 
+def _json_or_raw(raw: str) -> Any:
+    """The parsed JSON body, or the raw text when it is not JSON (a multipart upload)."""
+    if not raw:
+        return None
+    try:
+        return json.loads(raw)
+    except ValueError:
+        return raw
 
 @dataclass
 class Seen:
@@ -47,14 +55,12 @@ class Seen:
     headers: Dict[str, str]
     body: Any
 
-
 @dataclass
 class Reply:
     status: int
     body: Any = None
     headers: Dict[str, str] = field(default_factory=dict)
     raw: Optional[str] = None
-
 
 class MockServer:
     def __init__(self) -> None:
@@ -72,6 +78,8 @@ class MockServer:
                 mock._handle(self)
 
             do_POST = do_GET
+            do_PATCH = do_GET
+            do_DELETE = do_GET
 
         self._server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         self.url = f"http://127.0.0.1:{self._server.server_address[1]}"
@@ -103,7 +111,7 @@ class MockServer:
             raw_path=u.path,
             query=dict(parse_qsl(u.query)),
             headers={k.lower(): v for k, v in h.headers.items()},
-            body=json.loads(raw) if raw else None,
+            body=_json_or_raw(raw),
         )
         self.seen.append(seen)
         key = f"{seen.method} {seen.path}"

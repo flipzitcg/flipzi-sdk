@@ -1,0 +1,19 @@
+{
+    "request": {
+        "method": "DELETE",
+        "path": "/v1/webhooks/01a25f70-7238-7896-9300-447640c917ed",
+        "query": {},
+        "body": null
+    },
+    "status": 200,
+    "plan": "ultra",
+    "captured": "2026-12-10",
+    "abridged": false,
+    "source": "preview",
+    "body": {
+        "id": "01a25f70-7238-7896-9300-447640c917ed",
+        "deleted": true
+    },
+    "note": "Copied from api-data/docs/examples (source: preview), not recorded by scripts/record-fixtures.mjs.",
+    "headers": {}
+}

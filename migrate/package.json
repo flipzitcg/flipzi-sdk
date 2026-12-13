@@ -1,0 +1,52 @@
+{
+  "name": "flipzi-migrate",
+  "version": "0.1.0",
+  "description": "Check a pokemontcg.io, TCGplayer or Cardmarket card id list against the Flipzi Data API: what matches, what has a price, what it costs to run. Writes matched.csv, unmatched.csv, an HTML report and integration examples.",
+  "license": "MIT",
+  "author": "Flipzi <hello@flipzi.io>",
+  "homepage": "https://flipzi.io/docs/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flipzitcg/flipzi-sdk.git",
+    "directory": "migrate"
+  },
+  "bugs": {
+    "url": "https://github.com/flipzitcg/flipzi-sdk/issues",
+    "email": "hello@flipzi.io"
+  },
+  "keywords": [
+    "flipzi",
+    "pokemontcg",
+    "pokemontcg.io",
+    "tcgplayer",
+    "cardmarket",
+    "migration",
+    "card-prices",
+    "pokemon-tcg",
+    "trading-cards",
+    "cli"
+  ],
+  "type": "module",
+  "bin": {
+    "flipzi-migrate": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && chmod +x dist/cli.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "typescript": "^5.6.0"
+  }
+}

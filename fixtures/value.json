@@ -1,0 +1,87 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/v1/cards/019a0000-0000-7000-8000-00000000000a/value",
+        "query": {},
+        "body": null
+    },
+    "status": 200,
+    "plan": "pro",
+    "captured": "2026-12-10",
+    "abridged": false,
+    "source": "preview",
+    "body": {
+        "data": {
+            "card_id": "019a0000-0000-7000-8000-00000000000a",
+            "grade": "RAW",
+            "condition": "nm",
+            "currency": "EUR",
+            "value": 6972,
+            "low": 6267,
+            "high": 7756,
+            "confidence": 89,
+            "reason": null,
+            "as_of": "2026-12-10",
+            "methodology_version": "v1",
+            "inputs": [
+                {
+                    "source": "ebay_us",
+                    "role": "value",
+                    "price": 6890,
+                    "weight": 0.8212,
+                    "sample_size": 23,
+                    "as_of": "2026-12-08",
+                    "condition": "nm"
+                },
+                {
+                    "source": "ebay_uk",
+                    "role": "value",
+                    "price": 7120,
+                    "weight": 0.7608,
+                    "sample_size": 11,
+                    "as_of": "2026-12-09",
+                    "condition": "nm"
+                },
+                {
+                    "source": "tcgplayer_market",
+                    "role": "value",
+                    "price": 7410,
+                    "weight": 0.3793,
+                    "sample_size": null,
+                    "as_of": "2026-12-10",
+                    "condition": "nm"
+                },
+                {
+                    "source": "cardmarket_avg30",
+                    "role": "value",
+                    "price": 6350,
+                    "weight": 0.3161,
+                    "sample_size": null,
+                    "as_of": "2026-12-10",
+                    "condition": "nm"
+                },
+                {
+                    "source": "cardmarket_lowest_nm",
+                    "role": "floor",
+                    "price": 5990,
+                    "weight": null,
+                    "sample_size": null,
+                    "as_of": "2026-12-10",
+                    "condition": "nm"
+                },
+                {
+                    "source": "cardmarket_offers_nm",
+                    "role": "ceiling",
+                    "price": 7400,
+                    "weight": null,
+                    "sample_size": null,
+                    "as_of": "2026-12-09",
+                    "condition": "nm"
+                }
+            ],
+            "clamped": []
+        }
+    },
+    "note": "Copied from api-data/docs/examples (source: preview), not recorded by scripts/record-fixtures.mjs.",
+    "headers": {}
+}

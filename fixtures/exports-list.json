@@ -1,0 +1,140 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/v1/exports",
+        "query": {
+            "game": "pokemon"
+        },
+        "body": null
+    },
+    "status": 200,
+    "plan": "ultra",
+    "captured": "2026-12-10",
+    "abridged": false,
+    "source": "preview",
+    "body": {
+        "data": [
+            {
+                "game": "pokemon",
+                "dates": [
+                    {
+                        "date": "2026-12-10",
+                        "generated_at": "2026-12-10T01:19:44Z",
+                        "schema_version": 1,
+                        "files": [
+                            {
+                                "name": "cards.csv.gz",
+                                "kind": "cards",
+                                "format": "csv",
+                                "rows": 24180,
+                                "bytes": 1843302,
+                                "sha256": "3b5f0e1c9a2d47e8b6c1f0a9d8e7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e0d9"
+                            },
+                            {
+                                "name": "cards.jsonl.gz",
+                                "kind": "cards",
+                                "format": "jsonl",
+                                "rows": 24180,
+                                "bytes": 2911874,
+                                "sha256": "8e1d2c3b4a5f6e7d8c9b0a1f2e3d4c5b6a7f8e9d0c1b2a3f4e5d6c7b8a9f0e1d"
+                            },
+                            {
+                                "name": "markets.csv.gz",
+                                "kind": "markets",
+                                "format": "csv",
+                                "rows": 61344,
+                                "bytes": 1602411,
+                                "sha256": "c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5"
+                            },
+                            {
+                                "name": "markets.jsonl.gz",
+                                "kind": "markets",
+                                "format": "jsonl",
+                                "rows": 61344,
+                                "bytes": 2475190,
+                                "sha256": "f0e1d2c3b4a5f6e7d8c9b0a1f2e3d4c5b6a7f8e9d0c1b2a3f4e5d6c7b8a9f0e1"
+                            },
+                            {
+                                "name": "ids.csv.gz",
+                                "kind": "ids",
+                                "format": "csv",
+                                "rows": 21098,
+                                "bytes": 702266,
+                                "sha256": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b"
+                            },
+                            {
+                                "name": "ids.jsonl.gz",
+                                "kind": "ids",
+                                "format": "jsonl",
+                                "rows": 21098,
+                                "bytes": 1398570,
+                                "sha256": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b"
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-12-09",
+                        "generated_at": "2026-12-09T01:19:02Z",
+                        "schema_version": 1,
+                        "files": [
+                            {
+                                "name": "cards.csv.gz",
+                                "kind": "cards",
+                                "format": "csv",
+                                "rows": 24180,
+                                "bytes": 1843302,
+                                "sha256": "3b5f0e1c9a2d47e8b6c1f0a9d8e7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e0d9"
+                            },
+                            {
+                                "name": "cards.jsonl.gz",
+                                "kind": "cards",
+                                "format": "jsonl",
+                                "rows": 24180,
+                                "bytes": 2911874,
+                                "sha256": "8e1d2c3b4a5f6e7d8c9b0a1f2e3d4c5b6a7f8e9d0c1b2a3f4e5d6c7b8a9f0e1d"
+                            },
+                            {
+                                "name": "markets.csv.gz",
+                                "kind": "markets",
+                                "format": "csv",
+                                "rows": 61344,
+                                "bytes": 1602411,
+                                "sha256": "c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5"
+                            },
+                            {
+                                "name": "markets.jsonl.gz",
+                                "kind": "markets",
+                                "format": "jsonl",
+                                "rows": 61344,
+                                "bytes": 2475190,
+                                "sha256": "f0e1d2c3b4a5f6e7d8c9b0a1f2e3d4c5b6a7f8e9d0c1b2a3f4e5d6c7b8a9f0e1"
+                            },
+                            {
+                                "name": "ids.csv.gz",
+                                "kind": "ids",
+                                "format": "csv",
+                                "rows": 21098,
+                                "bytes": 702266,
+                                "sha256": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b"
+                            },
+                            {
+                                "name": "ids.jsonl.gz",
+                                "kind": "ids",
+                                "format": "jsonl",
+                                "rows": 21098,
+                                "bytes": 1398570,
+                                "sha256": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "export_days": 30,
+        "download_units": 500,
+        "url_ttl_seconds": 600,
+        "locked_files": []
+    },
+    "note": "Copied from api-data/docs/examples (source: preview), not recorded by scripts/record-fixtures.mjs.",
+    "headers": {}
+}

@@ -1,0 +1,131 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/v1/indices/pokemon-500",
+        "query": {},
+        "body": null
+    },
+    "status": 200,
+    "plan": "sandbox",
+    "captured": "2026-12-11",
+    "abridged": true,
+    "body": {
+        "data": {
+            "slug": "pokemon-500",
+            "name": "Flipzi Pokémon 500",
+            "kind": "game",
+            "game": "pokemon",
+            "set_id": null,
+            "status": "active",
+            "discontinued_on": null,
+            "base_date": "2024-03-31",
+            "base_value": 1000,
+            "methodology_version": 2,
+            "latest": {
+                "date": "2026-12-10",
+                "value": 1665.36,
+                "change_1d": -1.2587,
+                "change_7d": -2.7563,
+                "change_30d": -5.315,
+                "constituents": 500
+            },
+            "url": "https://flipzi.io/indices/pokemon-500/",
+            "constituents": {
+                "effective_date": "2026-12-01",
+                "count": 500,
+                "cards": [
+                    {
+                        "rank": 1,
+                        "card_id": "6f531a6a-24bf-499a-8f1d-0f5a2e41cb6c",
+                        "name": "Umbreon ★",
+                        "game": "pokemon",
+                        "set_id": "pop5",
+                        "set_name": "POP Series 5",
+                        "number": "17",
+                        "weight": 0.002,
+                        "market": "cardmarket",
+                        "basis_price_cents": 7500000,
+                        "basis_currency": "EUR"
+                    },
+                    {
+                        "rank": 2,
+                        "card_id": "b1305423-f3e5-48dd-a955-dc050a82506e",
+                        "name": "Rayquaza Star",
+                        "game": "pokemon",
+                        "set_id": "ex8",
+                        "set_name": "Deoxys",
+                        "number": "107",
+                        "weight": 0.002,
+                        "market": "cardmarket",
+                        "basis_price_cents": 1340000,
+                        "basis_currency": "EUR"
+                    },
+                    {
+                        "rank": 3,
+                        "card_id": "04ddb6de-8fc9-4124-af4f-dd32cfaf49f6",
+                        "name": "Pikachu Star",
+                        "game": "pokemon",
+                        "set_id": "ex13",
+                        "set_name": "Holon Phantoms",
+                        "number": "104",
+                        "weight": 0.002,
+                        "market": "cardmarket",
+                        "basis_price_cents": 800000,
+                        "basis_currency": "EUR"
+                    }
+                ]
+            },
+            "methodology": {
+                "version": 2,
+                "url": "https://flipzi.io/indices/methodology/",
+                "rules": {
+                    "games": [
+                        "pokemon"
+                    ],
+                    "grade": "RAW",
+                    "rebalance": "monthly, first UTC day",
+                    "weighting": "equal",
+                    "jump_guard": {
+                        "up": 1.5,
+                        "down": 0.5,
+                        "confirm_within": 1.2
+                    },
+                    "price_gate": "confidence_score >= 70, not anomalous",
+                    "basket_size": 500,
+                    "min_age_days": 45,
+                    "relative_cap": 3,
+                    "lookback_days": 30,
+                    "smooth_prices": 7,
+                    "source_priority": [
+                        "flipzi_value",
+                        "cardmarket",
+                        "tcgplayer",
+                        "scryfall",
+                        "tcgdex"
+                    ],
+                    "rebalance_buffer": 1.2,
+                    "eligible_min_days": 10,
+                    "splice_after_days": 7,
+                    "current_within_days": 5,
+                    "publish_min_current": 0.9,
+                    "price_floor_eur_cents": 500,
+                    "publish_min_priced_on_day": 0.2
+                },
+                "summary": [
+                    "Equal-weighted basket of RAW singles, rebalanced on the first UTC day of each month; weights are fixed for the month and the level moves with the weighted geometric mean of each card's price relative to its basis.",
+                    "Eligible: priced on at least 10 of the 30 days before the rebalance, 30-day median at least EUR 5, first priced at least 45 days earlier. Jumbo printings never count.",
+                    "Ranked by 30-day median EUR price; an incumbent stays while it ranks within 1.2 x the basket size.",
+                    "Each card is measured on one market for the month (priority: Flipzi Value, Cardmarket, TCGplayer), in that market's own currency, at the median of its last 7 prices.",
+                    "A day-on-day move over +50% or under -50% counts only when the next price confirms it; a price over 3x or under a third of the card's basis is ignored as an error until the next rebalance.",
+                    "A day is published only when at least 90% of the basket has a price from the last 5 days and at least 20% was priced that day.",
+                    "Base 1000 on the day before the first rebalance. It measures observed price movement and predicts nothing."
+                ]
+            }
+        },
+        "meta": {
+            "data_as_of": "2026-12-10"
+        }
+    },
+    "note": "Copied from api-data/docs/examples (source: live), not recorded by scripts/record-fixtures.mjs.",
+    "headers": {}
+}

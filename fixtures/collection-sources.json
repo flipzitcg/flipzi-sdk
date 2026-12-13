@@ -1,0 +1,107 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/v1/collections/sources",
+        "query": {},
+        "body": null
+    },
+    "status": 200,
+    "plan": "pro",
+    "captured": "2026-12-12",
+    "abridged": false,
+    "source": "preview",
+    "body": {
+        "data": [
+            {
+                "id": "flipzi",
+                "label": "Flipzi Template",
+                "description": "Our native format — download a template",
+                "instructions": null
+            },
+            {
+                "id": "collectr",
+                "label": "Collectr",
+                "description": "Import from Collectr app",
+                "instructions": "In Collectr, open your collection → tap the ⋯ menu → Export → CSV. Then import that file here."
+            },
+            {
+                "id": "shiny",
+                "label": "Shiny",
+                "description": "Import from Shiny app",
+                "instructions": "In Shiny, open your collection → Settings → Export → CSV. Then import that file here."
+            },
+            {
+                "id": "manabox",
+                "label": "ManaBox",
+                "description": "Import from ManaBox (MTG)",
+                "instructions": "In ManaBox, go to your collection, tap the ⋯ menu, and choose \"Export as CSV\". Then import that file here."
+            },
+            {
+                "id": "dragonshield",
+                "label": "DragonShield",
+                "description": "Import from DragonShield Card Manager",
+                "instructions": "In DragonShield, go to My Cards → Export → CSV format. Then import that file here."
+            },
+            {
+                "id": "tcgplayer",
+                "label": "TCGplayer",
+                "description": "Import from TCGplayer App",
+                "instructions": "In TCGplayer, go to your collection → Export → CSV. Then import that file here."
+            },
+            {
+                "id": "pricecharting",
+                "label": "PriceCharting",
+                "description": "Import from PriceCharting collection export",
+                "instructions": "In PriceCharting, open My Collection → Tools → Download as CSV. Then import that file here."
+            }
+        ],
+        "template": {
+            "columns": [
+                "card_name",
+                "set",
+                "grade",
+                "purchase_price",
+                "purchase_currency",
+                "purchase_date",
+                "quantity",
+                "notes",
+                "card_number",
+                "cardmarket_id",
+                "tcgplayer_id"
+            ],
+            "required": [
+                "card_name"
+            ],
+            "example_csv": "card_name,set,grade,purchase_price,purchase_currency,purchase_date,quantity,notes,card_number,cardmarket_id,tcgplayer_id\nCharizard,Base Set,PSA 10,4500.00,EUR,2025-06-15,1,Bought at convention,4/102,,\nLuffy,OP01,RAW,12.50,EUR,2025-09-20,3,From local card shop,,,\n"
+        },
+        "limits": {
+            "max_file_bytes": 2097152,
+            "max_rows": 1000,
+            "rows_per_unit": 10,
+            "graders": [
+                "PSA",
+                "BGS",
+                "CGC",
+                "SGC",
+                "ACE",
+                "TAG",
+                "ARS",
+                "KSA",
+                "MNT"
+            ],
+            "conditions": [
+                "nm",
+                "lp",
+                "mp",
+                "hp",
+                "dmg"
+            ],
+            "currencies": [
+                "EUR",
+                "USD"
+            ]
+        }
+    },
+    "headers": {},
+    "note": "Copied from api-data/docs/examples (source: preview), not recorded by scripts/record-fixtures.mjs."
+}

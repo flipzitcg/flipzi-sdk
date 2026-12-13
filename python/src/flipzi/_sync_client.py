@@ -42,6 +42,11 @@ from .errors import FlipziError
 
 __all__ = ["Flipzi"]
 
+#: Ids per ``POST /v1/cards/bulk/grading-value``, whatever the plan.
+GRADING_BULK_MAX = 100
+#: Titles per ``POST /v1/parse-title``.
+PARSE_TITLE_MAX = 50
+
 
 class Flipzi:
     """Flipzi Data API client.
@@ -113,15 +118,18 @@ class Flipzi:
         *,
         max_retries: Optional[int] = None,
         timeout: Optional[float] = None,
+        files: Optional[Mapping[str, Any]] = None,
+        data: Optional[Mapping[str, Any]] = None,
     ) -> Any:
-        """Low-level escape hatch: any Data API route, JSON in and out."""
+        """Low-level escape hatch: any Data API route, JSON in and out. ``files`` and
+        ``data`` send a multipart form instead of JSON (a CSV upload)."""
         url = self.base_url + path
         query = clean_query(params or {})
         retries = self.max_retries if max_retries is None else max(0, max_retries)
         attempt = 0
         while True:
             try:
-                return self._once(method, url, query, json, timeout)
+                return self._once(method, url, query, json, timeout, files, data)
             except FlipziError as err:
                 if attempt >= retries or not is_retryable(err, self.max_retry_after):
                     raise
@@ -135,6 +143,8 @@ class Flipzi:
         query: Dict[str, str],
         body: Optional[Mapping[str, Any]],
         timeout: Optional[float],
+        files: Optional[Mapping[str, Any]] = None,
+        data: Optional[Mapping[str, Any]] = None,
     ) -> Any:
         try:
             res = self._http.request(
@@ -142,6 +152,8 @@ class Flipzi:
                 url,
                 params=query,
                 json=dict(body) if body is not None else None,
+                files=dict(files) if files is not None else None,
+                data=dict(data) if data is not None else None,
                 headers=self._headers,
                 timeout=timeout if timeout is not None else self._timeout,
             )
@@ -460,12 +472,16 @@ class Flipzi:
         currency: Optional[CurrencyArg] = None,
         id_type: Optional[str] = None,
         source: Optional[str] = None,
+        include: Optional[str] = None,
     ) -> m.CardAnalyticsResponse:
         """``GET /v1/cards/{card_id}/analytics``: trend, plus fair value, volatility and
-        liquidity on pro and above."""
+        liquidity on pro and above. ``include="liquidity"`` adds the :meth:`liquidity` object."""
         return cast(
             m.CardAnalyticsResponse,
-            self._get(f"/v1/cards/{segment(card_id)}/analytics", grade=grade, currency=currency, id_type=id_type, source=source),
+            self._get(
+                f"/v1/cards/{segment(card_id)}/analytics",
+                grade=grade, currency=currency, id_type=id_type, source=source, include=include,
+            ),
         )
 
     def cardmarket(
@@ -577,6 +593,96 @@ class Flipzi:
             if not cursor or not sales:
                 return
 
+    def supply(
+        self,
+        card_id: str,
+        *,
+        language: Optional[CardmarketLanguageArg] = None,
+        condition: Optional[str] = None,
+        id_type: Optional[str] = None,
+        source: Optional[str] = None,
+    ) -> m.CardSupplyResponse:
+        """``GET /v1/cards/{card_id}/supply``: how much of the card is on offer at Cardmarket,
+        by language and grade."""
+        return cast(
+            m.CardSupplyResponse,
+            self._get(
+                f"/v1/cards/{segment(card_id)}/supply", language=language, condition=condition, id_type=id_type, source=source
+            ),
+        )
+
+    def value(
+        self,
+        card_id: str,
+        *,
+        grade: Optional[str] = None,
+        condition: Optional[str] = None,
+        currency: Optional[CurrencyArg] = None,
+        id_type: Optional[str] = None,
+        source: Optional[str] = None,
+    ) -> m.CardValueResponse:
+        """``GET /v1/cards/{card_id}/value``: Flipzi Value, one blended value with its band,
+        confidence and inputs."""
+        return cast(
+            m.CardValueResponse,
+            self._get(
+                f"/v1/cards/{segment(card_id)}/value",
+                grade=grade, condition=condition, currency=currency, id_type=id_type, source=source,
+            ),
+        )
+
+    def liquidity(
+        self, card_id: str, *, grade: Optional[str] = None, id_type: Optional[str] = None, source: Optional[str] = None
+    ) -> m.CardLiquidityResponse:
+        """``GET /v1/cards/{card_id}/liquidity``: how fast the card sells, 0-100, with sales per
+        7/30/90 days, Cardmarket supply, the estimated days to clear it and the ask-vs-sold spread."""
+        return cast(
+            m.CardLiquidityResponse,
+            self._get(f"/v1/cards/{segment(card_id)}/liquidity", grade=grade, id_type=id_type, source=source),
+        )
+
+    def regions(
+        self,
+        card_id: str,
+        *,
+        grade: Optional[str] = None,
+        condition: Optional[str] = None,
+        id_type: Optional[str] = None,
+        source: Optional[str] = None,
+    ) -> m.CardRegionsResponse:
+        """``GET /v1/cards/{card_id}/regions``: the card's price in each region, and the gaps
+        between them."""
+        return cast(
+            m.CardRegionsResponse,
+            self._get(
+                f"/v1/cards/{segment(card_id)}/regions", grade=grade, condition=condition, id_type=id_type, source=source
+            ),
+        )
+
+    def grading_value(
+        self,
+        card_id: str,
+        *,
+        currency: Optional[CurrencyArg] = None,
+        assumed_grade: Optional[str] = None,
+        declared_value: Optional[int] = None,
+        shipping: Optional[int] = None,
+        insurance_pct: Optional[float] = None,
+        selling_fee_pct: Optional[float] = None,
+        id_type: Optional[str] = None,
+        source: Optional[str] = None,
+    ) -> m.CardGradingValueResponse:
+        """``GET /v1/cards/{card_id}/grading-value``: per grading company, the value once graded,
+        the cost and the expected profit against selling raw."""
+        return cast(
+            m.CardGradingValueResponse,
+            self._get(
+                f"/v1/cards/{segment(card_id)}/grading-value",
+                currency=currency, assumed_grade=assumed_grade, declared_value=declared_value, shipping=shipping,
+                insurance_pct=insurance_pct, selling_fee_pct=selling_fee_pct, id_type=id_type, source=source,
+            ),
+        )
+
     def updates(
         self,
         since: Optional[str] = None,
@@ -628,6 +734,46 @@ class Flipzi:
             if not cursor or not data:
                 return
 
+    def crosswalk(
+        self,
+        source: str,
+        game: str,
+        *,
+        cursor: Optional[str] = None,
+        limit: Optional[int] = None,
+        include: Optional[str] = None,
+    ) -> m.CrosswalkResponse:
+        """``GET /v1/crosswalk/{source}``: one page of the id map (``cardmarket``, ``tcgplayer`` or
+        ``pokemontcg``), every id the lookup resolves in ``game`` with its Flipzi card."""
+        return cast(
+            m.CrosswalkResponse,
+            self._get(f"/v1/crosswalk/{segment(source)}", game=game, cursor=cursor, limit=limit, include=include),
+        )
+
+    def iter_crosswalk(
+        self,
+        source: str,
+        game: str,
+        *,
+        cursor: Optional[str] = None,
+        limit: Optional[int] = None,
+        include: Optional[str] = None,
+        max_items: Optional[int] = None,
+    ) -> Iterator[m.CrosswalkResponseDataItem]:
+        """The whole id map of ``game``, following ``next_cursor`` until it is null (5 units a page)."""
+        seen = 0
+        while True:
+            res = self.crosswalk(source, game, cursor=cursor, limit=limit, include=include)
+            for item in res.get("data") or []:
+                if max_items is not None and seen >= max_items:
+                    return
+                seen += 1
+                yield item
+            # A page can be short while has_more is true, so only the cursor ends the walk.
+            cursor = res.get("next_cursor")
+            if not cursor:
+                return
+
     # ---- Market ----------------------------------------------------------------------
 
     def movers(
@@ -641,16 +787,75 @@ class Flipzi:
         currency: Optional[CurrencyArg] = None,
         min_price_cents: Optional[int] = None,
         min_change_pct: Optional[float] = None,
+        sort: Optional[str] = None,
     ) -> m.MarketMoversResponse:
-        """``GET /v1/market/movers``: biggest gainers and losers."""
+        """``GET /v1/market/movers``: biggest gainers and losers. ``sort="liquidity"`` puts the
+        most liquid first, each with its ``liquidity_score``."""
         return cast(
             m.MarketMoversResponse,
             self._get(
                 "/v1/market/movers",
                 game=game, window=window, direction=direction, set_id=set_id, limit=limit, currency=currency,
-                min_price_cents=min_price_cents, min_change_pct=min_change_pct,
+                min_price_cents=min_price_cents, min_change_pct=min_change_pct, sort=sort,
             ),
         )
+
+    def gaps(
+        self,
+        game: str,
+        *,
+        buy_region: Optional[str] = None,
+        sell_region: Optional[str] = None,
+        min_gap_pct: Optional[float] = None,
+        min_value_cents: Optional[int] = None,
+        min_evidence: Optional[int] = None,
+        sell_fee_pct: Optional[float] = None,
+        ship_cents: Optional[int] = None,
+        sort: Optional[str] = None,
+        currency: Optional[CurrencyArg] = None,
+        limit: Optional[int] = None,
+        cursor: Optional[str] = None,
+    ) -> m.MarketGapsResponse:
+        """``GET /v1/market/gaps``: one page of the biggest cross-region price gaps in a game."""
+        return cast(
+            m.MarketGapsResponse,
+            self._get(
+                "/v1/market/gaps",
+                game=game, buy_region=buy_region, sell_region=sell_region, min_gap_pct=min_gap_pct,
+                min_value_cents=min_value_cents, min_evidence=min_evidence, sell_fee_pct=sell_fee_pct,
+                ship_cents=ship_cents, sort=sort, currency=currency, limit=limit, cursor=cursor,
+            ),
+        )
+
+    def iter_gaps(self, game: str, *, max_items: Optional[int] = None, **filters: Any) -> Iterator[m.MarketGap]:
+        """Every gap matching the filters (as :meth:`gaps`), following ``next_cursor``."""
+        cursor = filters.pop("cursor", None)
+        seen = 0
+        while True:
+            res = self.gaps(game, cursor=cursor, **filters)
+            rows = res.get("data") or []
+            for row in rows:
+                if max_items is not None and seen >= max_items:
+                    return
+                seen += 1
+                yield row
+            cursor = res.get("next_cursor")
+            if not cursor or not rows:
+                return
+
+    # ---- Indices -------------------------------------------------------------------
+
+    def indices(self, *, game: Optional[str] = None, kind: Optional[str] = None) -> m.ListIndicesResponse:
+        """``GET /v1/indices``: every Flipzi Index with its latest value and 1/7/30-day changes."""
+        return cast(m.ListIndicesResponse, self._get("/v1/indices", game=game, kind=kind))
+
+    def index(self, slug: str) -> m.IndexResponse:
+        """``GET /v1/indices/{slug}``: one index, its current basket and its rules."""
+        return cast(m.IndexResponse, self._get(f"/v1/indices/{segment(slug)}"))
+
+    def index_history(self, slug: str, *, period: Optional[PeriodArg] = None) -> m.IndexHistoryResponse:
+        """``GET /v1/indices/{slug}/history``: the daily series, as deep as your plan's history depth."""
+        return cast(m.IndexHistoryResponse, self._get(f"/v1/indices/{segment(slug)}/history", period=period))
 
     def search_sealed(
         self,
@@ -757,13 +962,17 @@ class Flipzi:
         *,
         grade: Optional[str] = None,
         currency: Optional[CurrencyArg] = None,
+        include: Optional[str] = None,
         chunk_size: Optional[int] = None,
     ) -> m.BulkCardAnalyticsResponse:
         """``POST /v1/cards/bulk/analytics``: analytics for many cards, split to your
-        plan's analytics cap. 3 units per id."""
+        plan's analytics cap. 3 units per id. ``include="liquidity"`` adds the liquidity object."""
         return cast(
             m.BulkCardAnalyticsResponse,
-            self._bulk("/v1/cards/bulk/analytics", "analytics", card_ids, {"grade": grade, "currency": currency}, chunk_size),
+            self._bulk(
+                "/v1/cards/bulk/analytics", "analytics", card_ids,
+                {"grade": grade, "currency": currency, "include": include}, chunk_size,
+            ),
         )
 
     def bulk_cardmarket(
@@ -786,6 +995,149 @@ class Flipzi:
                 chunk_size,
             ),
         )
+
+    def bulk_value(
+        self,
+        card_ids: Sequence[str],
+        *,
+        grade: Optional[str] = None,
+        condition: Optional[str] = None,
+        currency: Optional[CurrencyArg] = None,
+        chunk_size: Optional[int] = None,
+    ) -> m.BulkCardValueResponse:
+        """``POST /v1/cards/bulk/value``: Flipzi Value for many cards, split to your plan's bulk
+        cap. 1 unit per id."""
+        return cast(
+            m.BulkCardValueResponse,
+            self._bulk(
+                "/v1/cards/bulk/value", "prices", card_ids,
+                {"grade": grade, "condition": condition, "currency": currency}, chunk_size,
+            ),
+        )
+
+    def bulk_grading_value(
+        self,
+        card_ids: Sequence[str],
+        *,
+        currency: Optional[CurrencyArg] = None,
+        assumed_grade: Optional[str] = None,
+        declared_value: Optional[int] = None,
+        shipping: Optional[int] = None,
+        insurance_pct: Optional[float] = None,
+        selling_fee_pct: Optional[float] = None,
+        chunk_size: Optional[int] = None,
+    ) -> m.BulkCardGradingValueResponse:
+        """``POST /v1/cards/bulk/grading-value``: grading value for many cards, at most 100 ids
+        a request whatever your plan. 3 units per id."""
+        return cast(
+            m.BulkCardGradingValueResponse,
+            self._bulk(
+                "/v1/cards/bulk/grading-value", "grading", card_ids,
+                {
+                    "currency": currency, "assumed_grade": assumed_grade, "declared_value": declared_value,
+                    "shipping": shipping, "insurance_pct": insurance_pct, "selling_fee_pct": selling_fee_pct,
+                },
+                min(chunk_size or GRADING_BULK_MAX, GRADING_BULK_MAX),
+            ),
+        )
+
+    # ---- Matching and collections --------------------------------------------------------
+
+    def parse_titles(
+        self, titles: Sequence[str], *, game: Optional[str] = None, marketplace: Optional[str] = None
+    ) -> m.ParseTitlesResponse:
+        """``POST /v1/parse-title``: match eBay-style listing titles to cards. Any number of
+        titles, sent 50 a request (the API's maximum) and merged. 1 unit per title."""
+        if isinstance(titles, str):
+            raise TypeError("titles must be a list of titles, not a single string")
+        body = clean_body({"game": game, "marketplace": marketplace})
+        pages: List[Dict[str, Any]] = []
+        items = list(titles)
+        for i in range(0, max(len(items), 1), PARSE_TITLE_MAX):
+            pages.append(self.request("POST", "/v1/parse-title", json={**body, "titles": items[i : i + PARSE_TITLE_MAX]}))
+        return cast(m.ParseTitlesResponse, merge_pages(pages))
+
+    def value_collection(
+        self,
+        items: Optional[Sequence[Mapping[str, Any]]] = None,
+        *,
+        csv: Optional[Union[str, bytes]] = None,
+        source: Optional[str] = None,
+        filename: str = "collection.csv",
+    ) -> m.ValueCollectionResponse:
+        """``POST /v1/collections/value``: match and value a collection. Pass ``items`` (one dict
+        per row), or ``csv``, a collection app's CSV export (with its ``source``, or let the API
+        detect it). 1 unit per 10 rows."""
+        if (items is None) == (csv is None):
+            raise TypeError("pass exactly one of items or csv")
+        if items is not None:
+            return cast(m.ValueCollectionResponse, self.request("POST", "/v1/collections/value", json={"items": list(items)}))
+        raw = csv.encode("utf-8") if isinstance(csv, str) else csv
+        return cast(
+            m.ValueCollectionResponse,
+            self.request(
+                "POST", "/v1/collections/value",
+                files={"file": (filename, raw, "text/csv")},
+                data={"source": source} if source else None,
+            ),
+        )
+
+    def collection_sources(self) -> m.ListCollectionSourcesResponse:
+        """``GET /v1/collections/sources``: the collection apps whose CSV exports
+        :meth:`value_collection` reads. Free."""
+        return cast(m.ListCollectionSourcesResponse, self._get("/v1/collections/sources"))
+
+    # ---- Webhooks (direct plans, Pro and up) ----------------------------------------------
+
+    def webhooks(self) -> m.ListWebhooksResponse:
+        """``GET /v1/webhooks``: your registered endpoints. Free."""
+        return cast(m.ListWebhooksResponse, self._get("/v1/webhooks"))
+
+    def create_webhook(
+        self,
+        url: str,
+        *,
+        filters: Optional[Mapping[str, Any]] = None,
+        currency: Optional[CurrencyArg] = None,
+        description: Optional[str] = None,
+    ) -> m.WebhookEndpointWithSecret:
+        """``POST /v1/webhooks``: register an endpoint. The answer carries its signing secret,
+        shown once."""
+        body = clean_body({"url": url, "filters": filters, "currency": currency, "description": description})
+        return cast(m.WebhookEndpointWithSecret, self.request("POST", "/v1/webhooks", json=body))
+
+    def update_webhook(self, webhook_id: str, **changes: Any) -> m.WebhookEndpoint:
+        """``PATCH /v1/webhooks/{webhook_id}``: change an endpoint's ``url``, ``filters``,
+        ``currency``, ``description`` or ``enabled``."""
+        return cast(m.WebhookEndpoint, self.request("PATCH", f"/v1/webhooks/{segment(webhook_id)}", json=changes))
+
+    def delete_webhook(self, webhook_id: str) -> m.DeleteWebhookResponse:
+        """``DELETE /v1/webhooks/{webhook_id}``."""
+        return cast(m.DeleteWebhookResponse, self.request("DELETE", f"/v1/webhooks/{segment(webhook_id)}"))
+
+    def test_webhook(self, webhook_id: str) -> m.TestWebhookResponse:
+        """``POST /v1/webhooks/{webhook_id}/test``: send a signed test event now."""
+        return cast(m.TestWebhookResponse, self.request("POST", f"/v1/webhooks/{segment(webhook_id)}/test"))
+
+    def rotate_webhook_secret(self, webhook_id: str) -> m.RotateWebhookSecretResponse:
+        """``POST /v1/webhooks/{webhook_id}/rotate-secret``: a new signing secret, shown once."""
+        return cast(
+            m.RotateWebhookSecretResponse, self.request("POST", f"/v1/webhooks/{segment(webhook_id)}/rotate-secret")
+        )
+
+    def webhook_deliveries(self, webhook_id: str) -> m.ListWebhookDeliveriesResponse:
+        """``GET /v1/webhooks/{webhook_id}/deliveries``: recent delivery attempts and their outcome."""
+        return cast(m.ListWebhookDeliveriesResponse, self._get(f"/v1/webhooks/{segment(webhook_id)}/deliveries"))
+
+    # ---- Snapshots -------------------------------------------------------------------------
+
+    def exports(self, *, game: Optional[str] = None) -> m.ListExportsResponse:
+        """``GET /v1/exports``: the daily snapshot files you may download. Free."""
+        return cast(m.ListExportsResponse, self._get("/v1/exports", game=game))
+
+    def export_download(self, game: str, date: str) -> m.DownloadExportResponse:
+        """``GET /v1/exports/{game}/{date}``: short-lived signed URLs for one day's files of a game."""
+        return cast(m.DownloadExportResponse, self._get(f"/v1/exports/{segment(game)}/{segment(date)}"))
 
     def _bulk(
         self,

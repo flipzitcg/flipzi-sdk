@@ -14,6 +14,7 @@ export const METHOD_FOR_OPERATION: Record<string, keyof Flipzi> = {
   getSetAnalytics: 'setAnalytics',
   searchCards: 'search',
   getCardUpdates: 'updates',
+  getCrosswalk: 'crosswalk',
   lookupCard: 'lookup',
   getMarketMovers: 'movers',
   searchSealed: 'searchSealed',
@@ -36,12 +37,37 @@ export const METHOD_FOR_OPERATION: Record<string, keyof Flipzi> = {
   bulkCardPrices: 'bulkPrices',
   bulkCardAnalytics: 'bulkAnalytics',
   bulkCardmarketConditions: 'bulkCardmarket',
+  listIndices: 'indices',
+  getIndex: 'index',
+  getIndexHistory: 'indexHistory',
+  getCardSupply: 'supply',
+  getCardValue: 'value',
+  getCardLiquidity: 'liquidity',
+  getCardRegions: 'regions',
+  getCardGradingValue: 'gradingValue',
+  getMarketGaps: 'gaps',
+  bulkCardValue: 'bulkValue',
+  bulkCardGradingValue: 'bulkGradingValue',
+  parseTitles: 'parseTitles',
+  valueCollection: 'valueCollection',
+  listCollectionSources: 'collectionSources',
+  listWebhooks: 'webhooks',
+  createWebhook: 'createWebhook',
+  updateWebhook: 'updateWebhook',
+  deleteWebhook: 'deleteWebhook',
+  testWebhook: 'testWebhook',
+  rotateWebhookSecret: 'rotateWebhookSecret',
+  listWebhookDeliveries: 'webhookDeliveries',
+  listExports: 'exports',
+  downloadExport: 'exportDownload',
 };
 
 /** operationIds of Data API paths (scanner-host paths carry their own `servers:` and are skipped). */
 function specOperations(): string[] {
   const spec = readFileSync(new URL('../../../spec/openapi.yaml', import.meta.url), 'utf8');
-  const paths = spec.slice(spec.indexOf('\npaths:\n'), spec.indexOf('\ncomponents:\n'));
+  // x-webhooks (between paths and components) describes events we send, not routes to call.
+  const end = ['\nx-webhooks:\n', '\ncomponents:\n'].map((m) => spec.indexOf(m)).filter((i) => i > 0);
+  const paths = spec.slice(spec.indexOf('\npaths:\n'), Math.min(...end));
   const ops: string[] = [];
   for (const block of paths.split(/\n(?=  \/)/)) {
     if (/^\s{4}servers:/m.test(block)) continue;

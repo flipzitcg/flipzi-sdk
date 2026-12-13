@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "flipzi"
-version = "0.8.0"
+version = "0.11.0"
 description = "Official Python client for the Flipzi Data API: trading card prices, eBay sold comps, Cardmarket conditions, price history and market movers for Pokémon, Magic, Yu-Gi-Oh!, One Piece, Lorcana and more."
 readme = "README.md"
 license = "MIT"

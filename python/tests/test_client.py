@@ -281,6 +281,21 @@ def test_iter_updates_follows_cursor(client: Flipzi, mock: MockServer) -> None:
     assert mock.seen[1].query["cursor"] == p1["body"]["next_cursor"]
 
 
+def test_iter_crosswalk_follows_cursor_past_a_short_page(client: Flipzi, mock: MockServer) -> None:
+    row = {"external_id": "274349", "card_id": CARD, "game": "pokemon", "set_id": "base1", "number": "4", "printing": None}
+
+    def page(req: Any) -> Reply:
+        c = req.query.get("cursor")
+        data, nxt = ([row], "c1") if c is None else ([], "c2") if c == "c1" else ([row], None)
+        return Reply(200, {"data": data, "next_cursor": nxt, "source": "cardmarket", "game": "pokemon",
+                           "count": len(data), "has_more": nxt is not None})
+
+    mock.route("GET /v1/crosswalk/cardmarket", page)
+    assert len(list(client.iter_crosswalk("cardmarket", "pokemon"))) == 2
+    assert [s.query.get("cursor") for s in mock.seen] == [None, "c1", "c2"]
+    assert mock.seen[0].query["game"] == "pokemon"
+
+
 def test_iter_sales_pages_over_data_sales(client: Flipzi, mock: MockServer) -> None:
     sales = body("sales")["data"]["sales"]
 
@@ -419,3 +434,116 @@ def test_async_bulk(mock: MockServer) -> None:
     res = asyncio.run(run())
     assert [len(c) for c in calls] == [2, 1, 1]
     assert len(res["data"]) == 2
+
+
+# ---- Data API 1.34.0 endpoints (fixtures copied from api-data/docs/examples) ---------------
+
+
+def req(name: str) -> Any:
+    return fixture(name)["request"]
+
+
+def path_id(name: str, i: int = 3) -> str:
+    return req(name)["path"].split("/")[i]
+
+
+CASES_134 = [
+    ("indices", lambda c: c.indices()),
+    ("index", lambda c: c.index("pokemon-500")),
+    ("index-history", lambda c: c.index_history("pokemon-500", period="30d")),
+    ("supply", lambda c: c.supply(path_id("supply"), language="en")),
+    ("value", lambda c: c.value(path_id("value"))),
+    ("liquidity", lambda c: c.liquidity(path_id("liquidity"))),
+    ("regions", lambda c: c.regions(path_id("regions"))),
+    ("grading-value", lambda c: c.grading_value(path_id("grading-value"), assumed_grade="10")),
+    ("gaps", lambda c: c.gaps(**req("gaps")["query"])),
+    ("bulk-value", lambda c: c.bulk_value(req("bulk-value")["body"]["card_ids"])),
+    ("bulk-grading-value", lambda c: c.bulk_grading_value(req("bulk-grading-value")["body"]["card_ids"])),
+    ("parse-title", lambda c: c.parse_titles(req("parse-title")["body"]["titles"])),
+    ("webhooks-list", lambda c: c.webhooks()),
+    ("webhook-create", lambda c: c.create_webhook(**req("webhook-create")["body"])),
+    ("webhook-update", lambda c: c.update_webhook(path_id("webhook-update"), **req("webhook-update")["body"])),
+    ("webhook-delete", lambda c: c.delete_webhook(path_id("webhook-delete"))),
+    ("webhook-test", lambda c: c.test_webhook(path_id("webhook-test"))),
+    ("webhook-rotate", lambda c: c.rotate_webhook_secret(path_id("webhook-rotate"))),
+    ("webhook-deliveries", lambda c: c.webhook_deliveries(path_id("webhook-deliveries"))),
+    ("exports-list", lambda c: c.exports(game="pokemon")),
+    ("exports-download", lambda c: c.export_download("pokemon", "latest")),
+    ("collection-sources", lambda c: c.collection_sources()),
+    ("collection-value", lambda c: c.value_collection(req("collection-value")["body"]["items"])),
+]
+
+
+@pytest.mark.parametrize("name,call", CASES_134, ids=[c[0] for c in CASES_134])
+def test_134_endpoints_return_recorded_body(client: Flipzi, mock: MockServer, name: str, call: Any) -> None:
+    assert call(client) == body(name)
+    assert f"{mock.seen[0].method} {mock.seen[0].path}" == f"{req(name)['method']} {req(name)['path']}"
+
+
+@pytest.mark.parametrize("name,call", CASES_134, ids=[c[0] for c in CASES_134])
+def test_134_async_client_matches(mock: MockServer, name: str, call: Any) -> None:
+    async def run() -> Any:
+        async with AsyncFlipzi("fz_live_test", base_url=mock.url) as c:
+            return await call(c)
+
+    mock.reset()
+    assert asyncio.run(run()) == body(name)
+
+
+def test_include_liquidity_and_movers_sort(client: Flipzi, mock: MockServer) -> None:
+    mock.route(f"GET /v1/cards/{CARD}/analytics", lambda s: Reply(200, {"data": {}}))
+    client.analytics(CARD, include="liquidity")
+    assert mock.seen[0].query["include"] == "liquidity"
+    mock.reset()
+    mock.route("POST /v1/cards/bulk/analytics", lambda s: Reply(200, {"data": []}))
+    client.bulk_analytics([CARD], include="liquidity")
+    assert mock.seen[0].body["include"] == "liquidity"
+    mock.reset()
+    mock.route("GET /v1/market/movers", lambda s: Reply(200, {"data": {}}))
+    client.movers("pokemon", sort="liquidity")
+    assert mock.seen[0].query["sort"] == "liquidity"
+
+
+def test_parse_titles_sends_50_a_request(client: Flipzi, mock: MockServer) -> None:
+    mock.route(
+        "POST /v1/parse-title",
+        lambda s: Reply(200, {"data": [{"title": t} for t in s.body["titles"]], "meta": {"game": "pokemon"}}),
+    )
+    res = client.parse_titles([f"title {i}" for i in range(120)], game="pokemon")
+    assert [len(s.body["titles"]) for s in mock.seen] == [50, 50, 20]
+    assert mock.seen[0].body["game"] == "pokemon"
+    assert len(res["data"]) == 120
+
+
+def test_bulk_grading_value_caps_at_100(client: Flipzi, mock: MockServer) -> None:
+    mock.route("POST /v1/cards/bulk/grading-value", lambda s: Reply(200, {"data": [], "not_found": []}))
+    ids = [f"00000000-0000-4000-8000-{i:012d}" for i in range(150)]
+    client.bulk_grading_value(ids, chunk_size=500)
+    assert [len(s.body["card_ids"]) for s in mock.seen] == [100, 50]
+
+
+def test_value_collection_json_and_csv(client: Flipzi, mock: MockServer) -> None:
+    ok = lambda s: Reply(200, {"items": [], "unmatched": [], "totals": {}, "meta": {}})  # noqa: E731
+    mock.route("POST /v1/collections/value", ok)
+    client.value_collection([{"name": "Charizard ex", "set": "OBF", "number": "125", "quantity": 2}])
+    assert mock.seen[0].headers["content-type"] == "application/json"
+    assert len(mock.seen[0].body["items"]) == 1
+    mock.reset()
+    mock.route("POST /v1/collections/value", ok)
+    client.value_collection(csv="Name,Set\nCharizard ex,OBF\n", source="collectr")
+    assert mock.seen[0].headers["content-type"].startswith("multipart/form-data; boundary=")
+    assert 'name="source"\r\n\r\ncollectr' in mock.seen[0].body
+    assert "Charizard ex,OBF" in mock.seen[0].body
+    with pytest.raises(TypeError):
+        client.value_collection()
+
+
+def test_iter_gaps_follows_cursor(client: Flipzi, mock: MockServer) -> None:
+    mock.enqueue(
+        "GET /v1/market/gaps",
+        Reply(200, {"data": [{"card_id": "a"}, {"card_id": "b"}], "next_cursor": "c2"}),
+        Reply(200, {"data": [{"card_id": "c"}], "next_cursor": None}),
+    )
+    got = [g["card_id"] for g in client.iter_gaps("pokemon", buy_region="EU")]
+    assert got == ["a", "b", "c"]
+    assert mock.seen[1].query["cursor"] == "c2"

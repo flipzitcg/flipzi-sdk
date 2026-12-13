@@ -1,0 +1,86 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/v1/indices",
+        "query": {},
+        "body": null
+    },
+    "status": 200,
+    "plan": "sandbox",
+    "captured": "2026-12-11",
+    "abridged": true,
+    "body": {
+        "data": [
+            {
+                "slug": "flipzi-100",
+                "name": "Flipzi 100",
+                "kind": "cross",
+                "game": null,
+                "set_id": null,
+                "status": "active",
+                "discontinued_on": null,
+                "base_date": "2026-01-31",
+                "base_value": 1000,
+                "methodology_version": 2,
+                "latest": {
+                    "date": "2026-12-10",
+                    "value": 878.5,
+                    "change_1d": -0.6967,
+                    "change_7d": -3.3811,
+                    "change_30d": -11.8262,
+                    "constituents": 100
+                },
+                "url": "https://flipzi.io/indices/flipzi-100/"
+            },
+            {
+                "slug": "pokemon-500",
+                "name": "Flipzi Pokémon 500",
+                "kind": "game",
+                "game": "pokemon",
+                "set_id": null,
+                "status": "active",
+                "discontinued_on": null,
+                "base_date": "2024-03-31",
+                "base_value": 1000,
+                "methodology_version": 2,
+                "latest": {
+                    "date": "2026-12-10",
+                    "value": 1665.36,
+                    "change_1d": -1.2587,
+                    "change_7d": -2.7563,
+                    "change_30d": -5.315,
+                    "constituents": 500
+                },
+                "url": "https://flipzi.io/indices/pokemon-500/"
+            },
+            {
+                "slug": "onepiece-100",
+                "name": "Flipzi One Piece 100",
+                "kind": "game",
+                "game": "onepiece",
+                "set_id": null,
+                "status": "active",
+                "discontinued_on": null,
+                "base_date": "2026-02-28",
+                "base_value": 1000,
+                "methodology_version": 2,
+                "latest": {
+                    "date": "2026-12-10",
+                    "value": 1019.51,
+                    "change_1d": -0.1956,
+                    "change_7d": -2.8507,
+                    "change_30d": -8.6939,
+                    "constituents": 100
+                },
+                "url": "https://flipzi.io/indices/onepiece-100/"
+            }
+        ],
+        "meta": {
+            "count": 139,
+            "data_as_of": "2026-12-10",
+            "methodology_url": "https://flipzi.io/indices/methodology/"
+        }
+    },
+    "note": "Copied from api-data/docs/examples (source: live), not recorded by scripts/record-fixtures.mjs.",
+    "headers": {}
+}

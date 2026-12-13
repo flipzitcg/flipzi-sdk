@@ -1,11 +1,12 @@
 import { FlipziError } from './errors.js';
-import { Transport, encodeSegment, type ClientOptions, type RequestOptions, type ResponseMeta } from './http.js';
+import { Transport, encodeSegment, type ClientOptions, type HttpMethod, type RequestOptions, type ResponseMeta } from './http.js';
 import type * as T from './types.js';
 
 type Item<R> = R extends { data?: Array<infer I> } ? I : never;
 type Paged = { page?: number; page_size?: number; total?: number };
 type SaleItem = NonNullable<NonNullable<T.SalesResponse['data']>['sales']>[number];
 type AuctionSaleItem = NonNullable<NonNullable<T.AuctionSalesResponse['data']>['sales']>[number];
+type GapItem = NonNullable<T.GapsResponse['data']>[number];
 const listData = <R>(r: R) => ((r as { data?: unknown[] }).data ?? []) as Item<R>[];
 
 /** Options for the `iter*` helpers. */
@@ -25,6 +26,10 @@ export interface BulkOptions extends RequestOptions {
 }
 
 const seg = (v: string) => encodeSegment(String(v));
+/** Ids per `POST /v1/cards/bulk/grading-value`, whatever the plan. */
+const GRADING_BULK_MAX = 100;
+/** Titles per `POST /v1/parse-title`. */
+const PARSE_TITLE_MAX = 50;
 
 /**
  * Flipzi Data API client.
@@ -37,7 +42,7 @@ const seg = (v: string) => encodeSegment(String(v));
  */
 export class Flipzi {
   private readonly http: Transport;
-  private readonly bulkCaps: { prices?: number; analytics?: number } = {};
+  private readonly bulkCaps: { prices?: number; analytics?: number; grading?: number } = {};
 
   constructor(options: ClientOptions = {}) {
     this.http = new Transport(options);
@@ -59,7 +64,7 @@ export class Flipzi {
 
   /** Low-level escape hatch: any Data API route, JSON in and out. */
   request<R = unknown>(
-    method: 'GET' | 'POST',
+    method: HttpMethod,
     path: string,
     query?: Record<string, string | number | boolean | null | undefined>,
     body?: unknown,
@@ -247,6 +252,34 @@ export class Flipzi {
     return this.get(`/v1/cards/${seg(cardId)}/population`, params, opts);
   }
 
+  /** `GET /v1/cards/{card_id}/supply`: how much of the card is on offer at Cardmarket, by language and grade. */
+  supply(cardId: string, params?: T.SupplyParams, opts?: RequestOptions): Promise<T.SupplyResponse> {
+    return this.get(`/v1/cards/${seg(cardId)}/supply`, params, opts);
+  }
+
+  /** `GET /v1/cards/{card_id}/value`: Flipzi Value, one blended value with its band, confidence and inputs. */
+  value(cardId: string, params?: T.ValueParams, opts?: RequestOptions): Promise<T.ValueResponse> {
+    return this.get(`/v1/cards/${seg(cardId)}/value`, params, opts);
+  }
+
+  /**
+   * `GET /v1/cards/{card_id}/liquidity`: how fast the card sells, 0-100, with sales per 7/30/90 days,
+   * Cardmarket supply, the estimated days to clear it and the ask-vs-sold spread.
+   */
+  liquidity(cardId: string, params?: T.LiquidityParams, opts?: RequestOptions): Promise<T.LiquidityResponse> {
+    return this.get(`/v1/cards/${seg(cardId)}/liquidity`, params, opts);
+  }
+
+  /** `GET /v1/cards/{card_id}/regions`: the card's price in each region, and the gaps between them. */
+  regions(cardId: string, params?: T.RegionsParams, opts?: RequestOptions): Promise<T.RegionsResponse> {
+    return this.get(`/v1/cards/${seg(cardId)}/regions`, params, opts);
+  }
+
+  /** `GET /v1/cards/{card_id}/grading-value`: per grading company, the value once graded, the cost and the profit. */
+  gradingValue(cardId: string, params?: T.GradingValueParams, opts?: RequestOptions): Promise<T.GradingValueResponse> {
+    return this.get(`/v1/cards/${seg(cardId)}/grading-value`, params, opts);
+  }
+
   /** `GET /v1/cards/updates`: one page of prices changed since a time. */
   updates(params: T.UpdatesParams, opts?: RequestOptions): Promise<T.UpdatesResponse> {
     return this.get('/v1/cards/updates', params, opts);
@@ -268,7 +301,75 @@ export class Flipzi {
     }
   }
 
+  /**
+   * `GET /v1/crosswalk/{source}`: one page of the id map, every Cardmarket idProduct, TCGplayer
+   * product id or pokemontcg.io id the lookup resolves in a game, with its Flipzi card.
+   */
+  crosswalk(source: T.CrosswalkSource, params: T.CrosswalkParams, opts?: RequestOptions): Promise<T.CrosswalkResponse> {
+    return this.get(`/v1/crosswalk/${seg(source)}`, params, opts);
+  }
+
+  /** The whole id map of a game, following `next_cursor` until it is null. 5 units a page. */
+  async *iterCrosswalk(
+    source: T.CrosswalkSource,
+    params: T.CrosswalkParams,
+    opts: IterOptions = {},
+  ): AsyncGenerator<Item<T.CrosswalkResponse>> {
+    let cursor = params.cursor;
+    let seen = 0;
+    for (;;) {
+      const res = await this.crosswalk(source, { ...params, cursor }, opts);
+      for (const item of res.data ?? []) {
+        if (opts.maxItems !== undefined && seen >= opts.maxItems) return;
+        seen++;
+        yield item as Item<T.CrosswalkResponse>;
+      }
+      // A page can be short while has_more is true, so only the cursor ends the walk.
+      if (!res.next_cursor) return;
+      cursor = res.next_cursor;
+    }
+  }
+
   // ---- Market --------------------------------------------------------------------
+
+  /** `GET /v1/market/gaps`: one page of the biggest cross-region price gaps in a game. */
+  gaps(params: T.GapsParams, opts?: RequestOptions): Promise<T.GapsResponse> {
+    return this.get('/v1/market/gaps', params, opts);
+  }
+
+  /** Every gap matching the filters, following `next_cursor` until it is null. */
+  async *iterGaps(params: T.GapsParams, opts: IterOptions = {}): AsyncGenerator<GapItem> {
+    let cursor = params.cursor;
+    let seen = 0;
+    for (;;) {
+      const res = await this.gaps({ ...params, cursor }, opts);
+      const rows = (res.data ?? []) as GapItem[];
+      for (const row of rows) {
+        if (opts.maxItems !== undefined && seen >= opts.maxItems) return;
+        seen++;
+        yield row;
+      }
+      if (!res.next_cursor || !rows.length) return;
+      cursor = res.next_cursor;
+    }
+  }
+
+  // ---- Indices -------------------------------------------------------------------
+
+  /** `GET /v1/indices`: every Flipzi Index with its latest value and 1/7/30-day changes. */
+  indices(params?: T.IndicesParams, opts?: RequestOptions): Promise<T.IndicesResponse> {
+    return this.get('/v1/indices', params, opts);
+  }
+
+  /** `GET /v1/indices/{slug}`: one index, its current basket and its rules. */
+  index(slug: string, opts?: RequestOptions): Promise<T.IndexResponse> {
+    return this.get(`/v1/indices/${seg(slug)}`, undefined, opts);
+  }
+
+  /** `GET /v1/indices/{slug}/history`: the daily series, as deep as your plan's history depth. */
+  indexHistory(slug: string, params?: T.IndexHistoryParams, opts?: RequestOptions): Promise<T.IndexHistoryResponse> {
+    return this.get(`/v1/indices/${seg(slug)}/history`, params, opts);
+  }
 
   /** `GET /v1/market/movers`: biggest gainers and losers. */
   movers(params: T.MoversParams, opts?: RequestOptions): Promise<T.MoversResponse> {
@@ -338,9 +439,121 @@ export class Flipzi {
     return this.bulk('/v1/cards/bulk/cardmarket', 'prices', cardIds, params, opts);
   }
 
+  /** `POST /v1/cards/bulk/value`: Flipzi Value for many cards. Split to your plan's bulk cap. 1 unit per id. */
+  bulkValue(cardIds: readonly string[], params: T.BulkValueParams = {}, opts?: BulkOptions): Promise<T.BulkValueResponse> {
+    return this.bulk('/v1/cards/bulk/value', 'prices', cardIds, params, opts);
+  }
+
+  /**
+   * `POST /v1/cards/bulk/grading-value`: grading value for many cards, at most 100 ids a request
+   * whatever your plan. 3 units per id.
+   */
+  bulkGradingValue(
+    cardIds: readonly string[],
+    params: T.BulkGradingValueParams = {},
+    opts: BulkOptions = {},
+  ): Promise<T.BulkGradingValueResponse> {
+    return this.bulk('/v1/cards/bulk/grading-value', 'grading', cardIds, params, {
+      ...opts,
+      chunkSize: Math.min(opts.chunkSize ?? GRADING_BULK_MAX, GRADING_BULK_MAX),
+    });
+  }
+
+  // ---- Matching and collections --------------------------------------------------
+
+  /**
+   * `POST /v1/parse-title`: match eBay-style listing titles to cards. Any number of titles;
+   * sent 50 a request (the API's maximum) and merged. 1 unit per title.
+   */
+  async parseTitles(
+    titles: readonly string[],
+    params: T.ParseTitlesParams = {},
+    opts?: RequestOptions,
+  ): Promise<T.ParseTitlesResponse> {
+    const pages: T.ParseTitlesResponse[] = [];
+    for (let i = 0; i < titles.length || i === 0; i += PARSE_TITLE_MAX) {
+      const chunk = titles.slice(i, i + PARSE_TITLE_MAX);
+      pages.push(await this.http.request('POST', '/v1/parse-title', {}, { ...params, titles: chunk }, opts));
+    }
+    return mergePages(pages);
+  }
+
+  /**
+   * `POST /v1/collections/value`: match and value a collection. Pass the rows as objects, or a
+   * collection app's CSV export as a string (with its `source`, or let the API detect it).
+   * 1 unit per 10 rows.
+   */
+  valueCollection(
+    collection: readonly T.CollectionInputItem[] | { csv: string | Blob; source?: string; filename?: string },
+    opts?: RequestOptions,
+  ): Promise<T.CollectionValueResponse> {
+    if (Array.isArray(collection)) {
+      return this.http.request('POST', '/v1/collections/value', {}, { items: collection }, opts);
+    }
+    const { csv, source, filename } = collection as { csv: string | Blob; source?: string; filename?: string };
+    const form = new FormData();
+    form.append('file', typeof csv === 'string' ? new Blob([csv], { type: 'text/csv' }) : csv, filename ?? 'collection.csv');
+    if (source) form.append('source', source);
+    return this.http.request('POST', '/v1/collections/value', {}, form, opts);
+  }
+
+  /** `GET /v1/collections/sources`: the collection apps whose CSV exports `valueCollection` reads. Free. */
+  collectionSources(opts?: RequestOptions): Promise<T.CollectionSourcesResponse> {
+    return this.get('/v1/collections/sources', undefined, opts);
+  }
+
+  // ---- Webhooks (direct plans, Pro and up) ------------------------------------------
+
+  /** `GET /v1/webhooks`: your registered endpoints. Free. */
+  webhooks(opts?: RequestOptions): Promise<T.WebhooksResponse> {
+    return this.get('/v1/webhooks', undefined, opts);
+  }
+
+  /** `POST /v1/webhooks`: register an endpoint. The answer carries its signing secret, shown once. */
+  createWebhook(input: T.WebhookEndpointInput, opts?: RequestOptions): Promise<T.CreateWebhookResponse> {
+    return this.http.request('POST', '/v1/webhooks', {}, input, opts);
+  }
+
+  /** `PATCH /v1/webhooks/{webhook_id}`: change an endpoint's URL, filters, currency or state. */
+  updateWebhook(webhookId: string, changes: T.WebhookUpdate, opts?: RequestOptions): Promise<T.UpdateWebhookResponse> {
+    return this.http.request('PATCH', `/v1/webhooks/${seg(webhookId)}`, {}, changes, opts);
+  }
+
+  /** `DELETE /v1/webhooks/{webhook_id}`. */
+  deleteWebhook(webhookId: string, opts?: RequestOptions): Promise<T.DeleteWebhookResponse> {
+    return this.http.request('DELETE', `/v1/webhooks/${seg(webhookId)}`, {}, undefined, opts);
+  }
+
+  /** `POST /v1/webhooks/{webhook_id}/test`: send a signed test event now. */
+  testWebhook(webhookId: string, opts?: RequestOptions): Promise<T.TestWebhookResponse> {
+    return this.http.request('POST', `/v1/webhooks/${seg(webhookId)}/test`, {}, undefined, opts);
+  }
+
+  /** `POST /v1/webhooks/{webhook_id}/rotate-secret`: a new signing secret, shown once. */
+  rotateWebhookSecret(webhookId: string, opts?: RequestOptions): Promise<T.RotateWebhookSecretResponse> {
+    return this.http.request('POST', `/v1/webhooks/${seg(webhookId)}/rotate-secret`, {}, undefined, opts);
+  }
+
+  /** `GET /v1/webhooks/{webhook_id}/deliveries`: recent delivery attempts and their outcome. */
+  webhookDeliveries(webhookId: string, opts?: RequestOptions): Promise<T.WebhookDeliveriesResponse> {
+    return this.get(`/v1/webhooks/${seg(webhookId)}/deliveries`, undefined, opts);
+  }
+
+  // ---- Snapshots -------------------------------------------------------------------
+
+  /** `GET /v1/exports`: the daily snapshot files you may download. Free. */
+  exports(params?: T.ExportsParams, opts?: RequestOptions): Promise<T.ExportsResponse> {
+    return this.get('/v1/exports', params, opts);
+  }
+
+  /** `GET /v1/exports/{game}/{date}`: short-lived signed URLs for one day's files of a game. */
+  exportDownload(game: string, date: string, opts?: RequestOptions): Promise<T.ExportDownloadResponse> {
+    return this.get(`/v1/exports/${seg(game)}/${seg(date)}`, undefined, opts);
+  }
+
   private async bulk<R>(
     path: string,
-    capKey: 'prices' | 'analytics',
+    capKey: 'prices' | 'analytics' | 'grading',
     cardIds: readonly string[],
     params: object,
     opts: BulkOptions = {},

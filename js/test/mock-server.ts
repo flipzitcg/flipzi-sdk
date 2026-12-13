@@ -106,7 +106,7 @@ export class MockServer {
       rawPath,
       query: Object.fromEntries(u.searchParams),
       headers: req.headers,
-      body: raw ? JSON.parse(raw) : null,
+      body: parseBody(raw),
     };
     this.seen.push(seen);
     const key = `${seen.method} ${seen.path}`;
@@ -138,5 +138,15 @@ export class MockServer {
       }
     }
     return best;
+  }
+}
+
+/** The parsed JSON body, or the raw text when it is not JSON (a multipart upload). */
+function parseBody(raw: string): unknown {
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return raw;
   }
 }

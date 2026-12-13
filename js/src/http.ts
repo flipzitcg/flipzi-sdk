@@ -1,17 +1,20 @@
 import { FlipziError } from './errors.js';
 
-export const VERSION = '0.8.0';
+export const VERSION = '0.11.0';
 export const DEFAULT_BASE_URL = 'https://data.flipzi.io';
 
 /** The subset of `fetch` the client uses, so any compatible implementation works. */
 export type FetchLike = (
   url: string,
-  init: { method: string; headers: Record<string, string>; body?: string; signal?: AbortSignal },
+  init: { method: string; headers: Record<string, string>; body?: string | FormData; signal?: AbortSignal },
 ) => Promise<{
   status: number;
   headers: { get(name: string): string | null };
   text(): Promise<string>;
 }>;
+
+/** HTTP methods the Data API uses. */
+export type HttpMethod = 'GET' | 'POST' | 'PATCH' | 'DELETE';
 
 /** What the API reported about your quota and the request, read from response headers. */
 export interface ResponseMeta {
@@ -158,7 +161,7 @@ export class Transport {
   }
 
   async request<T>(
-    method: 'GET' | 'POST',
+    method: HttpMethod,
     path: string,
     query: Record<string, QueryValue> = {},
     body?: unknown,
@@ -174,8 +177,10 @@ export class Transport {
     const headers: Record<string, string> = { Accept: 'application/json' };
     if (this.apiKey) headers['X-API-Key'] = this.apiKey;
     if (this.tagClient) headers['X-Flipzi-Client'] = `sdk-js/${VERSION}`;
-    if (body !== undefined) headers['Content-Type'] = 'application/json';
-    const payload = body === undefined ? undefined : JSON.stringify(body);
+    // A FormData body (a CSV upload) sets its own multipart Content-Type and boundary.
+    const isForm = typeof FormData !== 'undefined' && body instanceof FormData;
+    if (body !== undefined && !isForm) headers['Content-Type'] = 'application/json';
+    const payload = body === undefined ? undefined : isForm ? (body as FormData) : JSON.stringify(body);
     const maxRetries = Math.max(0, opts.maxRetries ?? this.maxRetries);
 
     for (let attempt = 0; ; attempt++) {
@@ -207,7 +212,7 @@ export class Transport {
     method: string,
     url: string,
     headers: Record<string, string>,
-    body: string | undefined,
+    body: string | FormData | undefined,
     opts: RequestOptions,
   ): Promise<T> {
     const timeout = AbortSignal.timeout(opts.timeoutMs ?? this.timeoutMs);

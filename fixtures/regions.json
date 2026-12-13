@@ -1,0 +1,88 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/v1/cards/019a0000-0000-7000-8000-00000000000a/regions",
+        "query": {},
+        "body": null
+    },
+    "status": 200,
+    "plan": "ultra",
+    "captured": "2026-12-11",
+    "abridged": false,
+    "source": "preview",
+    "body": {
+        "data": {
+            "card_id": "019a0000-0000-7000-8000-00000000000a",
+            "game": "pokemon",
+            "grade": "RAW",
+            "condition": "nm",
+            "as_of": "2026-12-11",
+            "value_confidence": 84,
+            "reason": null,
+            "cheapest_region": "EU",
+            "max_gap_pct": 50.37,
+            "regions": [
+                {
+                    "region": "EU",
+                    "currency": "EUR",
+                    "value_local": 2035,
+                    "value_eur": 2035,
+                    "value_usd": 2198,
+                    "basis": "sold",
+                    "evidence_count": 6,
+                    "as_of": "2026-12-11",
+                    "gap_pct": 0,
+                    "sources": [
+                        "ebay_de",
+                        "cardmarket_avg30"
+                    ]
+                },
+                {
+                    "region": "UK",
+                    "currency": "GBP",
+                    "value_local": 2125,
+                    "value_eur": 2500,
+                    "value_usd": 2700,
+                    "basis": "sold",
+                    "evidence_count": 6,
+                    "as_of": "2026-12-11",
+                    "gap_pct": 22.85,
+                    "sources": [
+                        "ebay_uk"
+                    ]
+                },
+                {
+                    "region": "AU",
+                    "currency": "AUD",
+                    "value_local": 4455,
+                    "value_eur": 2700,
+                    "value_usd": 2916,
+                    "basis": "sold",
+                    "evidence_count": 3,
+                    "as_of": "2026-12-11",
+                    "gap_pct": 32.68,
+                    "sources": [
+                        "ebay_au"
+                    ]
+                },
+                {
+                    "region": "US",
+                    "currency": "USD",
+                    "value_local": 3305,
+                    "value_eur": 3060,
+                    "value_usd": 3305,
+                    "basis": "sold",
+                    "evidence_count": 11,
+                    "as_of": "2026-12-11",
+                    "gap_pct": 50.37,
+                    "sources": [
+                        "ebay_us",
+                        "tcgplayer_market"
+                    ]
+                }
+            ]
+        }
+    },
+    "note": "Copied from api-data/docs/examples (source: preview), not recorded by scripts/record-fixtures.mjs.",
+    "headers": {}
+}

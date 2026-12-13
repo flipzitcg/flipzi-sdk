@@ -3,6 +3,54 @@
 This package follows [Semantic Versioning](https://semver.org/). Until 1.0.0, a minor
 version may contain breaking changes; patch versions never do.
 
+## 0.11.0 (2026-12-12)
+
+Data API 1.34.0: every route added since 1.33.0.
+
+- Card reads: `supply()`, `value()`, `liquidity()`, `regions()` and `gradingValue()`.
+- Market: `gaps()` and `iterGaps()` (follows `next_cursor`, takes `maxItems`); `indices()`,
+  `index()` and `indexHistory()`.
+- Bulk: `bulkValue()` (your plan's bulk cap) and `bulkGradingValue()` (never more than 100 ids
+  a request, whatever `chunkSize` says).
+- `parseTitles()` sends 50 titles a request and merges the answers, so you can pass any number.
+- `valueCollection()` takes the rows as objects (JSON) or a collection app's CSV export as
+  `{ csv, source }` (a multipart upload); `collectionSources()` lists the apps it reads.
+- Webhooks (direct plans): `webhooks()`, `createWebhook()`, `updateWebhook()`,
+  `deleteWebhook()`, `testWebhook()`, `rotateWebhookSecret()`, `webhookDeliveries()`.
+- Snapshots: `exports()` and `exportDownload()`.
+- `analytics()` and `bulkAnalytics()` accept `include: 'liquidity'`; `movers()` accepts
+  `sort: 'liquidity'`.
+- `request()` accepts `PATCH` and `DELETE`, and a `FormData` body.
+- Generated types follow spec 1.34.0.
+
+## 0.10.0 (2026-12-05)
+
+Data API 1.32.0 and 1.33.0: the id crosswalk, and lookup misses that say why.
+
+- `crosswalk(source, { game })` and `iterCrosswalk()` read `GET /v1/crosswalk/{source}`: every Cardmarket idProduct
+  (`'cardmarket'`), TCGplayer product id (`'tcgplayer'`) or pokemontcg.io id (`'pokemontcg'`)
+  the lookup resolves in a game, with its Flipzi card, 1,000 rows a page. The iterator
+  follows `next_cursor` to the end (a page can be short while more follow) and takes
+  `maxItems`. Ultra and above, 5 units a page; `include: 'sealed'` adds sealed products.
+- A lookup 404 (`CARD_NOT_FOUND`) now carries `id_status` (`known_unpriced`,
+  `sealed_product`, `unknown`), `supported_ids`, `search` and `next_step` in the error's
+  `details`. Code and message are unchanged.
+- Generated types follow spec 1.33.0.
+
+## 0.9.0 (2026-12-03)
+
+Data API 1.31.0: graded prices from eBay sales, and search by printed number.
+
+- Graded prices (any grade other than `RAW`) now come from the median of recent eBay
+  sales first, ahead of Cardmarket's graded quote. `market` can be `'ebay'` (added to the
+  generated types), and `methodology_version` is `2026.12`. `RAW` prices are unchanged.
+- `observation_count` is documented as the number of markets quoting a grade, not a
+  number of sales.
+- `search()` accepts the number and set code printed on the card inside the query
+  (`'charizard 199/165'`, `'MEW 199'`). An empty result for a query with a number carries
+  `hint`.
+- Generated types follow spec 1.31.0.
+
 ## 0.8.0 (2026-11-24)
 
 Data API 1.29.0 and 1.30.0: best-offer sales.

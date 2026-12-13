@@ -1,0 +1,90 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/v1/webhooks/01a25f70-6e67-7b35-9f7d-457c9ceb1cf9/deliveries",
+        "query": {},
+        "body": null
+    },
+    "status": 200,
+    "plan": "ultra",
+    "captured": "2026-12-10",
+    "abridged": false,
+    "source": "preview",
+    "body": {
+        "data": [
+            {
+                "id": "2c44563a-8e0a-4397-a578-f74050d9bb1b",
+                "kind": "test",
+                "status": "failed",
+                "event_count": 1,
+                "attempts": 1,
+                "next_attempt_at": null,
+                "response_code": 500,
+                "response_ms": 0,
+                "last_error": "HTTP 500: receiver says 500",
+                "units": 0,
+                "created_at": "2026-12-10T10:12:14Z",
+                "delivered_at": null
+            },
+            {
+                "id": "ed5697c7-b3a0-471d-a91f-465fb6e48c35",
+                "kind": "test",
+                "status": "succeeded",
+                "event_count": 1,
+                "attempts": 1,
+                "next_attempt_at": null,
+                "response_code": 200,
+                "response_ms": 0,
+                "last_error": null,
+                "units": 0,
+                "created_at": "2026-12-10T10:12:14Z",
+                "delivered_at": "2026-12-10T10:12:14Z"
+            },
+            {
+                "id": "9b32c847-4a6d-41c0-a042-6f6497b57479",
+                "kind": "feed",
+                "status": "succeeded",
+                "event_count": 1,
+                "attempts": 1,
+                "next_attempt_at": null,
+                "response_code": 200,
+                "response_ms": 0,
+                "last_error": null,
+                "units": 2,
+                "created_at": "2026-12-10T10:12:14Z",
+                "delivered_at": "2026-12-10T10:12:14Z"
+            },
+            {
+                "id": "23f23fd2-03e0-4283-9727-069284a0985e",
+                "kind": "feed",
+                "status": "succeeded",
+                "event_count": 1,
+                "attempts": 1,
+                "next_attempt_at": null,
+                "response_code": 200,
+                "response_ms": 0,
+                "last_error": null,
+                "units": 2,
+                "created_at": "2026-12-10T10:12:14Z",
+                "delivered_at": "2026-12-10T10:12:14Z"
+            },
+            {
+                "id": "a7ad692c-c8fb-4abe-a5cd-ab6e4587c95d",
+                "kind": "feed",
+                "status": "failed",
+                "event_count": 1,
+                "attempts": 1,
+                "next_attempt_at": null,
+                "response_code": 410,
+                "response_ms": 1,
+                "last_error": "HTTP 410: receiver says 410",
+                "units": 0,
+                "created_at": "2026-12-10T10:12:14Z",
+                "delivered_at": null
+            }
+        ],
+        "count": 5
+    },
+    "note": "Copied from api-data/docs/examples (source: preview), not recorded by scripts/record-fixtures.mjs.",
+    "headers": {}
+}
